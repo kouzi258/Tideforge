@@ -1,0 +1,133 @@
+{
+  "engine": "0.11.4",
+  "options": {
+    "command": "bench",
+    "exe": null,
+    "run_dir": null,
+    "bot": "Drifter",
+    "out": "arena/runs",
+    "seconds": 900,
+    "ticks": 20,
+    "transport": "engine",
+    "view": "full",
+    "timeout": 5,
+    "dataset": false,
+    "record": true,
+    "maps": [
+      "strait"
+    ],
+    "factions": [
+      "seawall",
+      "gale"
+    ],
+    "sparring": [
+      "Breaker"
+    ],
+    "opponents": [
+      "practice",
+      "standard",
+      "hard",
+      "impossible_full"
+    ],
+    "jobs": 3,
+    "watch": false
+  },
+  "schedule": [
+    [
+      "practice",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "practice",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "standard",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "standard",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "hard",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "hard",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "impossible_full",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "impossible_full",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "external",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "seawall",
+      "gale",
+      true,
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "gale",
+      "seawall",
+      true,
+      "Breaker"
+    ]
+  ]
+}

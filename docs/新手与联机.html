@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>铸潮 · 新手与联机速查</title>
+<style>
+:root{--bg:#071722;--surface:#0b2230;--line:#264251;--soft:#a1bac8;--ink:#eaf6fa;--aqua:#62e1d9;--gold:#ffc66a}
+*{box-sizing:border-box}html{scroll-padding-top:82px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.8 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+header{background:#071722f5;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}header>div,main,footer{width:min(1180px,91%);margin:auto}
+header>div,nav,.brand{display:flex;align-items:center;gap:24px}header>div{justify-content:space-between;min-height:72px}nav{font-size:14px}
+a{color:var(--aqua);text-underline-offset:.28em}nav a,.brand{color:var(--ink);text-decoration:none}a:hover,a:focus-visible{color:var(--gold)}.brand{font-weight:750;font-size:20px;gap:11px;white-space:nowrap}.brand small{font:600 12px/1.4 Consolas,monospace;color:var(--soft);letter-spacing:.16em}
+main>section{border-bottom:1px solid var(--line);padding:58px 0}main>section:last-child{border:0}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.33;text-wrap:balance}h1{font-size:clamp(32px,3.82vw,52px);letter-spacing:.015em;margin:18px 0 23px}h2{font-size:clamp(26px,3vw,37px);margin:8px 0 24px}h3{font-size:20px;margin:0 0 12px}strong{color:white}
+p,li,dd{color:#bdd0db}p+p{margin-top:13px}.flag{letter-spacing:.11em;font-weight:700;color:var(--aqua);font-size:14px}.flag b{font-family:Consolas,monospace;color:var(--gold);margin-right:12px}figure{margin:0}figure a{display:block}img{display:block;border-radius:6px;width:100%;height:auto;outline:1px solid #385568}figcaption{font-size:13px;color:var(--soft);margin-top:9px}
+.hero,.split{display:grid;grid-template-columns:1fr 1.28fr;align-items:center;gap:6%}.hero{padding-top:52px}.hero p{font-size:17px}.split{grid-template-columns:1fr 1fr;gap:4%}.choices{display:flex;gap:11px;flex-wrap:wrap;margin:28px 0 15px}.choices a{padding:11px 23px;border:1px solid #416374;color:var(--ink);background:#132f3d;border-radius:5px;text-decoration:none;font-weight:bold}.choices a:first-child,.choices a:hover{background:var(--gold);border-color:var(--gold);color:#071722}
+kbd,code{font:600 .91em/1.45 Consolas,"Microsoft YaHei UI",monospace;color:var(--aqua)}kbd{display:inline-block;border-radius:4px;border:1px solid #375565;border-bottom-width:2px;background:#102b3a;min-width:1.7em;text-align:center;padding:1px 6px;color:#e1f9f6}code{word-break:break-all}
+.steps,.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}.steps article{border-top:3px solid var(--aqua);padding-top:16px}.steps article:nth-child(2){border-color:#62b9e1}.steps article:last-child{border-color:var(--gold)}
+.steps h3 small{display:block;font:600 14px/1.4 Consolas,monospace;color:var(--soft);margin-bottom:6px}ol{padding:0 0 0 1.6em;margin:13px 0}li{padding:3px 0 4px 4px}li::marker{color:var(--gold);font-family:Consolas,monospace}.note{margin-top:24px;background:#102a38;border-left:3px solid var(--gold);padding:13px 18px;color:#d7e6ef}.note strong{color:var(--gold)}
+.pairs{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.8%}dl{margin:0}dl div{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:35% 1fr;gap:14px}dt{font-weight:650;color:#f3f9fa}dd{margin:0;font-size:15px}.split+.split{margin-top:42px}.split h3{color:var(--aqua)}.split article+article{margin-top:26px}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-size:17px;font-weight:650}summary::marker{color:var(--gold)}details p{margin-top:11px;max-width:75ch}footer{display:flex;gap:18px;justify-content:space-between;padding:20px 0 36px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:900px){.brand small{display:none}nav{gap:16px}.hero,.split,.steps,.pairs{grid-template-columns:1fr;gap:24px}.pairs{gap:0}.hero h1 br{display:none}.split+.split{margin-top:27px}.hero{padding-top:35px}main>section{padding:36px 0}figure{max-width:720px}.steps{margin-top:21px}.hero p{font-size:16px}}
+@media(max-width:550px){header>div{min-height:61px;gap:12px}nav{font-size:13px;gap:12px}.brand{font-size:16px;gap:6px}.brand svg{width:21px}.brand span{display:none}dl div{grid-template-columns:1fr;gap:5px}footer{flex-wrap:wrap}.choices a{padding:9px 16px}h1{font-size:30px}.hero h1 br{display:block}}
+</style>
+</head>
+<body id="top">
+<header><div>
+<a class="brand" href="#top"><svg width="31" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 9 16 1 31 9 M1 18 16 10 31 18" fill="none" stroke="#ffc66a" stroke-width="4"/><path d="M7 22H25L16 30Z" fill="#ffc66a"/></svg>铸潮<span>　前线指挥</span><small>0.11.8</small></a>
+<nav aria-label="速查目录"><a href="#learn">教程</a><a href="逆潮夺港.html">第一关</a><a href="危港行动.html">支线</a><a href="#controls">快捷键</a><a href="#online">联机</a><a href="#help">排障</a></nav>
+</div></header>
+<main>
+<section class="hero">
+<div><div class="flag">断潮湾　/　新手行动指南</div>
+<h1>建起第一条矿线，<br>攻下东岸据点。</h1>
+<p>打开 <strong>Tideforge.exe</strong>，在主菜单按 <kbd>T</kbd> 进入新手教程。按 <kbd>C</kbd> 进入危港行动，选择<a href="逆潮夺港.html">逆潮夺港</a>或两关<a href="危港行动.html">支线</a>。想和朋友对战，按 <kbd>P</kbd> 进入联机页。</p>
+<div class="choices"><a href="#learn">开始第一局</a><a href="#online">与朋友开房</a></div>
+<p style="font-size:14px">战斗中按 <kbd>F1</kbd> 查操作，<kbd>Tab</kbd> 翻页。</p></div>
+<figure><a href="前线-教学.png" target="_blank" rel="noopener"><img width="1024" height="768" src="前线-教学.png" alt="教程第八步，左上角显示任务，补给站在战场与小地图上有金圈"></a><figcaption>第 8 步 · 点「定位」选中工程师，右键金圈中的陆上补给站。点击图片可看大图。</figcaption></figure>
+</section>
+<section id="learn">
+<div class="flag"><b>01</b>新手教程</div><h2>跟着金圈完成 12 项任务</h2>
+<p>左上角显示当前进度。「定位」带你找到目标，「教官提示」解释规则。可以收起任务面板。练习没有时间压力，守军留在东岸。</p>
+<div class="steps">
+<article><h3><small>01 — 04</small>开基地，收第一车矿</h3>
+<ol><li>左键点基地车，按 <kbd>F</kbd> 展开。</li><li>依次按 <kbd>B</kbd> <kbd>W</kbd> 预制精炼厂。再按 <kbd>W</kbd>，左键点金矿或金色地基。</li><li>按 <kbd>B</kbd> <kbd>Q</kbd> 预制发电站。按 <kbd>Enter</kbd>，左键点金圈附近的空地。</li><li>观察矿车交矿，每车增加 250 资金。给矿车留出通道。</li></ol></article>
+<article><h3><small>05 — 08</small>设兵营，接管补给站</h3>
+<ol start="5"><li>按 <kbd>B</kbd> <kbd>E</kbd> 预制兵营，按 <kbd>Enter</kbd> 选址。绿色预览表示可以部署。</li><li>按 <kbd>I</kbd> 打开步兵栏，按两次 <kbd>Q</kbd> 训练两名步兵。</li><li>在步兵栏按 <kbd>Ctrl</kbd> + <kbd>A</kbd> 训练工程师。</li><li>点「定位」，右键补给站。接近后需要连续工作 4 秒，接管会消耗这名工程师。</li></ol></article>
+<article><h3><small>09 — 12</small>编队，进攻东岸</h3>
+<ol start="9"><li>按 <kbd>F9</kbd> 选择首行协议，回车学习。窗口仍打开时按 <kbd>Esc</kbd> 返回。</li><li><kbd>F2</kbd> 全选战力，<kbd>Ctrl</kbd> + <kbd>1</kbd> 保存编队。</li><li>按 <kbd>1</kbd> 召回，再按 <kbd>A</kbd> 左键点小地图金圈。部队会沿途接敌。</li><li>攻向红圈，发现指挥部后右键集火。清除敌方正式建筑、防御塔和基地车即可获胜。</li></ol></article>
+</div>
+<p class="note"><strong>卡在某一步时</strong>　按空格暂停，再按 <kbd>F2</kbd> 从这一步重练。离开教程后检查点清除。战斗中直接按 F2 会选择作战部队。</p>
+</section>
+<section id="controls"><div class="flag"><b>02</b>建造与生产</div><h2>守着前线也能在基地下单</h2>
+<p>单按栏目键保留选兵。按住 Ctrl 可查看后排卡片的快捷键。在「设置 → 操作与视听」中能分别开启「下单即选址」和「常显生产键位」。</p>
+<div class="pairs">
+<dl>
+<div><dt><kbd>B</kbd>　<kbd>Shift</kbd> + <kbd>B</kbd></dt><dd>建筑栏与防御栏。同一座指挥部可以同时预制两种建筑。</dd></div>
+<div><dt><kbd>Enter</kbd> 或同键再按</dt><dd>选址或改址。Ctrl + Enter 指定主建筑，Shift + Enter 指定防御。围墙等预制完成再拖动连建。</dd></div>
+<div><dt>选址时按住 <kbd>Alt</kbd></dt><dd>吸附附近合法空位。左键确认，完工自动部署。位置被占时保留建筑，按 Enter 改址。</dd></div>
+<div><dt>右键或 <kbd>Esc</kbd></dt><dd>取消当前预览，保留订单和原标记。普通状态下右键订单才会撤单。</dd></div>
+<div><dt><kbd>Ctrl</kbd> + <kbd>H</kbd></dt><dd>轮选基地车和指挥部。多个基地时，Shift 加建筑卡可在空闲基地再预制一座。</dd></div>
+<div><dt><kbd>Ctrl</kbd> + <kbd>退格</kbd></dt><dd>跨栏目撤回最近一笔仍在队列中的订单。没有 Ctrl 时只撤回待执行的路点。</dd></div>
+</dl>
+<dl>
+<div><dt><kbd>I</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd></dt><dd>步兵、战车、海军、空军。按住 Ctrl 加对应键，轮选兵营、重工厂、船厂和机场。</dd></div>
+<div><dt><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd></dt><dd>前三张生产卡。第 4 到 10 张为 Ctrl 加 A、S、D、Z、X、C、T。</dd></div>
+<div><dt><kbd>F4</kbd>　<kbd>Shift</kbd> + <kbd>F4</kbd></dt><dd>重复上次单位订单，按住 Shift 最多补 5 个。碾压演练中 F4 仍是重置。</dd></div>
+<div><dt>生产卡左键 / 右键</dt><dd>下单 / 撤回最新同类订单。单位卡按住 Shift 一次最多处理 5 个，受资金和队列限制。</dd></div>
+<div><dt>下方订单左键 / 右键</dt><dd>左键定位产线或给建筑选址。右键只撤回这一笔。Page Up、Page Down 翻页。</dd></div>
+<div><dt>生产建筑右键地面</dt><dd>设置集结点。按 A 再左键设攻击移动旗，X 取消。右键下方编队标记可绑定自动增援。</dd></div>
+</dl></div>
+<p class="note"><strong>选址标记只保留在当前战局。</strong>　单机读档时请重新标记未落地的建筑。回放只会重现实际发出的建造指令。</p>
+</section>
+<section id="online">
+<div class="flag"><b>03</b>联机对战</div><h2>一人开房，另一人粘贴邀请</h2>
+<div class="split"><div>
+<article><h3>同一局域网</h3><p>两人都按 <kbd>P</kbd>。房主填昵称、选阵营、地图和起始资金，点「在这台电脑上开房」。多张网卡时切换到对方能够访问的本机地址，点「复制邀请」。房主需保持游戏和房间开启。</p></article>
+<article><h3>连接公网服务器</h3><p>房主填已部署的游戏服域名，例如 <code>wss://pvp.example.com/ws</code>，点「在服务器上创建房间」。地址仅作格式示例。部署方法见 Linux 服务端包中的 README.md。</p></article>
+<article><h3>加入并准备</h3><p>对方在联机页按 <kbd>Ctrl</kbd> + <kbd>V</kbd>，地址和六位房间码会自动分开。选好阵营，点「加入房间」。双方点「准备战斗」后倒计时 3 秒。开局基地车已选中，按 <kbd>F</kbd> 展开。</p></article>
+</div>
+<figure><a href="前线-联机.png" target="_blank" rel="noopener"><img width="1120" height="700" src="前线-联机.png" loading="lazy" alt="联机设置，左边是昵称和房主参数，右边是局域网和服务器连接"></a><figcaption>房主选择断潮湾或双岬海峡。双方各有一份等额的起始资金，也可以选择相同阵营。在联机设置页按 F1 可打开本指南。</figcaption></figure>
+</div>
+<div class="split"><figure><a href="前线-攻坚.png" target="_blank" rel="noopener"><img width="1120" height="700" src="前线-攻坚.png" loading="lazy" alt="双人实测中蓝色部队侦察并攻击西岸指挥部"></a><figcaption>东侧玩家抵达西岸，集火敌方指挥部。你控制的部队始终显示为蓝色。</figcaption></figure>
+<div><article><h3>说句话，或者发快捷消息</h3><p>房间里按回车开始输入。战斗中按 <kbd>O</kbd> 或 <kbd>/</kbd> 打开聊天。回车发送，Esc 退出输入。支持中文、粘贴、快捷短语、滚轮翻阅和屏蔽对方。</p></article>
+<article><h3>断线与再战</h3><p>打开菜单或聊天时对局继续。意外掉线后战场暂时冻结，请保持游戏开启，等待自动重连。每人每局合计约 30 秒重连时间。超时后在线的一方获胜。</p><p>按空格打开菜单可以认输，需要再次确认。若在结算时掉线，席位保留期间连回会补发结果。按回车返回房间，再次准备即可再战。Esc 离房。</p></article>
+</div></div>
+</section>
+<section id="help"><div class="flag"><b>04</b>常见问题</div><h2>遇到问题先看这里</h2>
+<details><summary>为什么建筑已经付钱，却没有落地？</summary><p>预制与部署分开。左键点下方订单或按 Enter 选址，按住 Alt 可吸附空位。检查视野、建造范围、陆地或海面、矿车通道和预留位置。单位占住地基时先把它移走。</p></details>
+<details><summary>工厂排满了，怎样给另一家下单？</summary><p>选中的工厂优先接单。满队列或机位不足时会查找可用产线。选中部队时下单会自动选择较短队列。也可以 Ctrl 加栏目键直接轮选目标工厂。</p></details>
+<details><summary>局域网邀请无法连接</summary><p>先核对版本和房间码。确保两台电脑可以互访，房主允许本游戏的专用网络 TCP 39711 入站。访客 Wi-Fi 可能隔离设备。多网卡时切换本机地址并重新复制邀请，127.0.0.1 仅供本机使用。</p></details>
+<details><summary>服务器显示正常，却进不了房间</summary><p>裸域名默认使用 WSS 和 443 端口，游戏路径默认为 /ws。确认域名证书有效，反向代理允许 WebSocket 升级。私网 IP 默认使用明文连接和 39711 端口。不要把邀请公开贴在群外。</p></details>
+<details><summary>会影响单机录像、存档或 Bot 训练吗？</summary><p>教程和联机独立运行，不写入单机存档位，不自动录像，也不把对局和聊天送入训练流程。单机的录像开关、对手选项和开局金额保持原值。</p></details>
+</section>
+</main>
+<footer><span>铸潮　/　0.11.8　前线指挥</span><a href="指挥官手册.html">装备与科技手册</a><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>

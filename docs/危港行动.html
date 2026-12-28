@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>危港行动 · 战役指南 | 铸潮</title>
+<style>
+:root{--bg:#091822;--nav:#0b202b;--line:#274555;--text:#eef6fa;--dim:#b6cbd5;--gold:#ffc664;--cyan:#68e1d4}
+*{box-sizing:border-box}html{scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);background:var(--nav)}.bar,main,footer{width:min(1200px,91%);margin:auto}
+.bar,nav,footer{display:flex;align-items:center;gap:24px}.bar{min-height:74px;justify-content:space-between}nav{font-size:15px}a{color:var(--cyan);text-underline-offset:.29em}a:hover,a:focus-visible{color:var(--gold)}
+nav a,.brand{text-decoration:none;color:var(--text)}.brand{display:inline-flex;align-items:center;gap:12px;letter-spacing:.12em;font-weight:700;font-size:19px}
+main>section{padding:54px 0;border-bottom:1px solid var(--line)}
+.intro,.split,.pair{display:grid;gap:5%;grid-template-columns:.88fr 1.32fr;align-items:center}
+.pair{align-items:start;grid-template-columns:1fr 1fr;gap:6%}
+figure,h1,h2,h3,p,ol,dl,dd{margin:0}figure a{display:block}figure img{display:block;width:100%;height:auto;box-shadow:0 17px 32px #03101b55;border-radius:6px;border:1px solid #446076}
+figcaption{color:var(--dim);font-size:14px;padding-top:12px}
+small{color:var(--cyan);font-size:15px;letter-spacing:.12em;font-weight:700}
+h1,h2,h3{line-height:1.35;text-wrap:balance}h1{font-size:clamp(44px,5.5vw,76px);letter-spacing:.06em;margin:12px 0 18px}h2{font-size:clamp(27px,3vw,37px);margin:10px 0 19px}h3{font-size:21px;margin-bottom:12px}
+p,li,dd{color:var(--dim)}strong,dt{color:var(--text);font-weight:700}p+p{margin-top:14px}kbd{background:#152f3c;border:1px solid #436074;border-bottom-width:2px;border-radius:4px;color:#fff0cf;font:600 15px/1.6 Consolas,monospace;padding:2px 6px;white-space:nowrap}
+ol{padding-left:1.58em}li{margin-top:12px;padding-left:4px}li::marker{color:var(--gold);font-weight:700}
+.tag{display:flex;align-items:center;gap:15px;margin:21px 0 17px;color:var(--gold);font-size:17px;font-weight:700}
+.tag:before{content:"";height:3px;background:var(--gold);width:43px}
+.note{padding:15px 18px;background:#122e39;border-left:3px solid var(--cyan);margin-top:21px}
+dl div{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:144px 1fr;gap:10px}
+footer{min-height:108px;font-size:14px;color:var(--dim);justify-content:space-between;flex-wrap:wrap}
+@media(max-width:910px){.intro,.split,.pair{grid-template-columns:1fr;gap:26px}main>section{padding:38px 0}.bar,nav{gap:14px}.bar{flex-wrap:wrap;padding:13px 0}.brand{font-size:17px}nav{font-size:14px}footer{padding:24px 0;gap:16px}}
+@media(max-width:520px){.bar{display:block}.brand{margin:3px 0 8px}nav{justify-content:space-between}dl div{grid-template-columns:115px 1fr}body{font-size:15px}kbd{font-size:14px}}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><a class="brand" href="#top"><svg width="29" height="28" viewBox="0 0 32 30" aria-hidden="true"><path d="M2 10 16 2l14 8M2 19l14-8 14 8" fill="none" stroke="#ffc664" stroke-width="4"/><path d="M8 23h16l-8 6z" fill="#ffc664"/></svg>铸潮　/　战役指南</a>
+<nav aria-label="页面导航"><a href="逆潮夺港.html">逆潮夺港</a><a href="#hold">港区阻击</a><a href="#strike">空桥反击</a><a href="#orders">操作速查</a><a href="新手与联机.html">教程与联机</a></nav>
+</div></header>
+<main>
+<section class="intro">
+<div><small>断潮湾　/　单人战役</small><h1>危港行动</h1>
+<p>第一关从<a href="逆潮夺港.html">北港群岛</a>出发。这里是两关支线的攻略，先守住西岸，再带领空降队反攻东岸。三关都能直接游玩。</p>
+<div class="tag">从主菜单出发</div>
+<p>按 <kbd>C</kbd> 选战役，用 <kbd>1</kbd>、<kbd>2</kbd> 或 <kbd>3</kbd> 切换任务，按 <kbd>Enter</kbd> 出发。想先熟悉目标，在选关页按 <kbd>F3</kbd> 看战役图鉴。</p>
+<p>海燕、燃油桶和三种港区民房仅在战役中出现。常规遭遇战仍可生产原有的苍鹭运输机。</p>
+</div>
+<figure><a href="危港行动-空投.png"><img src="危港行动-空投.png" alt="蓝队海燕飞越东岸，六名士兵分批跳伞" width="1600" height="900"></a>
+<figcaption>海燕的单次载员为 6 人。第三关可以自选投放点。点击任意实机截图均可放大。</figcaption></figure>
+</section>
+<section class="split" id="hold">
+<div><small>02　/　防御</small><h2>在港区拦截空降兵</h2>
+<p>保护西岸指挥部 <strong>90 秒</strong>。最后一波来袭后，清掉余下的进攻部队也能提前过关。</p>
+<ol>
+<li>开局已选中三名防空兵。<strong>右键渔港货栈</strong>进驻，监视东边的金色空投标记。</li>
+<li>等三人全部进楼，按 <kbd>F2</kbd> 选全军，右键下方的<strong>渡轮客站</strong>。能驻扎的步兵会进入楼内，车辆留在外面。</li>
+<li>向东前推防空车，争取在海燕打开舱门前击落它。最后一波有两架敌机，别忘了南侧。</li>
+</ol>
+<p class="note"><strong>海关钟楼、渔港货栈、渡轮客站</strong>沿用中立驻军楼的规则。每栋 1,580 点耐久，最多 6 名步兵，射程增加 3 格。楼被毁时，驻军会受伤撤离。</p>
+</div>
+<figure><a href="危港行动-拦截.png"><img src="危港行动-拦截.png" alt="红队飞机被击落，右边三名已经跳伞的士兵继续降落" width="1600" height="900"></a>
+<figcaption>这架飞机被击落时有 3 人还在机上，另外 3 人已经跳伞。别让跳伞的人突破防线。</figcaption></figure>
+</section>
+<section class="split" id="strike">
+<div><small>03　/　进攻</small><h2>为海燕打开一条航线</h2>
+<p>保住西岸指挥部，同时攻克东岸指挥部。海燕从西向东飞，耐久 <strong>275</strong>，速度 <strong>14 格 / 秒</strong>。</p>
+<ol>
+<li>用开局的装甲队<strong>右键点射前沿防空塔左边的燃油桶</strong>，让连爆摧毁塔。鼠标悬停会标出连爆范围，圈内有友军时会出现红字提醒。</li>
+<li>按 <kbd>Alt</kbd> + <kbd>V</kbd>。避开红色防空圈，左键点战场或小地图上的陆地。可先试试敌方指挥部南边的空地。飞机起飞后不能改航。</li>
+<li>按 <kbd>A</kbd>，点敌方指挥部前面的空地，让坦克沿路还击。等士兵落地后按 <kbd>V</kbd>，再右键敌方指挥部集火。</li>
+</ol>
+<p class="note">共 <strong>3 架次</strong>，两次起飞间隔 14 秒。出发时需要 7 个空闲人口，包含运输机本身。选择海面不会消耗架次。</p>
+</div>
+<figure><a href="危港行动-连爆.png"><img src="危港行动-连爆.png" alt="三只油桶连续爆炸，摧毁前沿防空塔" width="1440" height="900"></a>
+<figcaption>油桶有 48 点耐久。爆炸会伤害 6.5 格内双方地面单位和建筑，空中的飞机不受影响。近处油桶也可能被引爆。</figcaption></figure>
+</section>
+<section id="orders"><small>速查　/　战场指令</small><h2>临场操作</h2>
+<div class="pair"><dl>
+<div><dt><kbd>Alt</kbd> + <kbd>G</kbd></dt><dd>定位当前威胁或任务目标。任务栏右上角可以收起提示。</dd></div>
+<div><dt><kbd>F</kbd></dt><dd>选中一栋己方驻军楼后，撤出里面的步兵。</dd></div>
+<div><dt><kbd>F3</kbd></dt><dd>选中海燕、油桶或民房时查看对应模型。按方向键切换，鼠标拖动旋转，滚轮缩放。</dd></div>
+</dl><dl>
+<div><dt><kbd>右键</kbd> 或 <kbd>Esc</kbd></dt><dd>取消尚未确认的空投。不会损失架次。</dd></div>
+<div><dt><kbd>空格</kbd> 后 <kbd>F2</kbd></dt><dd>回到本关检查点。第一关与第三关会在起飞前保留现场，方便改换投放点。战斗中直接按 F2 是选全军。</dd></div>
+<div><dt><kbd>Enter</kbd></dt><dd>胜利后前往下一关或返回选关页。失败后重试。换关、重新开始或退出会清除旧检查点。</dd></div>
+</dl></div></section>
+</main>
+<footer><span>铸潮　/　0.11.8　危港行动</span><a href="指挥官手册.html">装备与科技手册</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>领航复盘 · 铸潮</title>
+<link rel="stylesheet" href="chart.css">
+<script defer src="details.js"></script>
+<script defer src="ledger.js"></script>
+<script defer src="review.js"></script>
+<script defer src="results.js"></script>
+</head>
+<body>
+<header><div class="shell mast">
+ <a href="#compare" class="brand" aria-label="领航复盘首页"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 36 36"><path d="M18 1 34 28 18 22 2 28Z" fill="none" stroke="#7ceadc" stroke-width="2.2"/><path d="M18 9 26 23 18 20 10 23Z" fill="#7ceadc"/><path d="M3 33 18 27 33 33" fill="none" stroke="#f6bd73" stroke-width="2.4"/></svg><b>铸潮</b><span>领航复盘</span></a>
+ <nav><a class="active" href="#compare">对照录像</a><a href="#score">实战测试</a><a href="#training">训练记录</a><a href="rivals.html">五档对手</a></nav>
+ <div class="stamp"><i></i> 离线复盘 <span>0.11.8</span></div>
+</div></header>
+<main class="shell">
+<section id="compare">
+ <div class="eyebrow">
+  <label>战术档案 <select id="case" aria-label="选择战术主题"></select></label>
+  <span id="scenario"></span>
+  <button type="button" id="guide">如何看完整录像</button>
+ </div>
+ <div class="lead">
+   <div><h1 id="headline">运兵船与第二战线</h1><p id="intro"></p></div>
+   <div class="settings">
+    <div class="toggle" role="group" aria-label="地图可见范围">
+     <button type="button" data-pov="0" aria-pressed="true">全局</button><button type="button" data-pov="1" aria-pressed="false">己方可见</button><button type="button" data-pov="2" aria-pressed="false">对手可见</button>
+    </div>
+    <div id="sidenote">赛后全局数据 · 可切换可见单位</div>
+   </div>
+ </div>
+ <div class="stage" id="panes"></div>
+ <div class="legend">
+  <span><i class="ours"></i>研究方</span><span><i class="theirs"></i>对手</span>
+  <span><b>▣</b> 建筑</span><span><b>◆</b> 金矿</span><span><b>＋</b> 设施</span><span><b>△</b> 航空</span>
+  <span id="emphasis">高亮运兵船</span><span class="spacer"></span><span>指向或轻触单位查看详情</span>
+  <button id="magnify" type="button" aria-pressed="false">局部放大</button>
+ </div>
+ <div class="transport">
+  <div class="line1">
+   <button class="play" type="button" id="play" aria-label="播放或暂停">▶ 播放</button>
+   <button id="back" title="后退 5 秒" aria-label="后退 5 秒">−5</button><button id="forward" title="前进 5 秒" aria-label="前进 5 秒">+5</button>
+   <output id="now" aria-live="off">00:00</output>
+   <input id="seek" aria-label="同步进度" type="range" min="0" max="610" step=".05" value="0">
+   <span id="end">10:10</span>
+   <select aria-label="播放倍速" id="rate"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option><option value="16">16×</option><option value="32">32×</option></select>
+  </div>
+  <div class="marks"><span>关键时刻</span><div id="jumps"></div><span class="spacer"></span><span>空格 播放 / 暂停　← → 快进快退</span></div>
+ </div>
+ <div id="readouts" class="stage"></div>
+ <footer><p id="resolution"></p><p id="verified"></p></footer>
+</section>
+<section id="score" hidden></section>
+<section id="training" hidden></section>
+</main>
+<dialog id="how">
+ <form method="dialog"><button aria-label="关闭" id="close">×</button></form>
+ <h2>看完整 3D 对局</h2>
+ <ol><li>记下想看的分支编号，例如 <strong>g01-02</strong>。</li><li>启动 <b>Tideforge.exe</b>，在主菜单按 <kbd>O</kbd>。</li><li>打开游戏目录里的 <code>arena/helm/films</code>，选择对应的 <code>.tfr</code> 文件。也可以用下方的直达链接保存副本。</li></ol>
+ <p>回放由游戏按录制指令逐帧执行，支持调速、暂停和拖动进度。浏览器只展示采样后的战术地图。图中的位置取整，数据点之间不推演战斗。</p>
+ <div id="which"></div>
+</dialog>
+<template id="chart">
+ <article class="pane">
+  <div class="panehead"><b class="letter"></b><select class="branch"></select><span class="outcome"></span><a class="film" title="完整录像文件"></a></div>
+  <div class="sea"><canvas width="1200" height="650"></canvas><div class="tip" hidden></div><div class="info"></div></div>
+  <div class="meter"></div>
+ </article>
+</template>
+<template id="comment"><article class="analysis"><h3></h3><p></p><div class="events"></div><section class="orelog" aria-label="各矿交矿记录" hidden></section><details class="reasoning" hidden></details><section class="receipts" aria-label="生产下单明细" hidden></section></article></template>
+</body></html>

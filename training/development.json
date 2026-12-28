@@ -1,0 +1,806 @@
+[
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "assault",
+     "start": 49,
+     "lane": 0,
+     "objective": "mine",
+     "home": 0,
+     "stance": 0
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "assault",
+   "limit": 720
+  },
+  150,
+  "e3e0faabd897e113"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "air",
+     "start": 35,
+     "lane": 20,
+     "objective": "mine",
+     "home": 2,
+     "stance": 0
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "air",
+   "limit": 720
+  },
+  114,
+  "fe505b370f2e1cd6"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "take",
+     "start": 6,
+     "lane": -14,
+     "objective": "troops",
+     "home": 1,
+     "stance": 0
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "take",
+   "limit": 720
+  },
+  151,
+  "ff1218a62cc6d86b"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "infantry",
+     "start": 12,
+     "lane": -14,
+     "objective": "mine",
+     "home": 0,
+     "stance": 0
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "infantry",
+   "limit": 720
+  },
+  134,
+  "172cf3b8484f3b2a"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "air",
+     "start": 6,
+     "lane": 13,
+     "objective": "mine",
+     "home": 2,
+     "stance": 1
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "air",
+   "limit": 720
+  },
+  90,
+  "3f6684e22abf55cd"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "capture",
+     "start": 6,
+     "lane": 13,
+     "objective": "power",
+     "home": 0,
+     "stance": 1
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "capture",
+   "limit": 720
+  },
+  114,
+  "85e07513e359e0a1"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "capture",
+     "start": 89,
+     "lane": 13,
+     "objective": "mine",
+     "home": 0,
+     "stance": 0
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "capture",
+   "limit": 720
+  },
+  174,
+  "81cd4a31c9bc944b"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "assault",
+     "start": 0,
+     "lane": -19,
+     "objective": "mine",
+     "home": 0,
+     "stance": 0
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "assault",
+   "limit": 720
+  },
+  136,
+  "117fc0c22df03899"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "take",
+     "start": 49,
+     "lane": -14,
+     "objective": "yard",
+     "home": 1,
+     "stance": 1
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "take",
+   "limit": 720
+  },
+  151,
+  "be94ad9e4e97a10d"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "wall",
+     "start": 81,
+     "lane": 0,
+     "objective": "yard",
+     "home": 0,
+     "stance": 1
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "wall",
+   "limit": 720
+  },
+  128,
+  "82958f505d2a32f3"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "infantry",
+     "start": 12,
+     "lane": 13,
+     "objective": "yard",
+     "home": 1,
+     "stance": 0
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "infantry",
+   "limit": 720
+  },
+  90,
+  "f377629fd0741a83"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "assault",
+     "start": 6,
+     "lane": 20,
+     "objective": "mine",
+     "home": 1,
+     "stance": 0
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "assault",
+   "limit": 720
+  },
+  90,
+  "12c99ed674825b6f"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "sapper",
+     "start": 0,
+     "lane": -14,
+     "objective": "mine",
+     "home": 1,
+     "stance": 1
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "sapper",
+   "limit": 720
+  },
+  150,
+  "75db4f1ec246a7ed"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "capture",
+     "home": 1,
+     "lane": 13,
+     "objective": "mine",
+     "stance": 0,
+     "start": 29
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "capture",
+   "limit": 720
+  },
+  120,
+  "e3552b7f5717db87"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "boom",
+     "home": 2,
+     "lane": -21,
+     "objective": "mine",
+     "stance": 1,
+     "start": 12
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "boom",
+   "limit": 720
+  },
+  134,
+  "95530fc1a03d7b2d"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "wall",
+     "home": 2,
+     "lane": -19,
+     "objective": "mine",
+     "stance": 0,
+     "start": 0
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "wall",
+   "limit": 720
+  },
+  114,
+  "4e14f7186240b04a"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "assault",
+     "home": 2,
+     "lane": -19,
+     "objective": "mine",
+     "stance": 0,
+     "start": 0
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "assault",
+   "limit": 720
+  },
+  116,
+  "c859c88263b45a61"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "air",
+     "home": 2,
+     "lane": 26,
+     "objective": "mine",
+     "stance": 0,
+     "start": 36
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "air",
+   "limit": 720
+  },
+  114,
+  "070f5322cae44389"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "air",
+     "home": 2,
+     "lane": 26,
+     "objective": "mine",
+     "stance": 1,
+     "start": 6
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "air",
+   "limit": 720
+  },
+  94,
+  "0824e8c5cd943e4c"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "take",
+     "home": 1,
+     "lane": -14,
+     "objective": "mine",
+     "stance": 1,
+     "start": 6
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "take",
+   "limit": 720
+  },
+  94,
+  "649cd71e26d64dec"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "take",
+     "home": 1,
+     "lane": -17,
+     "objective": "mine",
+     "stance": 1,
+     "start": 6
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "take",
+   "limit": 720
+  },
+  124,
+  "88fc0ab80a3c5d23"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "take",
+     "home": 1,
+     "lane": -14,
+     "objective": "mine",
+     "stance": 0,
+     "start": 3
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "take",
+   "limit": 720
+  },
+  151,
+  "7ae545294569197b"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "infantry",
+     "home": 0,
+     "lane": -14,
+     "objective": "mine",
+     "stance": 0,
+     "start": 6
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "infantry",
+   "limit": 720
+  },
+  134,
+  "0d56868c093cc1a4"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "infantry",
+     "home": 1,
+     "lane": -17,
+     "objective": "mine",
+     "stance": 0,
+     "start": 3
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "infantry",
+   "limit": 720
+  },
+  120,
+  "9f1a07cc5f25875b"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "boom",
+     "home": 2,
+     "lane": 13,
+     "objective": "mine",
+     "stance": 1,
+     "start": 12
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "boom",
+   "limit": 720
+  },
+  94,
+  "0d6d1c3582217950"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "sapper",
+     "home": 1,
+     "lane": -19,
+     "objective": "mine",
+     "stance": 1,
+     "start": 6
+    }
+   },
+   "map": "bay",
+   "f": "seawall",
+   "other": "sapper",
+   "limit": 720
+  },
+  120,
+  "1e5fdaeaed84ba3d"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": "Breaker",
+   "map": "bay",
+   "f": "seawall",
+   "other": "Breaker",
+   "limit": 720
+  },
+  90,
+  "2b5118c731b38e51"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "capture",
+     "home": 1,
+     "lane": 13,
+     "objective": "mine",
+     "stance": 0,
+     "start": 29
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "capture",
+   "limit": 720
+  },
+  170,
+  "9d571479ac681ea9"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "capture",
+     "home": 2,
+     "lane": 13,
+     "objective": "mine",
+     "stance": 0,
+     "start": 6
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "capture",
+   "limit": 720
+  },
+  130,
+  "29e22723535082d6"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "capture",
+     "home": 1,
+     "lane": 13,
+     "objective": "mine",
+     "stance": 1,
+     "start": 6
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "capture",
+   "limit": 720
+  },
+  150,
+  "0d7488f3b03bccc2"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "take",
+     "home": 1,
+     "lane": 26,
+     "objective": "yard",
+     "stance": 1,
+     "start": 6
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "take",
+   "limit": 720
+  },
+  90,
+  "f0892e7966528767"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "air",
+     "home": 2,
+     "lane": 26,
+     "objective": "mine",
+     "stance": 1,
+     "start": 6
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "air",
+   "limit": 720
+  },
+  154,
+  "da34e3c9887a9c9e"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "take",
+     "home": 1,
+     "lane": -14,
+     "objective": "mine",
+     "stance": 1,
+     "start": 6
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "take",
+   "limit": 720
+  },
+  124,
+  "e17c56fb01dab009"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "take",
+     "home": 1,
+     "lane": -17,
+     "objective": "mine",
+     "stance": 1,
+     "start": 6
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "take",
+   "limit": 720
+  },
+  124,
+  "ab4c1fb25738e3d1"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "take",
+     "home": 1,
+     "lane": -14,
+     "objective": "mine",
+     "stance": 0,
+     "start": 3
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "take",
+   "limit": 720
+  },
+  94,
+  "0857048973d94ecf"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": {
+    "module": "gambit",
+    "params": {
+     "book": "wall",
+     "home": 2,
+     "lane": 0,
+     "objective": "mine",
+     "stance": 0,
+     "start": 6
+    }
+   },
+   "map": "strait",
+   "f": "gale",
+   "other": "wall",
+   "limit": 720
+  },
+  124,
+  "860ab3256501993d"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": "Roller",
+   "map": "strait",
+   "f": "gale",
+   "other": "Roller",
+   "limit": 720
+  },
+  90,
+  "9c3faceb0a364fd3"
+ ],
+ [
+  {
+   "bot": "Breaker",
+   "rival": "guard114",
+   "map": "strait",
+   "f": "gale"
+  },
+  118,
+  "85c835ac31be2669"
+ ]
+]

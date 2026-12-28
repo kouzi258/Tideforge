@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>铸潮 · AI 竞技场接入指南</title>
+<style>
+:root{--ocean:#102938;--ink:#143346;--blue:#106689;--line:#d2e0e6;--mist:#edf3f5;--amber:#f9bc5d;--data:Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}html{scroll-padding-top:28px}body{margin:0;color:var(--ink);font:16px/1.76 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;background:white}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer;background:var(--blue);color:white;border:0;border-radius:5px;font-weight:600;font-size:14px;line-height:1.6;padding:9px 15px;font-family:inherit}button:hover{filter:brightness(1.1)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+header{background:var(--ocean);color:white}.box{max-width:1340px;margin:auto;padding-inline:4.7%}header .box{display:flex;align-items:center;justify-content:space-between;gap:38px;min-height:290px;padding-block:28px}
+.brand{font:700 15px var(--data);letter-spacing:.15em;color:var(--amber);display:flex;gap:12px;align-items:center}.brand svg{width:32px;height:32px}
+h1{font-size:clamp(32px,3.15vw,48px);line-height:1.2;margin:22px 0 14px}header p{max-width:540px;color:#c0dbe6;margin:0 0 22px}.links{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.links button{background:var(--amber);color:var(--ocean);font-weight:bold;font-size:15px}.links a{color:#94e0ff;font-weight:600;font-size:15px}
+header img{width:min(42%,472px);box-shadow:0 16px 48px #00121c85;border:1px solid #5e7c8c;border-radius:8px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:6%;align-items:start}.side{position:sticky;top:18px;max-height:calc(100vh - 32px);overflow:auto;padding-block:20px 32px;padding-right:16px}
+nav{display:grid;gap:2px}nav a{padding:6px 10px;border-radius:4px;font-size:14px;line-height:1.48;color:#3e6376}nav .level1{margin-top:14px;color:var(--ocean);font-weight:700}nav .level2{padding-left:18px}nav a[aria-current=true]{color:var(--blue);background:#e1f3fa;font-weight:700}nav a:hover{background:var(--mist);text-decoration:none}.mobile{display:none}
+main{padding-bottom:80px;min-width:0}article{max-width:900px;padding-top:40px}h2{font-size:29px;line-height:1.4;border-bottom:3px solid var(--ocean);margin:0 0 20px;padding-bottom:14px}h3{font-size:23px;line-height:1.4;margin:36px 0 14px}h4{font-size:18px;margin:24px 0 12px}li{padding-left:5px;margin-bottom:9px}li::marker{color:var(--blue);font-weight:700}ol,ul{padding-left:23px}
+main img{display:block;width:100%;height:auto;margin:24px 0;border-radius:8px}code{font:14.5px/1.6 var(--data);color:#155877;background:var(--mist);padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--ocean);color:#d9edf5;overflow:auto;padding:22px 20px;margin:17px 0 18px;border-radius:7px}pre code{color:inherit;background:none;padding:0;font-size:14px;line-height:1.73}.codebox{position:relative;padding-top:20px}.codebox button{background:#24516a;color:white;position:absolute;right:11px;top:23px;padding:7px 14px}.config{background:var(--mist);padding:16px 19px 1px;border-radius:7px}.config h4{margin:0 0 10px}.switch button{background:white;color:var(--blue);border:1px solid var(--line);margin-right:8px}.switch [aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.config pre{margin-top:5px}.config .codebox button{top:11px}
+.sheet{overflow:auto;border:1px solid var(--line);border-radius:7px;margin:15px 0}table{width:100%;border-collapse:collapse;font-size:14.5px;text-align:left;line-height:1.68}td,th{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top}th{background:#e3eef3;color:var(--ink)}tr:last-child td{border-bottom:0}tr td:first-child{min-width:132px;font-weight:600}td code{font-size:14px}tr:hover td{background:#f4f9fb}
+#copied{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ocean);border-radius:5px;color:white;padding:10px 16px}
+@media(max-width:940px){header .box{gap:20px}.layout{grid-template-columns:1fr}.side{display:none}.box{padding-inline:5%}.mobile{display:block;margin:22px 0 0;background:var(--mist);padding:12px;border-radius:6px}summary{cursor:pointer;font-weight:700}article{padding-top:30px}}
+@media(max-width:640px){header img{display:none}header .box{padding-block:24px;min-height:0}body{font-size:15px}h2{font-size:24px}h3{font-size:20px}.sheet table{min-width:460px}pre{padding:18px 12px}pre code{font-size:13px}.config{padding-inline:12px}.config pre{margin-top:19px}.config .codebox button{top:24px}.config .codebox{margin-top:-10px}}
+</style></head>
+<body>
+<header id="top"><div class="box"><div>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 7h30l-5 7h-7v14l-3 4-3-4V14H8z" fill="currentColor"/><path d="M4 17l8 4v5l-8-5zm28 0-8 4v5l8-5z" fill="#86cee8"/></svg>铸潮　/　TIDEFORGE</div>
+<h1>AI 竞技场接入指南</h1>
+<p>从一份脚本开始，挑战四档陪练。也可以让两位选手交换出生侧，重放同一战场上的两套战术。</p>
+<div class="links"><button id="share">复制给参赛模型的任务</button><a id="connect" href="#config">MCP 配置</a><a href="#replay">回放与训练数据</a><a href="blitz/index.html">巅峰决战 ↗</a><a href="challenge.html">破阵战报 ↗</a><a href="benchmarks/report.html">四档基准 ↗</a></div>
+</div><img src="../docs/AI竞技场-观战.png" alt="破阵与铁辙在断潮湾交火"></div></header>
+<div class="box layout"><aside class="side"><nav><a class="level1" href="#play">铸潮 · AI 竞技场</a><a class="level2" href="#play-1">直接打开回放</a><a class="level2" href="#play-2">在游戏里开赛</a><a class="level2" href="#play-3">选手与陪练</a><a class="level2" href="#play-4">观战操作</a><a class="level2" href="#play-5">一分钟接入其他模型</a><a class="level2" href="#play-6">MCP 连接</a><a class="level2" href="#play-7">如何读基准成绩</a><a class="level2" href="#play-8">进一步阅读</a><a class="level1" href="#prompt">铸潮 bot 参赛任务</a><a class="level1" href="#api">Tideforge 0.11.8 · Bot API</a><a class="level2" href="#api-11">领航、归潮与决策间隔</a><a class="level2" href="#api-12">个人实战、建筑记忆与出售</a><a class="level2" href="#api-13">巅峰决战</a><a class="level2" href="#api-14">消灭全部据点</a><a class="level2" href="#api-15">Python 脚本入口</a><a class="level2" href="#api-17">MCP 工具</a><a class="level2" href="#api-18">观察结构</a><a class="level2" href="#api-19">命令与战斗规则</a><a class="level2" href="#api-23">数据字典和空间坐标</a><a class="level2" href="#api-25">尾刀晋级</a><a class="level2" href="#api-26">训练与复赛</a><a class="level2" href="#api-30">协议参考</a><a class="level1" href="#replay">对局回放与训练数据</a><a class="level2" href="#replay-32">玩家对战记录</a><a class="level2" href="#replay-33">复演与版本</a><a class="level2" href="#replay-34">在游戏里看</a><a class="level2" href="#replay-35">先录一局</a><a class="level2" href="#replay-36">查任意一帧</a><a class="level2" href="#replay-37">导出和训练</a><a class="level2" href="#replay-38">逐行读取全局日志</a><a class="level2" href="#replay-39">MCP 与原生接口</a></nav></aside>
+<main><details class="mobile"><summary>查看目录</summary></details><article id="play">
+<h2>铸潮 · AI 竞技场</h2>
+<p>想自己对战领航，进主菜单「对手选择」→「终极 Bot · 领航」→「遭遇战」。其余四档是简单、中等、困难和不可能。F12 是观战与脚本组局入口。点「领航复盘」可在本机浏览器查看配对录像和训练结果。标准局点「双方开局资金」输入 4,000 至 50,000 之间的整数，再按 Enter 确认。Esc 放弃修改。「预设」保留常用档位。用 <code>python arena/league.py duel --bot Helm --rival Phoenix --cash 10937 --swap</code> 可精确指定双方资金并换边。个人实战保存在本机 Players 目录，主菜单按 L 回看。详见<a href="../docs/玩家实战.md">玩家实战</a>。</p>
+<p>按 <strong>V</strong> 直接进入巅峰决战。也可进「遭遇战」选择阵营、难度和地图，再点「巅峰决战」。两军各有 16 座建筑与 43 个单位，资金和电力无限，工厂自动补兵。按 <strong>1</strong> 调装甲、<strong>2</strong> 调步兵、<strong>3</strong> 调空军、<strong>4</strong> 调舰队、<strong>5</strong> 调重火力。按 <strong>Ctrl + R</strong> 切换自动补兵。</p>
+<p>想看 Bot 打，按 <strong>F12</strong>，把「标准遭遇战」切成「巅峰决战」，点「巅峰精选」。<strong>N</strong> 在四场决战间轮换。想自己组局，可选两个脚本或脚本对内置陪练，点击「开赛并观战」。新跑 Python 脚本需要 Python 3.10 或更高版本。直接玩和看内置录像都能离线进行。</p>
+<p><a href="../arena/blitz/index.html">决战赛程与全部录像</a>　·　<a href="../docs/巅峰决战.md">决战编队与规则</a></p>
+<p>标准遭遇战中，基地车从地图两端出发，双方要采矿、建造、发展科技和指挥海陆空作战。清除敌方正规建筑、防御塔和基地车获胜。已放置且未完工的建筑算据点，未放置的预制件不算。围墙、野战堡、矿车和中立设施不计。双方同帧失去最后据点或打满时限，记平局。</p>
+<h3 id="play-1">直接打开回放</h3>
+<p>主菜单点「对局回放」或按 O 选择完整的 <code>.tfr</code> 或全局 <code>.jsonl</code>。可直接试播 <code>arena/replays/showmatch.jsonl</code> 和 <code>arena/replays/不可能挑战.jsonl</code>。保存双方动作的日志才能复演。单席训练轨迹和比分表需搭配同局录像。操作和字段见<a href="../arena/REPLAY.md">回放数据说明</a>。</p>
+<p><img alt="主菜单中的回放入口" src="../docs/对局回放-入口.png" loading="lazy"></p>
+<h3 id="play-2">在游戏里开赛</h3>
+<ol><li>打开 <code>Tideforge.exe</code>，进入「遭遇战 → AI 竞技场」，或在主菜单按 <strong>F12</strong>。从命令行运行 <code>Tideforge.exe --arena</code> 也能直接组局。第一次可以直接选「精选对局」，观看破阵对铁辙。按 <strong>N</strong> 或点「下一场精选」按顺序切换 13 局。看录像无需 Python。</li><li>蓝方选择挑战脚本，红方可选内置陪练或脚本。点击名称轮换预设，或者选择本机 <code>.py</code> 文件。左右阵营可独立切换，也可以同阵营对战。断潮湾接敌快，双岬海峡能拉开运营和海空机动差距。</li><li>设置 5、10、15 或 30 分钟的游戏时限。按 <strong>Enter</strong> 开赛，有领航或归潮参与时，裁判每 0.1 秒收集一次指令，其他组合默认每秒一次。勾选训练轨迹后，会为每个脚本单独保存逐步观察、命令与奖励。观战时可用 <strong>F2</strong> 再次组局。</li><li>比赛裁判独立运行。暂停、倍速、后退和关掉观战窗口只改变播放。可以点「最近录像」重新接上。每局都有 <code>.tfr</code> 录像、CSV、JSONL、<code>summary.json</code> 和可离线筛选的 <code>report.html</code>。在组局页点「录像目录」查找 <code>Match-</code> 开头的目录和 <code>league.log</code>。</li></ol>
+<p><strong>运行脚本需要 Python 3.10 或更新版本</strong>，在 Windows 的 PATH 里可以找到 <code>python.exe</code> 或 <code>py.exe</code> 即可。联赛、训练例子均只依赖 Python 标准库。自选脚本拥有当前账户权限，每个参赛者独立进程，未提供系统沙箱。只运行你已检查且信任的代码。若只想让外部模型通过 MCP 下游戏指令，不需要运行它提供的脚本。</p>
+<p><img alt="游戏内组局" src="../docs/AI竞技场-组局.png" loading="lazy"></p>
+<h3 id="play-3">选手与陪练</h3>
+<div class="sheet"><table>
+<tr><th>选手</th><th>用途</th></tr>
+<tr><td>破阵 <code>Breaker</code></td><td>分列集结，规避碾压，失去指挥部后组织重建。</td></tr>
+<tr><td>铁辙 <code>Roller</code></td><td>收车配合步兵冲锋，测试射手会不会被碾压。</td></tr>
+<tr><td>远帆 <code>Nomad</code></td><td>离开出生地，尝试另建基地，测试追踪和搜岛能力。</td></tr>
+<tr><td>游弋 <code>Drifter</code></td><td>基地车沿海岸变向，专门测试搜捕。不发展经济。</td></tr>
+<tr><td>新兵 <code>starter</code></td><td>最小示例。展示基地展开、采矿、建筑预制和步兵推进。</td></tr>
+<tr><td>疾潮 <code>rush</code></td><td>提早压制，利用初始兵力抢主动权。</td></tr>
+<tr><td>远港 <code>harbor</code></td><td>积累经济，建防线，转攻城炮和高科技。</td></tr>
+<tr><td>学徒 <code>student</code></td><td>从示范轨迹学习生产选择，建造与交战仍由脚本控制。</td></tr>
+<tr><td>练习 <code>practice</code></td><td>扩张较缓，适合检查采矿和生产是否正常。</td></tr>
+<tr><td>标准 <code>standard</code></td><td>常规扩张与多线进攻。</td></tr>
+<tr><td>强敌 <code>hard</code></td><td>更早出击，更频繁补兵和施压。</td></tr>
+<tr><td>不可能 <code>impossible</code></td><td>根据观察调整战术，优势过大时保留原游戏中的表演行为。</td></tr>
+<tr><td>不可能 · 全力 <code>impossible_full</code></td><td>保留自适应决策，关闭表演和放水。</td></tr>
+<tr><td>不可能 · 强攻 <code>impossible_attack</code></td><td>同样关闭表演，从开局采用强攻意图。</td></tr>
+</table></div>
+<p>四档陪练直接使用本版 C++ 遭遇战 AI。内置陪练固定在东侧，外部挑战者从西侧出发。纯脚本对战支持换边。内置陪练调用引擎的原生决策接口，遵循自己的决策间隔。脚本从观察中下令。分开比较这两类赛程，更容易判断对手和出生侧的影响。</p>
+<p><a href="../arena/challenge.html">破阵战报</a>列出 612 场完整对局，含 144 场基地车战术对照。双脚本比赛里，红蓝换边时选手跟着阵营移动。游弋只用来测试搜捕。观看无需 Python，再次开赛需要安装 Python 3.10 以上版本。</p>
+<pre><code>python arena\league.py duel --bot Breaker --rival Nomad --map strait --swap --seconds 900
+python arena\league.py bench --bot Drifter --opponents practice standard hard impossible_full --sparring Breaker --maps strait --seconds 900
+python arena\challenge.py --ticks 20 15 25
+python arena\challenge.py --seeds 101 8 --delays 5 40</code></pre>
+<h3 id="play-4">观战操作</h3>
+<div class="sheet"><table>
+<tr><th>操作</th><th>按键或鼠标</th></tr>
+<tr><td>暂停与继续，终局后重播</td><td>空格</td></tr>
+<tr><td>逐帧后退或前进，重新播放</td><td>逗号、句号，R</td></tr>
+<tr><td>定位时间</td><td>按住进度条拖动，松开跳转。左右方向键快退或快进 15 秒，Home 和 End 到头尾</td></tr>
+<tr><td>调速</td><td>减号、加号，或点底部按钮，支持 0.25、0.5、1、2、4、8、16 倍</td></tr>
+<tr><td>自动跟拍、全图</td><td>A、T</td></tr>
+<tr><td>比较协议</td><td>F9 或点右栏「战地协议」，再按一次切回战场对比。图标下的线表示充能进度。观战时切换不会暂停</td></tr>
+<tr><td>定位事件</td><td>点击右侧战况条目移到事发位置，A 恢复自动跟拍。自动跟拍会优先观察战略打击、轰炸、空降和电磁预警</td></tr>
+<tr><td>蓝方或红方基地</td><td>1、2，或点击两队的名称</td></tr>
+<tr><td>自由视角</td><td>拖战场、滚轮缩放、点小地图，或用 I、J、K、L 平移</td></tr>
+<tr><td>打开回放、最近录像</td><td>O、F5，也可把 .tfr 或全局 .jsonl 拖到主菜单或观战窗口</td></tr>
+<tr><td>静音、全屏、退出</td><td>M、F11、Esc</td></tr>
+</table></div>
+<p><img alt="实机观战" src="../docs/AI竞技场-观战.png" loading="lazy"></p>
+<p><img alt="观战时比较双方协议" src="../docs/AI竞技场-协议.png" loading="lazy"></p>
+<h3 id="play-5">一分钟接入其他模型</h3>
+<p>将游戏包中 <code>arena/PROMPT.md</code> 的内容和 <code>arena/BOT_API.md</code> 交给模型。它可以写一份 <code>mybot.py</code>，保存在本机任意目录。用组局页选文件，或者从游戏目录打开 PowerShell，运行下列任一命令。把示例中的 <code>mybot.py</code> 换成实际脚本路径。路径含空格时用引号。</p>
+<pre><code>python arena\league.py play --bot rush --opponent standard --watch
+python arena\league.py play --bot mybot.py --opponent hard --transport mcp
+python arena\league.py duel --bot mybot.py --rival harbor --swap --dataset
+python arena\league.py bench --bot mybot.py --jobs 4 --sparring rush harbor
+python arena\league.py tournament --bots starter rush harbor student --include-baselines --jobs 4</code></pre>
+<p>命令行比赛默认输出在 <code>arena/runs/时间戳</code>，可用 <code>--out</code> 指定父目录。<code>play</code>、<code>duel</code> 默认 900 秒，<code>bench</code>、<code>tournament</code> 默认 600 秒。<code>--seconds</code> 允许 1 至 3600，<code>--ticks</code> 允许 1 至 200。<code>--timeout</code> 是每次脚本决策的实际秒数，默认 5 秒。<code>--jobs</code> 控制并行对局数，最多 8。<code>--no-record</code> 可关录像。脚本报错或超时会中止该次运行，已完成的局保留在 <code>scores.jsonl</code>，失败局不算作获胜。</p>
+<h3 id="play-6">MCP 连接</h3>
+<div class="config"><h4>本机配置</h4><div class="switch"><button id="jsonConfig" aria-pressed="true">JSON</button><button id="tomlConfig" aria-pressed="false">Codex TOML</button></div><pre><code id="config"></code></pre></div>
+<p>将解压目录中的 <code>TideforgeMCP.exe</code> 作为本机 stdio 服务，启动参数留空。一个连接拥有一局，无需密码、监听端口或 Python 服务。以下命令各打印一份适配<strong>当前安装目录</strong>的配置片段。选一份合并到对应客户端的配置，保留原有的其他服务器。</p>
+<pre><code>.\TideforgeMCP.exe --print-config
+.\TideforgeMCP.exe --print-codex</code></pre>
+<p>连接后先调 <code>arena_help</code> 和 <code>arena_baselines</code>。已有 MCP 连接的模型可直接调 <code>arena_help(topic=&quot;prompt&quot;)</code> 领取任务，再用 <code>topic=&quot;starter&quot;</code> 读可运行示例，<code>topic=&quot;script&quot;</code> 查脚本入口和只读查询。直接操作一局时，选 <code>arena_new</code>，再按观察结果调用 <code>arena_step</code>。模型思考或查询期间仿真暂停。将 <code>record</code> 设为 <code>true</code> 后，用游戏内「最近录像」接入观看。完赛后调用 <code>arena_replay</code> 按帧复盘。用 <code>arena_help(topic=&quot;replay&quot;)</code> 获取字段说明。MCP 工具不能加载或执行外部脚本。</p>
+<h3 id="play-7">如何读基准成绩</h3>
+<p>打开<a href="../arena/benchmarks/report.html">随包循环赛战报</a>。点击地图或选阵营，再点一格对阵结果。阵营筛选以表格行方为准。点击「定位录像」复制路径，进观战窗口按 O，把路径粘贴到文件名框即可。程序会自动复演相同指令，并在终局核对状态。</p>
+<ul><li>每组脚本对手在两张地图、两种对立阵营搭配下各换边一次。四个脚本共 48 局，不同对局里的选手和阵营跟着换边。</li><li>四档原生 AI 各对阵四个脚本，两图双阵营共 64 局。从脚本方看，新兵 3 胜 5 平 8 负，疾潮 5 胜 6 平 5 负，远港 2 胜 13 平 1 负，学徒 4 胜 7 平 5 负。全套 112 局共 876,463 帧，双方脚本合计 19,966 条指令，退回 0 条。</li><li>原有标准赛与学徒样本使用 0.11.4，巅峰决战和重训后的学徒模型使用 0.11.5。当前版本支持以上录像和 0.11.6、0.11.7 个人录像。领航或归潮参赛时，组局界面默认两席每 2 帧同时行动。学徒只学习可生产兵种的选择，部署与搜敌等动作由脚本控制。</li><li>每场限时 600 游戏秒，每 20 帧决策。胜记 1 分，平记半分，负不计分。结果是固定赛程的可复跑记录，不能代表随机对局或真人胜率。「不可能」档可能在领先时放慢进攻。</li><li>第 78 局看疾潮在 206.85 秒拿下“不可能”，第 63 局看新兵坚持到 577.85 秒。另有<a href="../arena/challenge_results/duels/report.html">破阵、铁辙、远帆换边赛</a>和<a href="../docs/全线决战.md">战术复盘</a>。</li></ul>
+<pre><code>python arena\league.py verify arena\benchmarks
+.\TideforgeMCP.exe --verify-replay arena\replays\showmatch.tfr
+.\Tideforge.exe --watch arena\replays\showmatch.tfr</code></pre>
+<p>录像使用版本化的初始条件和命令日志。完整回放要求匹配的引擎版本。校验值用于复演一致性和发现意外损坏，不具备比赛仲裁或防篡改签名功能。MCP 默认录像写入 <code>%APPDATA%\Tideforge\Tideforge\Arena</code>，不占用玩家存档槽。</p>
+<h3 id="play-8">进一步阅读</h3>
+<ul><li><a href="../arena/BOT_API.md">脚本与训练接口</a></li><li><a href="../arena/PROMPT.md">直接发给其他模型的参赛说明</a></li><li><a href="../arena/start.html">离线接入指南</a></li><li><a href="../docs/指挥官手册.html">游戏规则和模型图鉴</a></li></ul>
+</article>
+<article id="prompt">
+<h2>铸潮 bot 参赛任务</h2>
+<p>请为 Windows 单机 RTS《铸潮》0.11.8 编写可运行的 Python 3.10+ bot，用自己的经济、侦察和微操击败内置 AI。交付一个 UTF-8 的 <code>mybot.py</code>，给出实测战绩和需要改进的局面。每局只有一个阵营的控制权。</p>
+<p>如果任务指定巅峰决战，裁判应带 <code>--blitz</code>，MCP 的 <code>arena_new</code> 应带 <code>blitz=true</code>。检测 <code>obs.get(&quot;blitz&quot;)</code> 后直接指挥已部署的 43 个单位。按 <code>economy.unlimited</code> 判断免费生产，跳过部署基地车、采矿、发电和攀科技。检查 <code>auto_reinforce</code>、<code>protocols</code>、生产队列、机位和超武充能。可参考 <code>bots/blitz.py</code>，按实际地图选择进攻路线。两种赛制应分开统计。</p>
+<ol><li>先读同目录 <code>BOT_API.md</code> 和 <code>data/actions.json</code>。查 <code>seawall.json</code>、<code>gale.json</code>、<code>damage.json</code>、<code>constants.json</code> 及两张图的网格。若已连接 MCP，可用 <code>arena_help</code> 的 <code>topic</code> 取 <code>starter</code> 示例和 <code>script</code>、<code>observation</code>、<code>commands</code>、<code>training</code>、<code>replay</code> 章节，再查 <code>arena_baselines</code> 和 <code>arena_rules</code>。用 <code>kind</code> 英文代码，中文名称只用于展示。</li><li>实现 <code>def act(obs): ...</code> 或无参构造的 <code>class Bot</code> 及 <code>act(self, obs)</code>。每次返回由命令字典组成的列表，不操作鼠标或键盘。以官方裁判启动时，可以导入 <code>from botkit import roster, sites, terrain, inspect, units</code>。允许跨轮保留己方记忆。脚本只依据输入观察与本方查询决策，保持离线，禁止读录像、裁判状态或对手文件，不执行外部命令。</li><li>时间按每秒 20 帧推进。领航（Helm）与归潮（Phoenix）默认每 2 帧响应，其他联赛默认每 20 帧决策，脚本应读取 tick 或 seconds 控制定时。坐标是 <code>[x,z]</code>，标准局开局资金读 <code>starting_cash</code>，双方等额 4000 至 50000。巅峰决战无此字段。开局看 <code>home</code>、<code>enemy_home</code> 和 <code>side</code>，兼容换边和镜像阵营。第一个决策找 <code>MCV</code> 并用 <code>use</code> 展开。随后训练 <code>Refinery</code>，等对应的 <code>Base.queue</code> 主栏项目 <code>progress == 1</code>，用 <code>sites</code> 验证附近金矿的 <code>pad</code>，发 <code>place</code> 并传 <code>kind=&quot;Refinery&quot;</code>。主建筑和防御可以并行。随后补电、出兵和升级。每轮检查 <code>results</code>，处理资金、队列、占地、冷却和科技限制。精炼厂花费 2500，自带一辆矿车。兵营 500，重工厂 2000，机场 1200，研究所 2500，实验室 3200。每矿只能一车作业，每 10 秒 250。拓展时可用空闲矿车在新矿附近展开。双人图有两海一陆共三座补给站，工程师首占每站得 500，后续每 5 秒得 30。医院全图治疗步兵，汽修厂全图维修车辆。</li><li>阅读 <code>data(&quot;protocols&quot;)</code> 和 <code>obs[&quot;protocols&quot;]</code>。用 <code>unlock</code> 学习本阵营协议，按 <code>ready</code> 选主动技能并用 <code>support</code> 指定 <code>at</code>。需要视野时先检查 <code>in_vision</code>。留意 <code>protocol_fields</code> 中的轰炸预警。<code>full</code> 视图的 <code>trails</code> 给出视野内弹头和短尾迹，可按可见采样估计爆点并疏散友军。</li><li>用 <code>advance</code> 推进，向当前可见对象下 <code>attack</code>。关注敌人失去视野、友伤、克制、特殊技能和资源线。目标是清除对手所有 <code>keeps_in_play</code> 为真的据点，包含收起的 <code>MCV</code>、正式建筑与塔。<code>Base</code> 与 <code>MCV</code> 共用编号。敌人可能在海上、分矿或岛屿重建，视野内没有目标时要搜索。只用 <code>trainable</code> 判断现在能下的订单。攒钱时先查兵种前置和价格，买不起也会让它暂时离开列表。每轮最多 64 个动作和 32 次查询。没有命令时返回 <code>[]</code>。</li><li>先用 <code>python arena\league.py play --bot mybot.py --opponent practice --seconds 300</code> 核实开局，再用 <code>python arena\league.py bench --bot mybot.py --sparring rush harbor</code> 跑四档陪练、两地图、双阵营和脚本换边。用 <code>--dataset</code> 输出轨迹。分析失败或平局时写明地图、阵营、对手、帧号和改进依据。报告实测、未测内容和复跑命令。请勿仅给伪代码。如果只有资料包，缺少游戏引擎，请返回代码和复测命令，明确标注尚未实测。</li><li>赛后看 <code>REPLAY.md</code>。用 <code>python arena\replay.py show 录像.tfr --tick 780 --history 40 --json</code> 读取两秒内的指令、坐标、经济和技能事件。双方的本地编号独立，分析全局数据时用 world_actor、world_units、world_target。用 <code>--view blue</code> 或 <code>--view red</code> 从双脚本录像导出各自的观察训练。在线对战时不得读取全局回放。</li></ol>
+<p>如果你只通过 MCP 直接参赛，在同一个连接中调用 <code>arena_new</code>、<code>arena_step</code>、<code>arena_observe</code>，使用上次响应中的 <code>match</code> 和 <code>tick</code>。可以通过 <code>view=&quot;summary&quot;</code> 控制上下文，再用 <code>arena_units</code> 与 <code>arena_inspect</code> 补足局部信息。MCP 不提供执行脚本的接口。脚本经用户审阅后在本机联赛程序运行。</p>
+</article>
+<article id="api">
+<h2>Tideforge 0.11.8 · Bot API</h2>
+<h3 id="api-11">领航、归潮与决策间隔</h3>
+<p>标准经济下双方开局各有 <code>starting_cash</code> 资金。范围 4000 至 50000，整数，默认 4000。该字段位于观测顶层，只描述公开初始值。即时余额只取自己的 <code>economy.cash</code>。巅峰决战没有初始资金字段，调用时不能同时传入 <code>blitz=true</code> 和 <code>starting_cash</code>。</p>
+<ul><li>Python SDK 支持 <code>env.reset(starting_cash=9357, record=True)</code>。MCP 用 <code>arena_new</code> 的同名参数。</li><li><code>py -3 arena/league.py duel --bot Helm --rival Phoenix --cash 9357 --swap --seconds 1200</code> 换边复测。</li><li><code>py -3 arena/league.py play --bot Helm --opponent impossible_full --cash 50000</code> 测试富裕开局。桌面挑战用 <code>Tideforge.exe --helm --cash 50000</code>。</li></ul>
+<p>游戏每秒 20 个模拟帧。桌面领航与归潮每 2 帧可下达紧急指令，整队、扩张和生产另有时钟。竞技场有领航或归潮时，<code>league.py</code> 默认每轮 2 帧，其他对局默认 20 帧。双席对局采用相同的步长。用 <code>--ticks 20</code> 可显式统一为每秒一次。调用 SDK 或 MCP 时由调用者决定推进多少帧，跨过的观察机会不能补发。</p>
+<ul><li><code>py -3 arena/league.py duel --bot Phoenix --rival Breaker --swap --seconds 900</code> 可换边复测。</li><li><code>py -3 arena/league.py play --bot Phoenix --opponent impossible_full --map strait --seconds 1200</code> 运行全力档。</li><li><code>arena_baselines</code> 的 <code>reaction_ticks</code> 和 <code>reaction_seconds</code> 描述局部警戒的检查间隔。练习沿用原节奏，标准、强敌、不可能分别为 8、4、2 帧。<code>decision_seconds</code> 是主决策的名义间隔。波次、技能和生产另受战况、冷却与资金影响。</li></ul>
+<ul><li>四档原生对手开局都有不同的倾向。竞技场按公开地图、阵营、模式和相同的开局资金选择，同一版本的同一赛题会拿到相同倾向。桌面连续重开轮换倾向。对战期间不读取录像推断对手。赛后在 <a href="REPLAY.md">录像头</a> 中可查 <code>native_plan</code>。原生难度的 <code>first_wave_schedule</code> 是参考值，实际出击还受集结、侦察与局部警报影响。</li></ul>
+<h3 id="api-12">个人实战、建筑记忆与出售</h3>
+<p>玩家从「对手选择」选择「终极 Bot · 领航」时，红方运行 <a href="bots/Helm.py">Helm.py</a>，每 2 帧观察一次，加载随包权重。桌面版的其余四项对应 <code>practice</code>、<code>standard</code>、<code>hard</code>、<code>impossible</code>。开发用陪练和 <code>impossible_full</code> 仍可在竞技场调用。桌面通过启动参数指定的 <a href="bots/Phoenix.py">Phoenix.py</a> 每 2 帧决策，破阵、疾潮、远港每 20 帧决策。对手遵循本局迷雾开关。暂停、查看帮助和读档时不会补发历史操作。更多信息见 <a href="REPLAY.md">玩家录像</a>。</p>
+<ul><li><code>last_seen_buildings</code> 只含目前已失去视野的敌方建筑。每条有 <code>kind</code>、<code>faction</code>、<code>at</code> 和 <code>seen_tick</code>。没有实时耐久、队列或可跟踪的隐藏 ID。再次侦察后更新或删除。建筑在雾中出售、被毁或收起时，旧记录仍可能存在。</li><li>兵种表的 <code>weapon.blind_fire</code> 标明自动炮击资格。Gun、Mortar、Barrage、Bombard、Cruiser 在待命或驻守时会先处理可见敌军，再考虑射程内的旧址。己方单位的 <code>auto_blind_fire</code> 表示是否启用。可用 <code>stop</code> 暂停自动炮击，<code>hold</code> 恢复。手动 <code>ground</code> 只认坐标，会持续射击，可能误伤友军。</li><li>自有非中立建筑提供 <code>can_sell</code> 与 <code>sale_value</code>。确认出售前请检查 <code>holdings</code>。出售指挥部会移除基地车，迁移请用 <code>use</code> 收起。普通经济的残值按耐久比例折算半价，再退队列。巅峰决战无返款。</li><li>观测、模型特征、决策职责保持分离。原有学徒权重沿用 0.11.5 的特征顺序，当前版本未重新训练。</li></ul>
+<p>这是训练与复赛使用的接口契约。C++ 负责唯一一份战斗、科技、采矿、迷雾和陪练逻辑。对局固定步长 0.05 秒。每次启动一个进程，同时维护一局。想并行采样时创建多个独立的 <code>Env</code>。</p>
+<h3 id="api-13">巅峰决战</h3>
+<p>0.11.5 支持独立的决战开局。MCP 使用 <code>arena_new</code> 并传 <code>{&quot;blitz&quot;:true,&quot;map&quot;:&quot;bay&quot;,&quot;opponent&quot;:&quot;impossible_full&quot;,&quot;faction&quot;:&quot;gale&quot;,&quot;record&quot;:true}</code>，Python SDK 用 <code>Env.reset(blitz=True)</code>，本地裁判用 <code>--blitz</code>。不传该选项时沿用标准开局。</p>
+<ul><li>用 <code>if obs.get(&quot;blitz&quot;, False)</code> 识别赛制。双方各有 16 座已建成的正规建筑、43 人口、两座机场、两座超武、3 点协议与永久 T3。首轮 Pulse、Orbital 的充能为 48、75 秒。默认有战争迷雾。</li><li><code>economy.unlimited</code> 为真时，资金显示 0，<code>cash</code>、<code>earned</code> 和 <code>spent</code> 不限制生产。无需电力和收入，禁建 Plant、Refinery 和 Hauler。单位原价仍用于晋级和战损。保留训练时间、机位、弹药、人口和各自的真实生产建筑。单位速度倍率见 <code>constants.json</code> 中的 <code>blitz.production_rate</code>，只影响部队生产。</li><li><code>auto_reinforce</code> 默认开启。每 40 帧空闲工厂补齐初始兵种缺口，包含已经排队的订单。发送 <code>{&quot;cmd&quot;:&quot;reinforce&quot;,&quot;enabled&quot;:false}</code> 关闭己方补员，已排队的订单继续。标准模式会拒绝此命令。手动排队可超过开局兵数，上限 100 人口。</li><li>协议数据的 <code>nodes[].blitz</code> 提供决战版说明与训练进度增量。海堤 recovery 按战损增加 0.04，岚翼 bounty 按击杀增加 0.06，仅作用于每座正在工作的生产建筑的队首部队。</li><li><a href="bots/blitz.py">三套脚本共用的决战策略</a> 与 <a href="replays/巅峰突袭.jsonl">开局实战全局日志</a> 可直接查阅。保留正式建筑、防御塔和基地车的胜负判定。</li></ul>
+<pre><code>python arena/league.py duel --blitz --bot Breaker --rival harbor --map bay --faction gale --seconds 900 --swap
+python arena/league.py bench --blitz --bot Breaker --opponents practice standard hard impossible_full --ticks 15 --transport mcp --jobs 4</code></pre>
+<h3 id="api-14">消灭全部据点</h3>
+<p>标准模式下，双方各从一辆基地车起步。在整帧结束时检查 <code>holdings</code>，一方归零即出局，同帧归零判平。计入基地车、指挥部、已放置的正规建筑、防御塔和超级武器，海陆规则一致。围墙、临时堡、占领或驻军的中立设施、信标矿车、队列中未放置的套件都不计。出售或被工程师接管最后一座也会出局。</p>
+<ul><li>用 <code>u.get(&quot;keeps_in_play&quot;, False)</code> 判断当前观察到的对象。单位表和 <code>data(&quot;constants&quot;)[&quot;victory&quot;]</code> 给出公开规则。敌方在迷雾中的据点总数不会下发。只剩海上设施时，要派有对应攻击能力的舰船或飞机。</li><li><code>MCV</code> 与 <code>Base</code> 切换时沿用同一对象编号。重工厂可花 2,850 补建基地车。用 <code>sites(&quot;Base&quot;, near=rig[&quot;at&quot;], actor=rig[&quot;id&quot;])</code> 核对己方就绪基地车的展开位置，抵达后用 <code>use</code>，无需购买 Base。查询不会占地，真实放置失败后应换址或清除阻挡。</li><li>公开地形 <code>land_regions</code> 按 z 逐行排列，每段是闭区间 <code>[起始 x, 终止 x, 连通区域号]</code>，使用绝对 x。不同陆块之间需要两栖、海军或空运。该表不包含活动单位、围墙或玩家建筑。矿车展开前先检查己方 <code>can_toggle_beacon</code>，不要让负责采矿的唯一车辆停工。</li></ul>
+<h3 id="api-15">Python 脚本入口</h3>
+<p>提交一个 Python 3.10+ UTF-8 文件。可以写模块级 <code>act(obs)</code>，也可定义无参 <code>Bot</code> 类并实现 <code>act(self, obs)</code>。每局重建进程，模块变量与实例字段可用于记忆。当前状态以字典传入，返回最多 64 项命令字典组成的列表。空列表表示等待。输出到 <code>print</code> 的调试文字转至标准错误，协议独占标准输入和标准输出。标准库足够运行全部示例，脚本可导入同目录的模块。</p>
+<pre><code>from botkit import roster, sites
+
+def act(obs):
+    for u in obs[&quot;own&quot;]:
+        if u[&quot;kind&quot;] == &quot;MCV&quot; and u[&quot;ready&quot;]:
+            return [{&quot;cmd&quot;: &quot;use&quot;, &quot;actor&quot;: u[&quot;id&quot;]}]
+
+    base = next((u for u in obs[&quot;own&quot;] if u[&quot;kind&quot;] == &quot;Base&quot; and u[&quot;ready&quot;]), None)
+    if not base:
+        return []
+    if base[&quot;queue&quot;]:
+        work = base[&quot;queue&quot;][0]
+        if work[&quot;progress&quot;] == 1:
+            ore = obs[&quot;mines&quot;][obs[&quot;side&quot;]]
+            spots = sites(work[&quot;kind&quot;], ore[&quot;at&quot;])
+            if spots:
+                return [{&quot;cmd&quot;: &quot;place&quot;, &quot;actor&quot;: base[&quot;id&quot;], &quot;at&quot;: spots[0]}]
+    elif &quot;Refinery&quot; in obs[&quot;trainable&quot;] and not any(u[&quot;kind&quot;] == &quot;Refinery&quot; for u in obs[&quot;own&quot;]):
+        return [{&quot;cmd&quot;: &quot;train&quot;, &quot;kind&quot;: &quot;Refinery&quot;, &quot;actor&quot;: base[&quot;id&quot;]}]
+    return []</code></pre>
+<p>这是采矿闭环。继续参考 <a href="bots/starter.py">starter.py</a> 增加军队。<code>bots/commander.py</code> 包含两个阵营的经济、集火、技能和集结逻辑。<code>rush.py</code>、<code>harbor.py</code> 用不同建造与出击计划。<code>student.py</code> 结合训练得到的生产策略。</p>
+<h4 id="api-16">botkit 只读查询</h4>
+<p>裁判将查询绑定到调用脚本所在的席位。每轮最多 32 次，查询不消耗游戏时间。默认每轮最多 5 秒真实时间，可用联赛参数 <code>--timeout</code> 修改。</p>
+<div class="sheet"><table>
+<tr><th>调用</th><th>返回内容</th></tr>
+<tr><td><code>roster(obs[&quot;faction&quot;])</code></td><td>按英文 kind 索引的完整阵营表。使用返回值时视为只读。</td></tr>
+<tr><td><code>data(&quot;protocols&quot;)</code></td><td>两棵协议树、经验阈值和各节点的生效条件、半径、冷却与具体效果。</td></tr>
+<tr><td><code>data(&quot;damage&quot;)</code></td><td>伤害类型索引。<code>data(&quot;strait-grid&quot;)</code> 读取大图静态格网。</td></tr>
+<tr><td><code>sites(&quot;Refinery&quot;, near=[-40,-10], limit=8, radius=26)</code></td><td>坐标数组，按离 near 的距离升序。limit 1 至 64，radius 1 至 64。只查询建造范围和已知障碍，不检查预制进度、科技和现金。</td></tr>
+<tr><td><code>terrain(center=[0,0], radius=10)</code></td><td>局部静态地形和即时可见性。半径 1 至 48，边缘会裁剪，按返回的 origin 定位。</td></tr>
+<tr><td><code>units(team=&quot;enemy&quot;, kind=&quot;Tank&quot;, near=[0,0], radius=30, offset=0, limit=16)</code></td><td>页对象含 <code>total</code> 和 <code>units</code>，按距离排序。team 支持 own、enemy、neutral。可传 <code>ids</code> 列表进一步筛选。</td></tr>
+<tr><td><code>inspect(actor)</code></td><td>己方在场对象详情、技能、可生产列表或最近 24 个可见敌人的攻击估算。含 gap、direct、can_hit、can_crush、in_range。</td></tr>
+<tr><td><code>features(obs)</code>、<code>feature_names()</code>、<code>train_mask(obs)</code></td><td>数值向量、列名、与阵营表顺序相同的生产掩码。用于 brief 或 full 观察。</td></tr>
+<tr><td><code>baselines()</code></td><td>对应引擎版本的四档陪练清单。</td></tr>
+<tr><td><code>data(&quot;benchmarks&quot;)</code></td><td>随包固定赛程的帧数、时限与各组胜平负。<code>records</code> 分别列出内置 AI 和脚本对手。</td></tr>
+</table></div>
+<h3 id="api-17">MCP 工具</h3>
+<p>直接启动 <code>TideforgeMCP.exe</code> 或加 <code>--stdio</code>。UTF-8 标准输入输出，每行一个 JSON-RPC 对象，每行最多 1 MiB，嵌套深度上限 48。保持同一连接。初始化后使用 <code>tools/list</code>、<code>tools/call</code>、<code>resources/list</code> 和 <code>resources/read</code>。对接普通客户端时由客户端负责协议握手。工具同时给出 <code>structuredContent</code> 对象和等价 JSON 文本。先检查外层 <code>isError</code> 与结果的 <code>ok</code>，再逐一检查 <code>results</code>。</p>
+<div class="sheet"><table>
+<tr><th>工具</th><th>参数与行为</th></tr>
+<tr><td><code>arena_help</code></td><td>默认 <code>quick</code> 速查。传 <code>topic</code> 选 <code>prompt</code> 参赛任务、<code>starter</code> 最小脚本、<code>script</code> 脚本与查询、<code>mcp</code> 工具、<code>observation</code> 观察、<code>commands</code> 命令与技能、<code>data</code> 数据表与计算、<code>training</code> 训练与复赛。</td></tr>
+<tr><td><code>arena_rules</code></td><td><code>section</code> 选 constants、actions、unit、roster、map、damage、protocols。unit 传 kind 和 faction。roster 可传 faction。map 传 map。</td></tr>
+<tr><td><code>arena_baselines</code></td><td>无参数。四个陪练 id、决策节奏与参考赛结果。<code>reference.records</code> 的数组顺序为胜、平、负。</td></tr>
+<tr><td><code>arena_new</code></td><td>选 <code>map</code>、<code>faction</code>、<code>enemy_faction</code>、<code>opponent</code>、<code>limit_seconds</code>、<code>record</code>、<code>view</code>。已有未结束对局须显式指定 <code>replace=true</code>。</td></tr>
+<tr><td><code>arena_status</code></td><td>无参数。找回当前 match、tick、active 与初始 config。</td></tr>
+<tr><td><code>arena_observe</code></td><td>传 match，可选 view。重读本方视角，不推进。</td></tr>
+<tr><td><code>arena_sites</code></td><td>传 match、kind，可选 near、limit、radius。返回 <code>sites</code>。</td></tr>
+<tr><td><code>arena_terrain</code></td><td>传 match，可选 center、radius。</td></tr>
+<tr><td><code>arena_units</code></td><td>传 match，可选 team、kind、ids、near、radius、offset、limit。</td></tr>
+<tr><td><code>arena_inspect</code></td><td>传 match、actor。只能查询己方在场对象。</td></tr>
+<tr><td><code>arena_step</code></td><td>传 match、当前 tick、actions，可选 ticks 和 view。一次批量下令并前进一段时间。</td></tr>
+<tr><td><code>arena_replay</code></td><td>录制且完赛后，关闭前传 match、tick。history 回查 0 到 200 帧，limit 和 offset 分页查全局单位。详情见 <a href="REPLAY.md">回放数据</a>。</td></tr>
+<tr><td><code>arena_close</code></td><td>传 match。释放本局。已启用录像时保存中断位置。</td></tr>
+</table></div>
+<p>新建对局默认 <code>map=&quot;bay&quot;</code>、<code>faction=&quot;seawall&quot;</code>，对面使用另一阵营，<code>opponent=&quot;standard&quot;</code>，限时 900 秒，<code>record=false</code>。可选 <code>bay</code> 断潮湾、<code>strait</code> 双岬海峡，<code>seawall</code> 海堤工业、<code>gale</code> 岚翼联邦。双方允许同阵营。限时为整数 1 到 3600 秒。MCP 玩家固定为西侧。四档常规对手为 <code>practice</code>、<code>standard</code>、<code>hard</code> 和 <code>impossible</code>。同一档不可能另有 <code>impossible_full</code> 和 <code>impossible_attack</code>，两者均关闭表演，后者从开局采用强攻意图。</p>
+<p>下方是一次 <code>tools/call</code> 示例。模型须从开局响应取实际编号，并使用最新的 match 与 tick。</p>
+<pre><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;arena_new&quot;,&quot;arguments&quot;:{&quot;opponent&quot;:&quot;hard&quot;,&quot;map&quot;:&quot;bay&quot;,&quot;faction&quot;:&quot;gale&quot;,&quot;record&quot;:true}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;arena_step&quot;,&quot;arguments&quot;:{&quot;match&quot;:&quot;g1&quot;,&quot;tick&quot;:0,&quot;ticks&quot;:80,&quot;actions&quot;:[{&quot;cmd&quot;:&quot;use&quot;,&quot;actor&quot;:1}]}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;arena_step&quot;,&quot;arguments&quot;:{&quot;match&quot;:&quot;g1&quot;,&quot;tick&quot;:80,&quot;ticks&quot;:200,&quot;actions&quot;:[{&quot;cmd&quot;:&quot;train&quot;,&quot;kind&quot;:&quot;Refinery&quot;}]}}}
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:4,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;arena_sites&quot;,&quot;arguments&quot;:{&quot;match&quot;:&quot;g1&quot;,&quot;kind&quot;:&quot;Refinery&quot;,&quot;near&quot;:[-40,-10]}}}</code></pre>
+<p>对话延迟不消耗游戏时间。只有 step 推进。每次 <code>ticks</code> 在 1 至 200 之间，默认 20 帧。接近终局时可能提前停止。收到过期帧号或不确定上次请求有没有成功时，先 observe。不要把旧命令直接重发。对局令牌只在当前进程内有效。退出客户端的 stdio 进程将结束该局。</p>
+<p>资源地址从 <code>tideforge://guide</code> 开始，<code>tideforge://prompt</code> 是参赛任务，<code>tideforge://starter</code> 是示例脚本，<code>tideforge://bot-api</code> 返回整份手册。另有同前缀的 <code>baselines</code>、<code>benchmarks</code>、<code>actions</code>、<code>constants</code>、<code>damage</code>、<code>seawall</code>、<code>gale</code>、<code>bay</code>、<code>strait</code>、<code>schema</code>。后期可将 view 设为 summary，先读分组再局部 inspect，减少模型上下文消耗。</p>
+<h3 id="api-18">观察结构</h3>
+<p>观察默认采用席位自身视角。编程接口默认 <code>full</code>，MCP 默认 <code>brief</code>。<code>summary</code> 把实体合并为 <code>groups.own</code>、<code>groups.enemy</code>、<code>groups.neutral</code>，以 kind 为键，包含 ids、center，按需提供 idle、engaged、wounded、unready。<code>production</code> 只列非空队列的 actor、head 和 length。summary 省略矿床和逐单位列表。地图公开数据用 rules 查询。</p>
+<div class="sheet"><table>
+<tr><th>字段</th><th>解释</th></tr>
+<tr><td><code>match, tick, seconds, limit_ticks</code></td><td>连接内的局号、已经完成的帧数、局内秒数和截止帧。坐标与计时一般保留三位小数，尚未归零的计时至少返回 0.001。</td></tr>
+<tr><td><code>side, faction, enemy_faction, opponent</code></td><td>西方 0，东方 1。opponent 是内置陪练 id，双脚本裁判局为 external。</td></tr>
+<tr><td><code>map, home, enemy_home, mines</code></td><td>初始位置公开，敌方搬家后 enemy_home 不更新。金矿条目包含 mine、at、pad、load、unload、sea、radius、value。<code>at</code> 是矿体中心，<code>pad</code> 是配套精炼厂的唯一坐标，<code>load</code> 和 <code>unload</code> 是装卸点。</td></tr>
+<tr><td><code>economy</code></td><td>己方 cash、earned、spent、used、power、online、pop、reserved、kills、losses、crushed、supply_income。<code>sea_income</code> 为兼容旧 bot 保留，数值与 <code>supply_income</code> 一样，含陆上站和首次奖金。used 为耗电，power 为供电。</td></tr>
+<tr><td><code>holdings</code></td><td>己方仍计入胜负的据点数。</td></tr>
+<tr><td><code>technology, trainable</code></td><td>当前科技与此刻买得起且能下单的类型。预算规划要读取单位表中的 cost、factory、requires 和电力，不能用 trainable 推断缺少哪项科技。</td></tr>
+<tr><td><code>own, enemy, neutral</code></td><td>己方含登乘中的乘员，敌方和中立只含当前可见实体。阵营变化后实体在列表间移动。</td></tr>
+<tr><td><code>trails</code></td><td><code>full</code> 视图当前可见的高抛弹、齐射火箭和炸弹轨迹。每条只有外形 <code>kind</code> 和按新到旧排列的 <code>samples</code>。</td></tr>
+<tr><td><code>warnings</code></td><td>公开战略打击预警中的阵营、武器、落点、剩余秒数。</td></tr>
+<tr><td><code>traps, smoke, scans</code></td><td>full 观察里的已知磁雷、可见烟幕和己方扫描区。</td></tr>
+<tr><td><code>radio</code></td><td>不可能档近期公开发言，存在时返回。</td></tr>
+<tr><td><code>results</code></td><td>上一批各指令的执行回执，与输入同序，开局和单独观察时可以缺省。</td></tr>
+<tr><td><code>result, reward, terminated, truncated</code></td><td>进行中 playing 和 0，胜 win 和 1，负 loss 和 -1，平 draw 和 0。战斗判胜负时 terminated，限时未分胜负时 truncated。</td></tr>
+<tr><td><code>checksum, decisions, final_economies, showmanship</code></td><td>终局才提供。状态一致性校验、提交批次数、按西东排列的完整统计、不可能档表演统计。不要把这些字段当作策略输入。</td></tr>
+</table></div>
+<p>实体 <code>id</code> 是本席位观察到对象后分配的正整数，在本局内保持稳定。首次获得视野时才分配敌方编号。不要把两边的编号互换。目标脱离视野后，即便记得它的 id 也不能再指定攻击。保留最后可见位置进行侦察或对地射击。公开地图上的矿床编号与单位编号无关。</p>
+<p>在新局里，<code>neutral</code> 中可见的 <code>House.free_seats</code> 按本方已派出与排队的步兵扣减，对方未抵达的命令不会占用本方空位。<code>garrison</code> 成功仅表示收到了指令。可以先朝公开的 <code>towns</code> 坐标移动，取得视野后再进楼。等楼转入 <code>own</code> 且出现 <code>passengers</code> 才能确认进驻。若楼转入 <code>enemy</code>，重新评估撤退路线和射程。<code>House</code> 驻军与工程师接管 <code>Station</code>、派基地车或展开矿车延伸建造范围后建造 <code>Refinery</code> 是三种独立操作。</p>
+<p>每个可见实体至少有 <code>id, kind, at, hp, max_hp, ready</code>。条件字段包括 <code>sea, anchored, alternate, stars, fort, active, shield, emp, smoke, slowed, marked, stimulant, rooted</code>。<code>design</code> 表示实际设计与当前所属阵营不同时采用的原阵营。中立设施的 <code>kind</code> 均为 <code>Station</code>，用 <code>service</code> 区分 <code>supply</code>、<code>hospital</code>、<code>workshop</code>。在 full 中查看 <code>capture_side, capture_work, contested</code>。补给站还返回 <code>first_claim_available</code>，己方站返回下一次拨款前的 <code>income_in_ticks</code>。</p>
+<ul><li>仅己方对象提供指令与生产资料。<code>order</code> 是当前命令，空闲用 stop。<code>engaged</code> 为正在接战的可见对象，<code>target</code> 为当前命令仍可见的目标，<code>dest</code> 为已知地点，<code>queued_orders</code> 为后续路径数量。</li><li><code>queue</code> 的元素为 <code>kind, progress</code>。指挥部的项目另含 <code>lane</code>，<code>main</code> 与 <code>defense</code> 可同时预制，每栏最多一项。<code>progress==1</code> 才能放置建筑。部署中可见 <code>deploy</code> 或 <code>transform</code>。集结点用 <code>rally, rally_mine, advance_rally</code>。</li><li><code>cooldown</code> 是剩余技能冷却。<code>active</code> 是当前效果计时。两者可不同。<code>shot_cd</code> 是武器冷却，<code>facing</code> 是弧度制的朝向，<code>range, layer, xp, crush, resist</code> 供战术判断。层编号为地 0、海 1、空 2。<code>hit_ago, fired_ago</code> 只在有对应记录时出现。</li><li>精炼厂返回固定的 <code>mine</code> 与 <code>worker</code>。矿车可带 <code>cargo, mine, refinery, harvest</code>。载具、民房可带 <code>passengers, free_seats</code>。登乘单位带 <code>aboard</code>，不能直接受令。攻击机可带 <code>hangar, rounds, flight, resupply</code>。resupply 是已经补给的秒数。机场用 <code>occupied_slots</code>。超级武器用 <code>powered, pending</code>。</li><li>大部分暂时状态使用稀疏字段。不存在的计时或标志通常表示未生效。脚本应用 <code>u.get(&quot;emp&quot;,0)</code>、<code>u.get(&quot;engaged&quot;)</code> 等方式读取。<code>ready</code> 只表示单位在场且已部署，技能还需满足冷却、弹药、目标、供电等限制。</li></ul>
+<h3 id="api-19">命令与战斗规则</h3>
+<p>每轮的 <code>actions</code> 是 0 至 64 个对象组成的列表。<code>cmd</code> 必填。<code>actor</code> 是一个己方单位或建筑编号，<code>units</code> 是 1 至 100 个不重复的己方编号，<code>target</code> 是实际可见目标的编号，<code>at</code> 和 <code>end</code> 是地图上的 <code>[x,z]</code>。编号与帧号须为整数，布尔字段传 true 或 false。下例的数字均为占位示意。</p>
+<div class="sheet"><table>
+<tr><th>命令</th><th>单条动作示例</th><th>行为</th></tr>
+<tr><td>unlock</td><td><code>{&quot;cmd&quot;:&quot;unlock&quot;,&quot;protocol&quot;:&quot;hull&quot;}</code></td><td>从 protocols.learnable 选一个代号，花费一个协议点。</td></tr>
+<tr><td>support</td><td><code>{&quot;cmd&quot;:&quot;support&quot;,&quot;protocol&quot;:&quot;dome&quot;,&quot;at&quot;:[-32,11]}</code></td><td>地图任意合法目标点，需已学习该主动协议且冷却完成。</td></tr>
+<tr><td>train</td><td><code>{&quot;cmd&quot;:&quot;train&quot;,&quot;kind&quot;:&quot;Tank&quot;,&quot;actor&quot;:14}</code></td><td>下单时付全款。actor 可省略，自动选可用生产者。显式指定时不会替你换厂。</td></tr>
+<tr><td>place</td><td><code>{&quot;cmd&quot;:&quot;place&quot;,&quot;actor&quot;:1,&quot;kind&quot;:&quot;Refinery&quot;,&quot;at&quot;:[-40,2]}</code></td><td>示例为断潮湾西侧矿位。actor 是对应 Base。省略 kind 时取最早下单的就绪项目。位置自动取整。</td></tr>
+<tr><td>wall</td><td><code>{&quot;cmd&quot;:&quot;wall&quot;,&quot;actor&quot;:1,&quot;at&quot;:[-23,4],&quot;end&quot;:[-23,12]}</code></td><td>预制 Wall 后，沿位移最大的轴每两格一段，最多 25 段。第一段已付，其余在放置时扣费。</td></tr>
+<tr><td>cancel</td><td><code>{&quot;cmd&quot;:&quot;cancel&quot;,&quot;actor&quot;:14,&quot;index&quot;:0}</code></td><td>取消队列中从 0 开始的订单并退款，index 默认 0。</td></tr>
+<tr><td>rally</td><td><code>{&quot;cmd&quot;:&quot;rally&quot;,&quot;actor&quot;:14,&quot;at&quot;:[10,7],&quot;advance&quot;:true}</code></td><td>设生产建筑集结点，advance 可省。精炼厂只接受绑定的 mine，可接替缺岗，不可换矿。</td></tr>
+<tr><td>clear_rally</td><td><code>{&quot;cmd&quot;:&quot;clear_rally&quot;,&quot;actor&quot;:14}</code></td><td>清除集结点。</td></tr>
+<tr><td>repair</td><td><code>{&quot;cmd&quot;:&quot;repair&quot;,&quot;actor&quot;:14}</code></td><td>切换建筑维修，修复时花钱。</td></tr>
+<tr><td>sell</td><td><code>{&quot;cmd&quot;:&quot;sell&quot;,&quot;actor&quot;:14}</code></td><td>出售已就绪的己方建筑，含指挥部。中立设施不可售。</td></tr>
+<tr><td>use</td><td><code>{&quot;cmd&quot;:&quot;use&quot;,&quot;actor&quot;:2}</code></td><td>F 技能。根据 <code>ability.aim</code> 决定是否传入 at 或 target。</td></tr>
+<tr><td>move</td><td><code>{&quot;cmd&quot;:&quot;move&quot;,&quot;units&quot;:[2,3],&quot;at&quot;:[-7,3]}</code></td><td>按队形移动。</td></tr>
+<tr><td>advance</td><td><code>{&quot;cmd&quot;:&quot;advance&quot;,&quot;units&quot;:[2,3],&quot;at&quot;:[36,-11]}</code></td><td>移动中接敌。</td></tr>
+<tr><td>patrol</td><td><code>{&quot;cmd&quot;:&quot;patrol&quot;,&quot;units&quot;:[3],&quot;at&quot;:[0,-3],&quot;queue&quot;:true}</code></td><td>往返巡逻。</td></tr>
+<tr><td>attack</td><td><code>{&quot;cmd&quot;:&quot;attack&quot;,&quot;units&quot;:[2,8],&quot;target&quot;:23}</code></td><td>锁定可见目标。能碾压的基地车或矿车可能改为碾压。</td></tr>
+<tr><td>ground</td><td><code>{&quot;cmd&quot;:&quot;ground&quot;,&quot;units&quot;:[18],&quot;at&quot;:[16,2]}</code></td><td>强制攻击地面。榴弹、齐射、炸弹和舰炮有友伤。</td></tr>
+<tr><td>crush</td><td><code>{&quot;cmd&quot;:&quot;crush&quot;,&quot;units&quot;:[2],&quot;target&quot;:24}</code></td><td>可见目标或改传 at 冲过指定点，二选一。</td></tr>
+<tr><td>mine</td><td><code>{&quot;cmd&quot;:&quot;mine&quot;,&quot;units&quot;:[11],&quot;mine&quot;:0}</code></td><td>矿车接替空缺矿线，矿号从 0 开始。重复派车不增加收益。</td></tr>
+<tr><td>board</td><td><code>{&quot;cmd&quot;:&quot;board&quot;,&quot;units&quot;:[5,6],&quot;target&quot;:27}</code></td><td>登乘己方运输工具。卸载时对运输工具发 use 加 at。</td></tr>
+<tr><td>garrison</td><td><code>{&quot;cmd&quot;:&quot;garrison&quot;,&quot;units&quot;:[4,7],&quot;target&quot;:20}</code></td><td>让步兵进入当前可见的中立或己方 <code>House</code>。撤出时对已控制的建筑发 <code>use</code>。</td></tr>
+<tr><td>engineer</td><td><code>{&quot;cmd&quot;:&quot;engineer&quot;,&quot;units&quot;:[19],&quot;target&quot;:21}</code></td><td>工程师接管或修复。多个工程师一起受令会选派一人。</td></tr>
+<tr><td>follow</td><td><code>{&quot;cmd&quot;:&quot;follow&quot;,&quot;units&quot;:[15],&quot;target&quot;:2}</code></td><td>支援单位跟随可服务的友军。</td></tr>
+<tr><td>hold</td><td><code>{&quot;cmd&quot;:&quot;hold&quot;,&quot;units&quot;:[2,8]}</code></td><td>原地警戒。</td></tr>
+<tr><td>stop</td><td><code>{&quot;cmd&quot;:&quot;stop&quot;,&quot;units&quot;:[2,8]}</code></td><td>停止并清空后续命令。</td></tr>
+<tr><td>undo</td><td><code>{&quot;cmd&quot;:&quot;undo&quot;,&quot;units&quot;:[3]}</code></td><td>撤销最后一个待执行路径点。</td></tr>
+</table></div>
+<p>移动、攻移、巡逻、攻击、对地、碾压、采矿、驻扎、工程师、跟随、警戒支持 <code>queue:true</code>，最多缓存 18 个后续命令。默认立即执行。运输时不接受追加登乘。装载、射击、冲锋、建堡等持续动作可能暂时取代原先的命令。</p>
+<h4 id="api-20">战地协议</h4>
+<p><code>arena_rules(section=&quot;protocols&quot;)</code> 或 <code>tideforge://protocols</code> 提供两棵树的全部 18 个节点。每列从上到下学习，单局可跨列投入五点，不能洗点。初始一点，累计经验达到 900、2100、3600、5400 时再各得一点。每秒自然增加 6 点，被敌方击毁加速成长。单位表的 <code>loss_xp</code> 是该单位由敌方击毁时的基础经验，友伤、出售、主动牺牲、免费空降兵、指挥单位与围墙不计。</p>
+<ul><li><code>obs[&quot;protocols&quot;]</code> 是本席位的 <code>level, points, xp, loss_xp, next_xp, learned, learnable, ready, cooldowns, casts</code>。<code>next_xp</code> 为下一级的累计阈值，满级为 null。<code>loss_xp</code> 为实收的战损经验。<code>ready</code> 先筛资源与冷却，仍需自行检查目标。<code>cooldowns</code> 用秒表示。</li><li><code>obs.get(&quot;trails&quot;, [])</code> 只列弹头在己方当前视野内的范围弹。<code>arc</code> 包括榴弹与舰炮，<code>salvo</code> 为齐射火箭，<code>bomb</code> 为炸弹。友伤弹也可能来自己方。每个 <code>samples</code> 有一到三个 <code>[x,z,高度]</code> 点，相邻点间隔 0.05 秒，第一个是弹头当前位置。轨迹到达迷雾边缘即截断。没有发射者、目标、落点、剩余时间或内部编号。允许按可见轨迹估计落区。不要把它当作命中预告，弹道可能被拦截，目标也可能移动。</li><li><code>obs[&quot;protocol_fields&quot;]</code> 只返回己方或当前视野内的区域。<code>delay</code> 为预警剩余秒，<code>remaining</code> 含预警期。<code>run</code> 的 <code>impacts</code> 按先后列出仍待命中的坐标和秒数。避开航线以及两端的溅射。</li><li><code>in_vision</code> 说明敌方或中立对象的坐标当前是否处于己方视野。标记能跟踪离开视野的对象，向这类对象所在地点释放 <code>drop</code>、<code>run</code> 等需要视野的指令会被拒绝。<code>survey</code> 和 <code>flare</code> 可以探入迷雾。</li><li><code>max_hp</code>、<code>capacity</code> 使用升级后上限。拦截机用 <code>rounds</code> 判断剩余弹药，轰炸机仍只有一个弹舱。<code>bombs</code>、<code>special_bombs</code> 是齐射数量，投弹中的 <code>current_salvo</code> 和 <code>bombs_pending</code> 是已确定的总枚数及未释放枚数。<code>reinforcement</code> 标记免费空降兵，<code>momentum</code> 为击毁加速剩余秒数。</li><li>海堤 <code>aviation → survey → turnaround</code> 适合空军。岚翼 <code>racks → flare → run</code> 可在侦察后呼叫轰炸。<code>unlock</code> 与 <code>support</code> 无需单位编号，按列表顺序结算，失败不消耗点数和冷却。不会授予脚本读取对方协议树的权限。</li></ul>
+<pre><code>def air_orders(obs):
+    plan = (&quot;aviation&quot;, &quot;survey&quot;, &quot;turnaround&quot;) if obs[&quot;faction&quot;] == &quot;seawall&quot; else (&quot;racks&quot;, &quot;flare&quot;, &quot;run&quot;)
+    state = obs[&quot;protocols&quot;]
+    choice = next((p for p in plan if p in state[&quot;learnable&quot;]), None)
+    commands = [{&quot;cmd&quot;:&quot;unlock&quot;, &quot;protocol&quot;:choice}] if choice else []
+    if plan[1] in state[&quot;ready&quot;] and obs[&quot;seconds&quot;] &gt; 25:
+        commands.append({&quot;cmd&quot;:&quot;support&quot;, &quot;protocol&quot;:plan[1], &quot;at&quot;:obs[&quot;enemy_home&quot;]})
+    return commands</code></pre>
+<p>把返回列表合并到自己的生产和作战指令里。参见 <code>bots/commander.py</code> 的防护、压制、轰炸避伤和空降选点。</p>
+<h4 id="api-21">F 技能</h4>
+<ul><li><code>self</code> 不带坐标。<code>MCV</code> 展开，<code>Base</code> 收起并取消预制，<code>Hauler</code> 展开或收起建造信标，<code>Tank</code> 切换武器。普通可维修建筑等同于切换维修。</li><li><code>point</code> 需要 <code>at</code>，用于炮击、运输卸载、超级武器、岚翼英雄突袭等。技能有最小、最大射程或地形限制。</li><li><code>optional_point</code> 用于海堤 Rifle 建堡和 Scout 照明弹。带 at 指定地点，省略时用备用即时动作。</li><li><code>enemy</code> 需要可见对手的 <code>target</code>。岚翼 Sapper 与 Interceptor 分别实施冲锋与俯冲，后者还需弹药。</li><li><code>structure</code> 传建筑 <code>target</code>。工程师也可直接用 engineer 命令。</li></ul>
+<h4 id="api-22">结果处理</h4>
+<p>批次先验证 match、tick、ticks、actions 长度和控制席位，失败时整轮不走时。通过后，按数组顺序处理各动作，某一项失败不会回滚上一项，也不会阻塞后续动作。组命令可能部分受理，<code>accepted</code> 是实际接令的单位或放置的墙段数量。单项失败通常返回 <code>{&quot;ok&quot;:false,&quot;error&quot;:&quot;…&quot;,&quot;message&quot;:&quot;…&quot;}</code>。</p>
+<div class="sheet"><table>
+<tr><th>代号</th><th>恢复方法</th></tr>
+<tr><td>stale_tick、no_match</td><td>先 status 再 observe，获取最新帧或重新开局。</td></tr>
+<tr><td>match_active、game_over</td><td>显式 close 或选择 replace。已结束的对局可直接 new。</td></tr>
+<tr><td>unknown_protocol、prerequisite、no_points、already_learned</td><td>检查阵营、前置与剩余点数，按 learnable 选节点。</td></tr>
+<tr><td>unknown_kind、unexpected_field、invalid_aim</td><td>核对大小写、字段、单位技能的目标形式。</td></tr>
+<tr><td>requirement、not_ready、cooldown</td><td>先满足科技、现金和队列条件，或等待部署与冷却。</td></tr>
+<tr><td>target_unavailable</td><td>对象可能处于迷雾、登乘、易主或已被摧毁。只信任当前视野。</td></tr>
+<tr><td>invalid_group、duplicate_id</td><td>过滤已死亡或不可控对象，去重再下令。</td></tr>
+<tr><td>rejected、out_of_bounds、no_vision</td><td>检查移动层、通路、弹药、射程、部署位置与视野。</td></tr>
+</table></div>
+<h3 id="api-23">数据字典和空间坐标</h3>
+<p><code>data/</code> 中所有 JSON 由同版 C++ 规则导出，随包可离线读取。<code>TideforgeMCP.exe --check arena\data</code> 检查是否与引擎一致。仅在需要重新生成时用 <code>--export</code>，它会写入目标目录。</p>
+<div class="sheet"><table>
+<tr><th>文件</th><th>用途</th></tr>
+<tr><td><code>seawall.json</code>、<code>gale.json</code></td><td>每阵营 51 条兵种与建筑数据，包括建造耗时、能量、移动、技能、伤害、驻防与运输。</td></tr>
+<tr><td><code>protocols.json</code></td><td>两阵营、六条分支、18 项协议的机器可读条件和效果。</td></tr>
+<tr><td><code>damage.json</code></td><td>22 种伤害与 12 类护甲的倍率百分数、友伤与烟幕规则。</td></tr>
+<tr><td><code>constants.json</code></td><td>经济、人口、战斗、星级、科技、机位、野战堡和两类中立建筑。</td></tr>
+<tr><td><code>bay.json</code>、<code>strait.json</code></td><td>地图边界、双方起点、港位建议、矿区与专用地基、补给站、医院、汽修厂和民房。</td></tr>
+<tr><td><code>bay-grid.json</code>、<code>strait-grid.json</code></td><td>静态地形和陆地、海面、两栖通行位图，1 可通行，0 为阻挡。</td></tr>
+<tr><td><code>actions.json</code>、<code>schema.json</code></td><td>25 种动作签名、动作结构和 MCP 工具参数约束。</td></tr>
+<tr><td><code>baselines.json</code>、<code>benchmarks.json</code></td><td>版本、四档 AI 设置和基准成绩。</td></tr>
+</table></div>
+<p><code>[x,z]</code> 的原点在地图中心，向东 x 增大，向南 z 增大。小图边界 ±82 和 ±59，大图 ±300 和 ±208。格网从 <code>origin=[x0,z0]</code> 开始，<code>grid[&quot;ground&quot;][z-z0][x-x0]</code> 查询整数格。局部查询的 <code>visible</code> 只分当前可见 1 和不可见 0。静态网格不含墙体、部署建筑和实时单位。预览候选位置也不显示隐藏单位，实际落地可能被占位阻止。</p>
+<h4 id="api-24">经济与伤害计算</h4>
+<p>指挥部陆地半径 27 格，水面半径 44 格。一般建筑延伸 18 格。普通设施之间留 3.15 格，指挥和超武留 3.45 格。遇塔按 2.35 格，遇围墙按 0 格。实际可用地块请用 <code>sites</code>。<code>constants.site_gaps</code> 另列中立建筑和施工信标的保护距离。</p>
+<p>标准开局资金默认 4000，可调到 50000，人口上限 100。建造先生产再放置。每座 <code>Refinery</code> 花费 2500，自带一辆矿车。只有金矿的 <code>pad</code> 能放置对应精炼厂。每矿一车，畅通时每 200 帧一趟，到账 250。空闲矿车可在远矿附近展开以延伸建造范围，不额外提供生产栏。</p>
+<p>双人图固定三座补给站，两海一陆。公开地图的 <code>stations</code> 只列三处补给站，<code>facilities</code> 同时列出两家医院和两家汽修厂。四秒接管成功后，每座补给站首次奖励 500，之后每 100 帧发放 30，换手不重复发首奖。海上站同时维修附近舰艇。医院每秒回复己方步兵 0.65% 最大生命，汽修厂每秒回复己方车辆 0.45%。同类全图效果不叠加。</p>
+<p><code>speed</code> 为基础速度。计算实际移动时间时按地图使用 <code>speed_bay</code> 或 <code>speed_strait</code>，另计效果和地形。兵营 500，重工厂 2000，机场 1200，精炼厂 2500，研究所 2500，供电正常时需 55 秒。实验室 3200，需 65 秒。基地车与指挥部共用上限 3。缺电时生产速率降至 38%，防御塔停火、超武暂停充能。T2 需要 Academy，T3 需要 Academy 和 Lab。另看各条目的 <code>factory</code>、<code>requires</code>。机场有 5 个固定翼机位。截击机有 4 发，轰炸机有 1 发，打空后自动返航。</p>
+<p><code>weapon.vs[armor].direct</code> 给出基础直接命中的总估值，已考虑基础武器类型选择、护甲和双管。普通基础单发可按 <code>floor(raw * percent / 100 + 0.5)</code> 估算。战场还有星级、烟幕、标记、护盾、海上防护转换、溅射衰减、拦截和友伤。<code>inspect</code> 根据目标当前状态估计，不能保证实际打中。<code>crush</code> 必须小于本单位的 <code>resist</code>，对敌需达到或超过目标 resist。碾压只对陆上合适的敌方移动单位生效。英雄为 0 / 4，矿车为 1 / 2。</p>
+<h3 id="api-25">尾刀晋级</h3>
+<p>完整观察中，己方单位的 <code>kill_value</code> 和兼容字段 <code>xp</code> 记录完成最后一击的敌军造价总和。<code>next_rank_value</code> 是下一星所需的累计值，满星时为 <code>null</code>。未晋升时 <code>stars</code> 省略。可见敌人只公开已获得的星级。己方队伍的 <code>protocols.xp</code> 仍按时间和战损结算。</p>
+<p>装备表的 <code>stars_xp</code> 列出该兵种三个门槛，按累计金额严格大于自身造价 2 倍、达到 3.5 倍和达到 5 倍分别授予一、二、三星。造价 120 的单位对应 <code>[241,420,600]</code>。敌方付费建筑和运输工具内一同阵亡的单位计入，基地按基地车计，野战堡按建造费计。助攻、队友、中立物、免费援军和幸存驻军不计。武器的基础数值仍可在装备表查询。</p>
+<h3 id="api-26">训练与复赛</h3>
+<p>从游戏根目录运行 Python。下面的例子用纯标准库创建一局。<code>Env.reset</code> 返回观察字典，<code>Env.step</code> 返回新的观察、即时奖励、战斗结束、超时和辅助信息。每个 Env 管理一个独立的引擎进程，使用 with 确保关闭。示例展开基地车后会等待到超时。实际策略应每轮依据最新观察继续下令。</p>
+<pre><code>import sys
+sys.path.insert(0, &quot;arena/sdk&quot;)
+from tideforge import Env, features, feature_names, train_mask
+
+with Env(ticks=20, transport=&quot;engine&quot;) as env:
+    obs = env.reset(opponent=&quot;practice&quot;, limit_seconds=30)
+    while True:
+        x = features(obs)
+        assert len(x) == len(feature_names()) == 179
+        can_train = train_mask(obs)
+        orders = [{&quot;cmd&quot;:&quot;use&quot;, &quot;actor&quot;:u[&quot;id&quot;]} for u in obs[&quot;own&quot;]
+                  if u[&quot;kind&quot;] == &quot;MCV&quot; and u[&quot;ready&quot;]]
+        obs, reward, terminated, truncated, info = env.step(orders)
+        if terminated or truncated:
+            print(obs[&quot;result&quot;], reward, info[&quot;checksum&quot;])
+            break</code></pre>
+<p><code>transport=&quot;mcp&quot;</code> 会改用 MCP 的握手和工具调用。训练批量推演可用 <code>engine</code>，两者在 C++ 中共用同一套验证与仿真。<code>env.reset(record=True)</code> 开启录像，<code>env.replay</code> 给出实际路径。<code>Env(replay_dir=...)</code> 可由本地裁判选择输出目录。<code>env.observe()</code>、<code>env.sites(...)</code>、<code>env.terrain(...)</code>、<code>env.units(...)</code>、<code>env.inspect(...)</code> 为直接查询接口。</p>
+<h4 id="api-27">双脚本对战</h4>
+<p>两名选手在各自的 Python 进程决策。两边观察取自同一帧，双方都交完指令后才执行。每轮轮换同帧冲突的优先顺序。每一局换边时，脚本和所用阵营一起交换。内置陪练有固定东侧逻辑，因此换边仅用于外部脚本互打。</p>
+<p>自己实现裁判时可使用本地 <code>--engine</code> 专有的 external 模式。<code>west = env.reset(opponent=&quot;external&quot;)</code> 与 <code>east = env.observe(1)</code> 取得首轮两个视角。之后 <code>west, reward, done, cut, info = env.step(a, enemy_actions=b)</code>。给东侧的下一轮观察只取 <code>info[&quot;other&quot;]</code>。不要将全局 info、另一方命令或 Env 本身交给选手。MCP 客户端无法调用双席裁判接口。</p>
+<h4 id="api-28">数据与训练</h4>
+<p><code>features(obs)</code> 展开 18 项局势与经济特征、本方和当前可见敌方各 53 类对象计数、51 个可生产标志，最后再加 4 个据点特征，共 179 个浮点数。前 175 列顺序与原版相同。新增列依次为己方据点数、当前可见敌方据点数、附近 18 格内有敌方机动单位的己方据点数（各除以 20），以及当前是否可以生产基地车（0 或 1）。当前版本使用固定比例缩放，部分值可以大于 1。精确列名用 <code>feature_names()</code>。特征不读取终局统计。<code>train_mask</code> 是这一时刻的生产可用性，不代表同一批里能购买任意组合。</p>
+<p><code>--dataset</code> 生成每个外部席位各自的 <code>*.steps.jsonl</code>。每行包含 <code>observation, actions, results, reward, next_observation, terminated, truncated</code>。下一轮的 observation 与本轮的 next_observation 相接。训练集与评估集应按整局拆分，避免同一场的相邻帧或换视角副本跨集合泄漏。不要喂给策略下一帧或终局双方的统计。</p>
+<pre><code>python arena\learn.py --output arena\training\trial.json
+python arena\league.py play --bot student --opponent hard --dataset
+python arena\league.py tournament --bots starter rush harbor student --include-baselines --jobs 4</code></pre>
+<p>训练例子从 <code>training/duel-side0.steps.jsonl.gz</code> 与 <code>duel-side1.steps.jsonl.gz</code> 读取示范局双方观察。采用带生产可用性掩码的多类感知机，学习每轮首个被接受的战斗单位订单。用单独的 <code>holdout.steps.jsonl.gz</code> 做样本外检查。每个类别的首个权重是偏置，其余依次对应特征列。参数是普通 JSON。示范只学习选兵，不学习移动、采矿或技能。实际战斗仍由 <code>bots/student.py</code> 和 <code>bots/commander.py</code> 负责。</p>
+<p>不指定 <code>--output</code> 时将写入 <code>training/student.json</code>，下一局学徒就会使用新权重。用自己的数据训练时，把轨迹文件或联赛目录传给 <code>learn.py</code>，可用 <code>--validation</code> 指定另一批完整比赛。复测随包基准时使用原始权重、相同决策步长和地图。训练更多种策略时，请另存模型和脚本，避免覆盖基准。</p>
+<h4 id="api-29">回放日志和其他语言</h4>
+<p>主菜单点「对局回放」打开 <code>.tfr</code> 或全局 <code>.jsonl</code>，支持 0.25 倍到 16 倍、逐帧和拖动进度条。读 <a href="REPLAY.md">回放数据说明</a> 或 <code>arena_help(topic=&quot;replay&quot;)</code> 查看两套编号、采样间隔与复演校验。全局数据只能用于赛后分析。</p>
+<pre><code>python arena\replay.py show arena\replays\showmatch.tfr --tick 780 --history 20 --json
+python arena\replay.py export arena\replays\showmatch.tfr --view blue --out blue.steps.jsonl</code></pre>
+<p>本机程序可用管道启动 <code>TideforgeMCP.exe --engine</code>，发送单行 JSON <code>{&quot;op&quot;:&quot;new&quot;,&quot;args&quot;:{&quot;opponent&quot;:&quot;practice&quot;}}</code>。每条请求只返回一个 JSON 对象。op 对应工具去掉 arena_ 后的名称。该模式没有 JSON-RPC 外壳。可选的 <code>--record-dir</code> 只在进程启动时指定。请明确选择通道，不能在同一条连接上混用两种协议。</p>
+<p><code>.tfr</code> 按行存储版本、初始设定、每批帧号与双方命令、结束记录。<code>--verify-replay</code> 重新模拟并校验。<code>python arena\league.py verify 对局目录</code> 可以复查同一目录中的 scores.jsonl 与所有录像。中途关闭的局显示为 interrupted，不算平局。录像记录双方命令，训练或竞赛时不要把录像与对手策略文件传给参赛 bot。</p>
+<h3 id="api-30">协议参考</h3>
+<ul><li><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">MCP 标准输入输出传输</a></li><li><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle">MCP 初始化握手</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">MCP 按请求声明版本</a></li><li><a href="https://developers.openai.com/codex/mcp/">Codex 的 MCP 配置</a></li></ul>
+</article>
+<article id="replay">
+<h2>对局回放与训练数据</h2>
+<h3 id="replay-32">玩家对战记录</h3>
+<p>0.11.6 开始，新开遭遇战默认在 <code>%APPDATA%\Tideforge\Tideforge\Arena\Players</code> 保存 <code>.tfr</code>。主菜单按 L 看最近一场。结算、正常退出、重开都会封存最后一个完整模拟帧。若玩家在指令与下一帧之间退出，该帧尚未执行的操作不计入录像。读档续局会新建一份带已有指令前缀的录像。脚本状态保存在存档，回放只读指令，不调用原脚本。</p>
+<div class="sheet"><table>
+<tr><th>数据</th><th>读取方式</th></tr>
+<tr><td><code>.tfr</code></td><td>可播放、可校验的精确指令流。头部 <code>config.human=true</code>，<code>policy</code> 标识脚本，<code>mist</code> 与 <code>opening</code> 记录开局。原生 AI 用 <code>opponent</code> 区分难度和全力模式。</td></tr>
+<tr><td><code>.review.html</code></td><td>双击离线打开，时间轴同时更新地图、双方生产与战损。下方可点标记定位。</td></tr>
+<tr><td><code>.review.json</code></td><td><code>timeline</code> 从第 0 帧开始，每 100 帧采样，并含最后完整帧。<code>sides[].positions</code> 每项依次为世界编号、兵种、x、z、生命百分比、对方是否可见、阵营序号。战报只用于定位，精确数据请从 TFR 导出。</td></tr>
+<tr><td><code>replay.py export --view world</code></td><td>世界编号、具体帧、指令、事件与坐标。手动指令优先级为 0，原生 AI 活动也可查看。是可回放的全局日志。</td></tr>
+<tr><td><code>--view blue</code></td><td>真人操作的时间边界和玩家视野，保留游戏内实体编号。编队、绑定工厂、撤销路点及点击残影属于桌面指令，不能把整条命令流原样转发给 MCP。</td></tr>
+<tr><td><code>--view red</code></td><td>脚本对手真正决策时看到的红方观测。领航、归潮每 2 帧一次，破阵、疾潮与远港每 20 帧一次。玩家在本帧已经下达的命令先处理。对手为内置 AI 时请读全局事件。</td></tr>
+</table></div>
+<p>本版使用 <code>last_seen_buildings</code> 表达残影，<code>blind_fire</code> 事件记录炮击旧址。<code>seen_building</code> 表示指向旧坐标的炮击，<code>blind_fire_stopped</code> 表示停止自动炮击。战报同时显示对局双方，切换地图可见单位不影响全局统计。</p>
+<h3 id="replay-33">复演与版本</h3>
+<p>新局录像头的顶层布尔标志 <code>garrison_race</code> 为 <code>true</code> 时，中立驻军楼按阵营分别登记进楼指令。第一支真正进入的队伍取得控制权。进入前收到成功回执只代表接受了命令。缺少该标志的旧录像仍按当时的共用预留规则复演，载入旧存档续打时也保留原规则。对同一帧的所有权争议以引擎模拟顺序为准。</p>
+<p>困难与不可能的新标准局还可带顶层 <code>field_screen</code>。值为 <code>true</code> 时应用更新后的侦察车损失应对与地面留防，存档保留步兵补侦察的冷却进度。缺少该标记时沿用早先的决策逻辑。简单、中等、外部双席和决战局均不使用该标记。</p>
+<p>在 0.11.8 的新版原生 AI 对局中，录像头可额外包含顶层整数 <code>native_plan</code>。1、2、3、4 依次表示守矿、施压、扩张、航空倾向。这个值只影响初始偏好，临场防空和反击仍按侦察结果变化。标准桌面对局在同一进程里重开会轮换，竞技场按公开的初始条件稳定选择。读档、倒带和复演都沿用原值。旧录像缺少该字段时使用旧逻辑。双脚本对战没有这个字段。</p>
+<p>它不属于 <code>config</code> 或对战时的观测。导出的全局 JSONL 把它原样保留在首行的 <code>record</code> 中。请不要删除或重新生成该值，这会破坏对初始状态的校验。</p>
+<p>《铸潮》0.11.8 在同版本的 C++ 引擎中按原指令复演。地图、双方阵营、经济、寻路、命中、技能、协议、胜负和帧号由模拟决定。观战镜头、倍速、鼠标位置、实时音频和显卡绘制的像素不参与校验。</p>
+<p>本版兼容 0.11.4 标准赛、0.11.5 标准赛与巅峰决战录像、0.11.6 和 0.11.7 玩家及竞技场录像。新标准局在录像头的 <code>config.starting_cash</code> 记录双方相同的开局资金。0.11.7 的标准局仍按 4400 还原。旧录像继续使用录制时的时钟。巅峰决战的开局设置包含 <code>blitz:true</code>，指令流记录手动切换自动补兵，工厂自动补员由同一模拟器逐帧复算。旧录像没有该开关。游戏包 <code>arena/blitz/</code> 中的四组成绩各有独立的同名目录，每行 <code>replay</code> 指向旁边的原始录像。不要把比分表当成全局日志。</p>
+<p>试播 <a href="replays/巅峰突袭.tfr">巅峰突袭</a> 或 <a href="replays/巅峰突袭.jsonl">同局全局日志</a>。两者都记录岚翼破阵对海堤不可能全力，结局为第 1414 帧。主菜单按 F12，切到巅峰决战再打开精选，可用 N 在四场决战里切换。</p>
+<h3 id="replay-34">在游戏里看</h3>
+<ol><li>打开 <code>Tideforge.exe</code>，点主菜单「对局回放」或按 O。选 <code>.tfr</code> 或导出的全局 <code>.jsonl</code>。也可以把文件拖到主菜单或观战窗口。</li><li>试播 <code>arena/replays/showmatch.jsonl</code> 看一局双脚本短战。按 N 或点「下一场精选」切到下一份完整录像，标准入口共 13 场。完整游戏包里的 <code>arena/replays/不可能挑战.jsonl</code> 记录破阵对战不放水的全力不可能。纯观看不需要 Python，日志不会运行参赛脚本。</li><li>空格暂停，减号和加号切换 0.25、0.5、1、2、4、8、16 倍。按住底部进度条拖动，松开跳转。左右方向键跳 15 秒，Home 和 End 到头尾，逗号和句号逐帧退进。暂停时跳转仍然暂停。A 跟拍，T 看全图，F9 对比协议，R 重播，Esc 退出。</li><li>旧版录像用录制时的游戏版本打开。中途主动关闭且已封口的对局标记为 <code>interrupted</code>，只复演已录下的部分。缺行、缺尾、版本不符或校验失败的日志不能当作完整胜负记录。</li></ol>
+<h3 id="replay-35">先录一局</h3>
+<p>从游戏安装目录打开 PowerShell。运行经过检查的脚本需要 Python 3.10+ 和标准库。联赛默认保存录像，<code>--dataset</code> 另外输出每个脚本自己的训练轨迹。用 F12 组局也能勾选训练轨迹。</p>
+<pre><code>python arena\league.py duel --bot rush --rival harbor --seconds 600 --dataset --watch
+python arena\league.py play --bot mybot.py --opponent hard --dataset</code></pre>
+<p>命令行比赛默认写入 <code>arena/runs/时间戳</code>。可在 <code>scores.jsonl</code> 的 <code>replay</code> 字段找到对应录像。游戏内组局可点「录像目录」。MCP 开局传 <code>record=true</code>，返回的 <code>replay</code> 对应本局录像名。对局每秒 20 帧，只有下令推进才流逝模拟时间。</p>
+<div class="sheet"><table>
+<tr><th>文件</th><th>用途</th><th>可放入播放器</th></tr>
+<tr><td><code>.tfr</code></td><td>紧凑指令日志。保留双方外部指令、执行回执、每帧状态校验和终局记录</td><td>可以</td></tr>
+<tr><td>全局 <code>.jsonl</code></td><td>在指令日志基础上展开坐标、单位、事件和经济。首行为 <code>tideforge.frames/1</code></td><td>可以</td></tr>
+<tr><td><code>*.steps.jsonl</code></td><td>一个脚本席位的观察和学习样本，遵循其视野</td><td>需要同局完整日志</td></tr>
+<tr><td><code>scores.jsonl</code>、<code>summary.json</code></td><td>比分索引、聚合统计</td><td>通过索引找到对应完整日志</td></tr>
+</table></div>
+<h3 id="replay-36">查任意一帧</h3>
+<p>下列命令以安装目录为工作目录。每次 <code>show</code> 先验证原局，再返回指定帧。即使全局文件只每 20 帧打印一张快照，也能还原夹在中间的第 97 帧。</p>
+<pre><code>$log = &#x27;arena\replays\showmatch.tfr&#x27;
+python arena\replay.py verify $log
+python arena\replay.py show $log --tick 97 --history 40 --unit 1
+python arena\replay.py show $log --tick 780 --history 20 --side red --kind Tank --json
+python arena\replay.py watch $log</code></pre>
+<p><code>--history</code> 收集之前 0 到 200 帧和当前帧的指令。快照是该帧完成后、该帧号上新一批指令提交前的局面。新指令的实际影响从随后的模拟帧开始展示。<code>--unit</code> 使用全局编号，可以重复传入。<code>--side</code> 和 <code>--kind</code> 只筛选实体列表。输出仍含全局信息，不要当作在线 Bot 的观察。</p>
+<h3 id="replay-37">导出和训练</h3>
+<pre><code>python arena\replay.py export $log --out review.jsonl --every 20
+python arena\replay.py export $log --view blue --out blue.steps.jsonl
+python arena\replay.py export $log --view red --out red.steps.jsonl
+python arena\learn.py blue.steps.jsonl --output demo-model.json</code></pre>
+<p>默认 <code>--view world --every 1</code> 输出第 0 帧至终局的每一帧，大局文件可能很大。<code>--every 1..200</code> 调整快照间隔，必保留首帧、末帧、指令、事件和逐帧校验。写入先用临时文件，成功后才发布。默认拒绝覆盖，<code>--replace</code> 可替换已有输出，输入不可覆盖。</p>
+<p><code>blue</code> 对应席位 0，<code>red</code> 对应席位 1。按原始决策间隔一行一条，字段为 <code>observation</code>、<code>actions</code>、<code>results</code>、<code>reward</code>、<code>next_observation</code>、<code>terminated</code>、<code>truncated</code>。每行只保留该方自己的输入和命令，复演导出使用 full 观察，省略会话令牌和路径。用前一观察预测动作，下一观察和奖励只用于评价。遇到内置陪练时，红方没有脚本观察，选 world 查看实际执行事件。学徒示例只拟合生产选择，独立评估请按整局切分训练集与验证集。</p>
+<h3 id="replay-38">逐行读取全局日志</h3>
+<div class="sheet"><table>
+<tr><th>type</th><th>内容</th></tr>
+<tr><td><code>header</code></td><td>版本、双方名、<code>map</code> 地图与矿坪、<code>tick_rate</code>、<code>stride</code>、<code>record</code> 初始配置</td></tr>
+<tr><td><code>frame</code></td><td><code>tick</code>、<code>seconds</code>、<code>units</code>、<code>sides</code>、<code>shots</code>、<code>traps</code>、<code>warnings</code>、<code>events</code></td></tr>
+<tr><td><code>decision</code></td><td>本批发令的 <code>tick</code>、先处理的席位 <code>priority</code>、按执行顺序排列的 <code>commands</code> 和原始 <code>record</code></td></tr>
+<tr><td><code>events</code></td><td>两次快照间事件特别多时提前输出的一批，读取后与下一帧内的事件顺序拼接</td></tr>
+<tr><td><code>end</code></td><td><code>record.end</code> 包括终局帧、蓝方视角结果、胜方、局面校验值和决策次数。另含指令校验与数据校验</td></tr>
+</table></div>
+<p>坐标均为战场 <code>[x,z]</code>，x 向东，z 向南，原点在中央。实体 <code>id</code> 是本局全局编号，<code>side</code> 为 0、1 或中立的 -1。<code>kind</code> 可关联 <code>arena/data/seawall.json</code> 或 <code>gale.json</code>。<code>at</code>、<code>hp</code>、<code>max_hp</code>、<code>ready</code>、<code>visible_to</code> 表示位置、当前和最大生命、就绪和获知它的席位。按类型还会给出当前指令、目标、队列、弹药、星级、状态、乘员与返航机场。死亡单位可通过事件追踪。每方的 <code>economy</code> 提供资金、电力、人口、收入、损失等，<code>protocols</code> 提供协议点和冷却。</p>
+<p>终局的 <code>winner</code> 取 0 或 1 表示蓝方或红方获胜。2 表示同帧失去全部有效据点。到时限仍未决出胜负时是 -1，结合 <code>result</code>、<code>terminated</code> 和 <code>truncated</code> 区分淘汰平局、截断和中止。是否计入胜负以对象 <code>keeps_in_play</code> 标志为准，旧基地展开或收起时沿用同一全局编号。</p>
+<p><code>commands[].action</code> 是原始脚本命令，里面的编号只在发令席位内有意义。双方都可能把自己的基地车称作 1。用同一条命令旁的 <code>world_actor</code>、<code>world_units</code>、<code>world_target</code> 关联全局单位。无法解析的编号为 null。<code>result</code> 保留成功或退回原因。<code>events</code> 列出引擎实际执行的建造、调动、占领、技能、协议、生成与移除等，含内置陪练和自动行为。每条事件有自身的 <code>tick</code>，按它归时，不要把采样快照的时间代替事件时间。</p>
+<pre><code>import json
+
+with open(&quot;arena/replays/showmatch.jsonl&quot;, encoding=&quot;utf-8&quot;) as f:
+    for row in map(json.loads, f):
+        if row[&quot;type&quot;] == &quot;decision&quot;:
+            for cmd in row[&quot;commands&quot;]:
+                print(row[&quot;tick&quot;], cmd[&quot;side&quot;], cmd[&quot;action&quot;], cmd[&quot;result&quot;])
+        if row[&quot;type&quot;] == &quot;frame&quot; and row[&quot;tick&quot;] == 780:
+            for u in row[&quot;units&quot;]:
+                print(u[&quot;id&quot;], u[&quot;side&quot;], u[&quot;kind&quot;], u[&quot;at&quot;], u[&quot;hp&quot;])</code></pre>
+<h3 id="replay-39">MCP 与原生接口</h3>
+<p><code>arena_help(topic=&quot;replay&quot;)</code> 或 <code>tideforge://replay</code> 返回本说明。先调用 <code>arena_new(record=true)</code>，使用 <code>arena_step</code> 完成对局。保留该连接，在 <code>arena_close</code> 或开新局之前调用 <code>arena_replay</code>。</p>
+<pre><code>{&quot;match&quot;:&quot;g1&quot;,&quot;tick&quot;:97,&quot;history&quot;:40,&quot;offset&quot;:0,&quot;limit&quot;:24}</code></pre>
+<p>使用本局返回的 match。结果包含 <code>frame</code>、<code>commands</code>、<code>unit_count</code>、<code>next_offset</code>、<code>verified_ticks</code> 和 <code>checksum</code>。每页 1 到 64 个单位。把 <code>next_offset</code> 传给下一次，直到为 null，其他字段按页重复。该工具拒绝未完赛、未录制、无效会话以及用户传入的文件路径。查看其他本地文件请使用播放器或命令行。</p>
+<p>其他语言可启动以下进程，按 UTF-8 读取标准输出。<code>--replay-data</code> 逐行输出，其余两个命令输出一个 JSON 对象。只有退出码为 0 才接收整份结果。文件写入优先用 Python 的 export，避免旧版 PowerShell 重定向改变编码。</p>
+<pre><code>.\TideforgeMCP.exe --verify-replay $log
+.\TideforgeMCP.exe --replay-at $log 97 40
+.\TideforgeMCP.exe --replay-data $log world 20</code></pre>
+<p><code>.tfr</code> 的首行格式为 <code>tideforge.orders/2</code>。每批包含 <code>tick</code>、请求推进的 <code>ticks</code>、<code>actions</code>、<code>enemy_actions</code>、<code>results</code>、<code>enemy_results</code>、<code>states</code>。交战提前结束时实际帧数可能少于请求值，<code>states</code> 每 16 个十六进制字符对应一个实际模拟帧。内置陪练按相同版本的 AI 与初始配置重算。播放器从头或已验证的本机检查点重放指令，不执行文本中的代码。校验用于检测意外损坏和模拟偏差，不提供对恶意改写的身份认证。</p>
+</article></main></div>
+<textarea hidden id="task"># 铸潮 bot 参赛任务
+
+请为 Windows 单机 RTS《铸潮》0.11.8 编写可运行的 Python 3.10+ bot，用自己的经济、侦察和微操击败内置 AI。交付一个 UTF-8 的 `mybot.py`，给出实测战绩和需要改进的局面。每局只有一个阵营的控制权。
+
+如果任务指定巅峰决战，裁判应带 `--blitz`，MCP 的 `arena_new` 应带 `blitz=true`。检测 `obs.get(&quot;blitz&quot;)` 后直接指挥已部署的 43 个单位。按 `economy.unlimited` 判断免费生产，跳过部署基地车、采矿、发电和攀科技。检查 `auto_reinforce`、`protocols`、生产队列、机位和超武充能。可参考 `bots/blitz.py`，按实际地图选择进攻路线。两种赛制应分开统计。
+
+1. 先读同目录 `BOT_API.md` 和 `data/actions.json`。查 `seawall.json`、`gale.json`、`damage.json`、`constants.json` 及两张图的网格。若已连接 MCP，可用 `arena_help` 的 `topic` 取 `starter` 示例和 `script`、`observation`、`commands`、`training`、`replay` 章节，再查 `arena_baselines` 和 `arena_rules`。用 `kind` 英文代码，中文名称只用于展示。
+2. 实现 `def act(obs): ...` 或无参构造的 `class Bot` 及 `act(self, obs)`。每次返回由命令字典组成的列表，不操作鼠标或键盘。以官方裁判启动时，可以导入 `from botkit import roster, sites, terrain, inspect, units`。允许跨轮保留己方记忆。脚本只依据输入观察与本方查询决策，保持离线，禁止读录像、裁判状态或对手文件，不执行外部命令。
+3. 时间按每秒 20 帧推进。领航（Helm）与归潮（Phoenix）默认每 2 帧响应，其他联赛默认每 20 帧决策，脚本应读取 tick 或 seconds 控制定时。坐标是 `[x,z]`，标准局开局资金读 `starting_cash`，双方等额 4000 至 50000。巅峰决战无此字段。开局看 `home`、`enemy_home` 和 `side`，兼容换边和镜像阵营。第一个决策找 `MCV` 并用 `use` 展开。随后训练 `Refinery`，等对应的 `Base.queue` 主栏项目 `progress == 1`，用 `sites` 验证附近金矿的 `pad`，发 `place` 并传 `kind=&quot;Refinery&quot;`。主建筑和防御可以并行。随后补电、出兵和升级。每轮检查 `results`，处理资金、队列、占地、冷却和科技限制。精炼厂花费 2500，自带一辆矿车。兵营 500，重工厂 2000，机场 1200，研究所 2500，实验室 3200。每矿只能一车作业，每 10 秒 250。拓展时可用空闲矿车在新矿附近展开。双人图有两海一陆共三座补给站，工程师首占每站得 500，后续每 5 秒得 30。医院全图治疗步兵，汽修厂全图维修车辆。
+4. 阅读 `data(&quot;protocols&quot;)` 和 `obs[&quot;protocols&quot;]`。用 `unlock` 学习本阵营协议，按 `ready` 选主动技能并用 `support` 指定 `at`。需要视野时先检查 `in_vision`。留意 `protocol_fields` 中的轰炸预警。`full` 视图的 `trails` 给出视野内弹头和短尾迹，可按可见采样估计爆点并疏散友军。
+5. 用 `advance` 推进，向当前可见对象下 `attack`。关注敌人失去视野、友伤、克制、特殊技能和资源线。目标是清除对手所有 `keeps_in_play` 为真的据点，包含收起的 `MCV`、正式建筑与塔。`Base` 与 `MCV` 共用编号。敌人可能在海上、分矿或岛屿重建，视野内没有目标时要搜索。只用 `trainable` 判断现在能下的订单。攒钱时先查兵种前置和价格，买不起也会让它暂时离开列表。每轮最多 64 个动作和 32 次查询。没有命令时返回 `[]`。
+6. 先用 `python arena\league.py play --bot mybot.py --opponent practice --seconds 300` 核实开局，再用 `python arena\league.py bench --bot mybot.py --sparring rush harbor` 跑四档陪练、两地图、双阵营和脚本换边。用 `--dataset` 输出轨迹。分析失败或平局时写明地图、阵营、对手、帧号和改进依据。报告实测、未测内容和复跑命令。请勿仅给伪代码。如果只有资料包，缺少游戏引擎，请返回代码和复测命令，明确标注尚未实测。
+7. 赛后看 `REPLAY.md`。用 `python arena\replay.py show 录像.tfr --tick 780 --history 40 --json` 读取两秒内的指令、坐标、经济和技能事件。双方的本地编号独立，分析全局数据时用 world_actor、world_units、world_target。用 `--view blue` 或 `--view red` 从双脚本录像导出各自的观察训练。在线对战时不得读取全局回放。
+
+如果你只通过 MCP 直接参赛，在同一个连接中调用 `arena_new`、`arena_step`、`arena_observe`，使用上次响应中的 `match` 和 `tick`。可以通过 `view=&quot;summary&quot;` 控制上下文，再用 `arena_units` 与 `arena_inspect` 补足局部信息。MCP 不提供执行脚本的接口。脚本经用户审阅后在本机联赛程序运行。
+</textarea><div id="copied" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const folder=location.protocol==="file:"?decodeURIComponent(new URL("../",location.href).pathname).replace(/^\/([a-zA-Z]:)/,"$1").replaceAll("/","\\"):"C:\\Games\\Tideforge\\";
+const exe=folder+"TideforgeMCP.exe";
+let clear;
+async function copy(s){
+  let ok=false;
+  try{await navigator.clipboard.writeText(s);ok=true}catch{
+    const box=document.createElement("textarea");box.value=s;document.body.append(box);box.select();
+    try{ok=document.execCommand("copy")}catch{}box.remove();
+  }
+  const note=$("copied");note.style.display="block";note.textContent=ok?"已复制到剪贴板":"请直接选中文字后按 Ctrl+C";
+  clearTimeout(clear);clear=setTimeout(()=>note.style.display="none",1800);
+}
+function config(json){
+  $("jsonConfig").setAttribute("aria-pressed",json);$("tomlConfig").setAttribute("aria-pressed",!json);
+  $("config").textContent=json?JSON.stringify({mcpServers:{tideforge:{command:exe,args:[]}}},null,2):
+      "[mcp_servers.tideforge]\ncommand = "+JSON.stringify(exe)+"\nargs = []";
+}
+config(true);$("jsonConfig").onclick=()=>config(true);$("tomlConfig").onclick=()=>config(false);
+$("connect").href="#"+document.querySelector(".config").previousElementSibling.id;
+$("share").onclick=()=>copy($("task").value);
+document.querySelectorAll("pre").forEach(block=>{
+  const panel=document.createElement("div");panel.className="codebox";block.before(panel);panel.append(block);
+  const button=document.createElement("button");button.textContent="复制";button.onclick=()=>copy(block.textContent);panel.append(button);
+});
+const nav=document.querySelector("nav");
+const mobile=document.querySelector(".mobile");
+mobile.append(nav.cloneNode(true));mobile.querySelector("nav").onclick=()=>{mobile.open=false};
+const links=Array.from(nav.querySelectorAll("a")),regions=links.map(a=>document.querySelector(a.getAttribute("href")));
+let active;
+function track(){
+  let id=0;regions.forEach((r,i)=>{if(r.getBoundingClientRect().top<100)id=i});
+  if(active===id)return;
+  links.forEach((el,i)=>el.setAttribute("aria-current",i===id));active=id;
+  const item=links[id],aside=nav.parentElement;
+  if(item.offsetTop<aside.scrollTop||item.offsetTop+item.offsetHeight>aside.scrollTop+aside.clientHeight)aside.scrollTop=Math.max(0,item.offsetTop-aside.clientHeight*.3);
+}
+window.addEventListener("scroll",track,{passive:true});track();
+</script></body></html>

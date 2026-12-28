@@ -1,0 +1,24 @@
+#include <windows.h>
+#pragma code_page(65001)
+101 ICON "tideforge.ico"
+1 VERSIONINFO
+ FILEVERSION 0,11,8,0
+ PRODUCTVERSION 0,11,8,0
+ FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+   BLOCK "080404B0"
+   BEGIN
+      VALUE "FileDescription", "铸潮 · 全线决战"
+      VALUE "ProductName", "Tideforge"
+      VALUE "OriginalFilename", "Tideforge.exe"
+      VALUE "FileVersion", "0.11.8"
+      VALUE "ProductVersion", "0.11.8"
+   END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+   VALUE "Translation", 0x804,1200
+ END
+END

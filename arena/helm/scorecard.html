@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>领航训练验收 · 铸潮</title>
+<link rel="stylesheet" href="scorecard.css">
+<script src="scores10.js" defer></script>
+<script src="scorecard.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="frame mast">
+    <a class="brand" href="chronicle.html" aria-label="打开领航同局录像页"><svg viewBox="0 0 44 44" width="37" height="37" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M22 2 4 30 22 22 40 30Z M22 2V22"/><path d="M3 36Q12 31 22 36T41 36M13 41Q20 38 26 41"/></g></svg>铸潮</a>
+    <span class="hollow">领航 / 训练验收</span>
+    <a class="to-log" href="chronicle.html">查看历代对照与录像 ↗</a>
+  </div>
+</header>
+<main class="frame">
+  <nav id="views" aria-label="测试批次"></nav>
+  <section id="story" aria-live="polite">
+    <div class="row"><div class="micro" id="batch"></div><span id="samples"></span></div>
+    <h1 id="question">神经网络能多赢几局？</h1>
+    <p id="why"></p>
+    <div id="modes" class="choices" role="group" aria-label="对照方案"></div>
+    <div class="split">
+      <div class="hero card">
+        <div id="versions"></div>
+        <div class="bignums"><span id="gain"></span><div><b id="verdict"></b><p id="budget"></p></div></div>
+        <div id="interval"></div>
+        <p class="detail" id="meaning"></p>
+      </div>
+      <div class="card change">
+        <div class="row"><h2>同一个开局，结果如何改变</h2><b class="net" id="net"></b></div>
+        <p id="axis"></p><div id="grid"></div><div id="swing"></div>
+      </div>
+    </div>
+  </section>
+  <section class="card break">
+    <div class="row"><h2>胜场差来自哪里</h2><label>按<select id="slice"></select>分组</label></div>
+    <div id="grouped"></div>
+    <p id="limits"></p>
+  </section>
+  <div id="training"></div>
+  <details class="card"><summary>这组数据能回答什么</summary>
+    <p>每个开局都由两种配置分别打一遍。双方初始资金相等，战争迷雾按各自视野生效，双方每 0.1 游戏秒可以提交一次操作。固定的是起点与对手程序，战况会随指令改变。15 分钟仍未分出胜负计入未决。</p>
+    <p>矩阵中，横向读同一基准结果，纵向读同一对照结果。例如基准负、对照胜就是一次反败为胜。胜率按全部开局计算，净胜场变化等于新增胜场减去失去的胜场。负变未决没有贡献额外胜场。</p>
+    <p>对主要问题使用双侧精确 McNemar 检验。胜率差的保守 95% 区间由结果不同的概率与其中获胜的方向共同计算。要求 p 小于 0.05 且区间排除 0。分解检验注明 Holm 调整。其余分组和接手场次只用于观察，不能换算成真人胜率。</p>
+    <p>“只关 PPO”保留辅助模型，作战方向、侦察和海运改由原有规则决定。“全关”同时关闭了辅助模型与依赖它们的部分导航逻辑。两者之间的差异包括执行规则的连带影响。</p>
+    <p class="mono" id="hash"></p>
+  </details>
+  <footer class="row"><span>铸潮　/　战术研究</span><a href="#views">回到比较 ↑</a></footer>
+</main>
+<noscript>要使用开局分组和配对矩阵，请打开浏览器的 JavaScript 功能。</noscript>
+</body></html>

@@ -1,0 +1,178 @@
+{
+  "frames": 876463,
+  "games": 112,
+  "limit_seconds": 600,
+  "order": [
+    "win",
+    "draw",
+    "loss"
+  ],
+  "records": {
+    "harbor": {
+      "native": {
+        "hard": [
+          0,
+          4,
+          0
+        ],
+        "impossible": [
+          0,
+          4,
+          0
+        ],
+        "practice": [
+          1,
+          3,
+          0
+        ],
+        "standard": [
+          1,
+          2,
+          1
+        ]
+      },
+      "scripts": {
+        "rush": [
+          4,
+          1,
+          3
+        ],
+        "starter": [
+          3,
+          2,
+          3
+        ],
+        "student": [
+          3,
+          2,
+          3
+        ]
+      }
+    },
+    "rush": {
+      "native": {
+        "hard": [
+          0,
+          1,
+          3
+        ],
+        "impossible": [
+          1,
+          2,
+          1
+        ],
+        "practice": [
+          2,
+          2,
+          0
+        ],
+        "standard": [
+          2,
+          1,
+          1
+        ]
+      },
+      "scripts": {
+        "harbor": [
+          3,
+          1,
+          4
+        ],
+        "starter": [
+          2,
+          3,
+          3
+        ],
+        "student": [
+          6,
+          0,
+          2
+        ]
+      }
+    },
+    "starter": {
+      "native": {
+        "hard": [
+          0,
+          0,
+          4
+        ],
+        "impossible": [
+          0,
+          2,
+          2
+        ],
+        "practice": [
+          2,
+          2,
+          0
+        ],
+        "standard": [
+          1,
+          1,
+          2
+        ]
+      },
+      "scripts": {
+        "harbor": [
+          3,
+          2,
+          3
+        ],
+        "rush": [
+          3,
+          3,
+          2
+        ],
+        "student": [
+          3,
+          2,
+          3
+        ]
+      }
+    },
+    "student": {
+      "native": {
+        "hard": [
+          0,
+          1,
+          3
+        ],
+        "impossible": [
+          0,
+          2,
+          2
+        ],
+        "practice": [
+          3,
+          1,
+          0
+        ],
+        "standard": [
+          1,
+          3,
+          0
+        ]
+      },
+      "scripts": {
+        "harbor": [
+          3,
+          2,
+          3
+        ],
+        "rush": [
+          2,
+          0,
+          6
+        ],
+        "starter": [
+          3,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "ticks_per_decision": 20,
+  "version": "0.11.4"
+}

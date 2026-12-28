@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>铸潮 · 指挥官手册</title>
+<style>
+:root{--ink:#08131e;--panel:#102636;--paper:#ecf7fb;--dim:#a2bac9;--line:#254051;--gold:#ffcf69;--sea:#66ddff;--gale:#ffa28c;--good:#81e8be}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC","Segoe UI",sans-serif;color:var(--paper);font-variant-numeric:tabular-nums}
+button,select,input{color:inherit;background:transparent;font:inherit;border:1px solid transparent;border-radius:5px;padding:7px 13px}
+button,a,select{cursor:pointer}a{color:var(--sea);text-underline-offset:4px}button:hover,button:focus-visible{background:#20394c}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sea)}
+button[aria-pressed=true]{background:#273746;border-color:#856637;color:var(--gold)}
+header{border-bottom:1px solid var(--line);background:#0c1d2b;position:sticky;top:0;z-index:3}
+header>div,main{max-width:1490px;margin:auto;padding-inline:clamp(18px,3vw,46px)}
+header>div,nav,.row,.identity,.navlinks,.labels{display:flex;align-items:center;gap:12px}
+header>div{height:76px;justify-content:space-between}
+.logo{height:34px;width:37px;color:var(--gold)}.brand{font-size:23px;letter-spacing:.13em}.subtitle{border-left:1px solid #405664;padding-left:17px;color:#d0dfed}
+nav button{font-size:15px;font-weight:bold}nav button[aria-pressed=true]{color:#142334;background:var(--gold)}
+.version{font-size:13px;color:var(--dim)}
+main{padding-block:23px 36px}.row{justify-content:space-between;flex-wrap:wrap}
+#library{display:grid;grid-template-columns:292px 1fr;gap:clamp(16px,2vw,32px)}aside{min-width:0;position:sticky;top:99px;align-self:start;display:flex;flex-direction:column;height:calc(100dvh - 120px);min-height:385px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;line-height:1.4}h2{font-size:19px}h3{font-size:16px}p{color:#c1d6e1}
+[hidden]{display:none!important}.tiny,.caption,small,dt{font-size:13px;color:var(--dim)}
+.search{display:flex;gap:6px;align-items:center;background:#122839;border:1px solid #345069;border-radius:6px;padding:2px 11px}
+input{width:100%;min-width:0;padding:7px 3px}input::placeholder{color:#97afbf}
+kbd{font:13px "Segoe UI",sans-serif;color:#d3e6f0;border:1px solid #40586b;border-bottom-width:2px;padding:1px 6px;background:#162c3b;border-radius:4px;white-space:nowrap}
+#groups{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}#groups button{font-size:14px;padding:4px 11px}
+select{background:#112839;border-color:#355265;font-size:14px;padding:4px 9px}
+#options{overflow-y:auto;scrollbar-color:#456476 #101f2e;margin-top:10px;padding-right:5px}
+.pick{width:100%;display:flex;align-items:center;gap:10px;height:64px;margin-bottom:4px;text-align:left;background:#0f2231;padding:4px 10px 4px 3px;color:#e6f5fc}
+.pick[aria-pressed=true]{border-left:3px solid var(--gold);padding-left:1px}
+.pick strong,.pick small{display:block}.pick span{min-width:0;flex:1;font-size:14px;line-height:1.65}.pick small{font-size:12px}.pick b{font:600 12px 'Segoe UI',sans-serif;color:var(--dim)}
+.pic{flex:none;width:74px;aspect-ratio:192/124;background-color:var(--panel);background-image:var(--sheet);background-size:1000% 1100%;background-repeat:no-repeat;border-radius:4px}
+.pick .pic{width:69px}.pic.big{width:clamp(127px,11.5vw,187px)}
+#compare{min-width:0}.compareHeading{margin:2px 0 16px}.compareHeading .caption{display:block;margin-top:4px}
+#cards,.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card,.bloc{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;padding:19px 22px}
+.card{border-top:3px solid var(--accent);display:flex;flex-direction:column;gap:12px}
+.card .head{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:103px}
+.head h2{font-size:clamp(18px,1.6vw,24px);line-height:1.35;margin:6px 0}.origin{font-size:13px;color:#c2d6e1}.accent{color:var(--accent,var(--gold))}
+.nameplate{font-weight:700;letter-spacing:.12em;font-size:13px}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px;border-block:1px solid #2b475a;margin:0;padding-block:13px}
+dd{font:600 17px/1.6 'Segoe UI','Microsoft YaHei UI',sans-serif;margin:0}
+.info{font-size:14px;color:#cde1ec}.skill{background:#0c1e2c;padding:13px 15px;border-radius:6px;flex:1}.skill h3{color:var(--accent)}.skill .row{gap:3px;margin-bottom:7px}.skill p+p{margin-top:7px}
+.caution{border-top:1px solid var(--line);padding-top:10px;font-size:14px}.caution b{font-size:13px;margin-right:8px;color:var(--gold)}
+.bloc{margin-top:16px}.bloc h2{margin-bottom:5px}.labels{gap:5px;flex-wrap:wrap;margin:13px 0}.labels button{border-color:#385064;padding:4px 9px;font-size:14px}
+#readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:10px}
+.calc{border-left:2px solid var(--accent);padding:2px 0 2px 13px}.calc strong{color:var(--accent);margin-right:8px}.calc p{font-size:14px}.calc p b{color:var(--paper);font-size:18px}
+.wide{overflow:auto;max-height:calc(100dvh - 265px);min-height:360px;margin-top:15px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:center;white-space:nowrap}td,th{padding:9px 12px;border-right:1px solid #213948;border-bottom:1px solid #213948;background:var(--panel)}
+th{background:#1b3447}thead th{position:sticky;top:0;z-index:2}tbody th,thead th:first-child{position:sticky;left:0;text-align:left}thead th:first-child{z-index:3}
+td.none{color:#7692a1;background:#0d1c28}td.weak{background:#362a2d;color:#ffb39d}td.strong{background:#123d3d;color:#8af0c7;font-weight:700}
+td.selected,th.selected{box-shadow:inset 0 0 0 1px #edc160}tr:hover td{border-bottom-color:#e9c775}
+.notes .bloc{margin:0}.notes h2{color:var(--gold);margin-bottom:9px}.notes p,.notes li{font-size:15px;line-height:1.85;margin-bottom:6px}.notes ul{margin:0;padding-left:1.35em;color:#c1d6e1}
+.notes b{color:var(--paper)}.spaced{margin-bottom:18px}.empty{padding:20px 4px}
+@media(max-width:1120px){#library{grid-template-columns:245px 1fr}.card,.bloc{padding:15px}.version{display:none}.pic.big{width:114px}dd{font-size:15.5px}.pick .pic{width:57px}#groups button{padding:4px 7px}.head h2{font-size:17px}}
+@media(max-width:926px){aside{position:static;height:auto;min-height:0}#options{display:flex;overflow:auto;gap:6px}.pick{flex:0 0 210px}.pick span{font-size:13px}#library{grid-template-columns:minmax(0,1fr)}#groups{margin-bottom:7px}#cards,.notes{gap:10px}header>div{height:auto;min-height:65px;flex-wrap:wrap;gap:8px;padding-block:9px}.subtitle{display:none}nav{gap:3px}nav button{padding:6px 9px;font-size:14px}.card .head{min-height:78px}}
+@media(max-width:710px){#cards,.notes,#readouts{grid-template-columns:1fr}.version,.subtitle{display:none}header>div{display:block}.identity{font-size:15px;gap:8px;margin-bottom:6px}.identity svg{width:25px;height:24px}.brand{font-size:17px}.subtitle{display:inline;padding-left:10px}main{padding-top:13px}.pic.big{width:123px}.wide{max-height:65dvh}nav button{flex:1;font-size:13px;padding:4px}}
+#lab .explain{max-width:890px;margin:5px 0 14px}
+#conditions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:14px 0 18px;border-top:1px solid var(--line)}
+#conditions label{display:inline-flex;align-items:center;gap:9px;color:var(--dim);font-size:14px}
+#conditions select{color:var(--paper);font-size:15px}
+#sample{color:var(--gold);font-weight:bold;margin-left:auto}
+#cohorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.cohort{padding:16px 19px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--paper)}
+.cohort[aria-pressed=true]{background:#1b3041;border-color:var(--gold);box-shadow:inset 0 2px 0 var(--gold);color:var(--paper)}
+.cohort b{font-size:18px}.cohort .row{font-size:14px;gap:4px}.sea{color:var(--sea)}.gale{color:var(--gale)}
+.labBar{display:flex;height:9px;border-radius:3px;overflow:hidden;gap:2px;margin:14px 0 8px;background:#061827}
+.labBar span:nth-child(1){background:var(--sea)}.labBar span:nth-child(2){background:#637985}.labBar span:nth-child(3){background:var(--gale)}
+#lab .legend{display:flex;justify-content:space-between;gap:8px;margin:9px 0 19px;font-size:13px;flex-wrap:wrap;color:var(--dim)}
+#study{display:grid;grid-template-columns:minmax(250px,1fr) minmax(310px,1.28fr);gap:16px}
+#study h2{margin-bottom:9px}#scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#scenarios button{display:flex;gap:4px;align-items:center;justify-content:space-between;white-space:normal;text-align:left;padding:8px 10px;border-color:#375166;font-size:14px;min-width:0}
+#scenarios button[aria-pressed=true]{border-color:var(--gold)}#scenarios b{white-space:nowrap;font:600 14px 'Segoe UI',sans-serif}
+#study .bloc{margin:0}#fallout .row{margin-bottom:6px}
+#roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 7px;margin-top:12px}
+#roster button{padding:3px 7px;background:#0d212f;color:var(--paper);display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center;text-align:left;font-size:13px}
+#roster button:hover{border-color:var(--gold)}#roster .pic{width:53px;background-color:transparent}
+#roster b{margin-left:auto;color:var(--gold)}#study p{font-size:13px}
+#expSummary{margin:13px 0 5px}.labnote{font-size:13px;color:var(--dim);margin:16px 0}
+@media(max-width:1120px){#scenarios button{font-size:13px;padding:7px 5px}#roster .pic{width:44px}.cohort{padding:13px}}
+@media(max-width:960px){#study{grid-template-columns:1fr}.cohort .row{font-size:12px}.cohort b{font-size:16px}#sample{margin-left:0}#scenarios{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:710px){#cohorts{grid-template-columns:1fr;gap:7px}.cohort{padding:8px 12px}.labBar{margin:7px 0;height:6px}#conditions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#conditions label{flex-wrap:wrap;gap:3px}#conditions select{width:100%;font-size:13px}#sample{align-self:end}#scenarios{grid-template-columns:repeat(2,minmax(0,1fr))}#scenarios button{flex-wrap:wrap}#roster{grid-template-columns:1fr}#lab h1{font-size:23px}#lab .explain{font-size:14px}nav{flex-wrap:wrap}nav button{white-space:nowrap;padding:4px 2px}}
+#campaign{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(330px,1fr);margin:0 0 22px;gap:0;overflow:hidden;padding:0}
+#atlas{position:relative;display:grid;align-content:center;background:#0b2332;padding:12px}
+#atlas canvas{display:block;max-width:100%;height:auto;max-height:480px;margin:auto;border-radius:6px}
+#budget{padding:22px 25px}#budget p{font-size:14px}
+#budget h2{font-size:20px}#budget .row{gap:12px}
+#budget button{border:1px solid #426276;padding:6px 12px;font-weight:600}
+#budget button[aria-pressed=true]{border-color:#f7ca67;color:#ffdb85;background:#3d3621}
+#budget #sites{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:7px 0 16px}
+#budget label,#budget h3{font-size:15px;font-weight:600}
+#budget h3{margin-top:13px}#budget .rate{margin-top:18px}
+#mineN{padding:0;width:100%;accent-color:var(--gold);cursor:pointer;margin:10px 0}
+#budget .coin{font-size:14px;color:var(--dim)}#budget output{font-size:32px;line-height:1.18;color:var(--gold);font-weight:700}
+#budget b{color:var(--gold)}#budget .calc{padding:13px 0;border-block:1px solid #345064;margin:16px 0 11px}
+#split{display:flex;height:6px;border-radius:4px;overflow:hidden;margin:11px 0 8px;background:var(--line)}
+#split i:nth-child(1){background:var(--gold)}#split i:nth-child(2){background:#6de2c4}
+#atlasKey{display:flex;gap:16px;justify-content:center;font-size:13px;color:#c1d6e1;flex-wrap:wrap;padding-top:6px}
+#budget .sub{font-size:13px;color:var(--dim)}
+@media(max-width:895px){#campaign{grid-template-columns:minmax(0,1fr)}#atlas canvas{max-height:none;width:100%}#budget{padding:16px}}
+@media(max-width:480px){#atlas{padding:6px}#budget #sites button{font-size:13px;padding:8px 0}#atlasKey{gap:6px}}
+</style>
+<style>
+/* Trial builds are local to this document. They never edit a game save. */
+#field,#library,#lab,#matrix,#protocols{scroll-margin-top:190px}
+#protocols{--signal:var(--sea)}
+#protocols[data-team=gale]{--signal:var(--gale)}
+#protocols .p-intro{margin:6px 0 20px;font-size:15px}
+.protocol-main{display:grid;gap:22px;grid-template-columns:minmax(0,1.88fr) minmax(325px,1fr);align-items:stretch}
+.p-switch{display:flex;flex-wrap:wrap;gap:8px}
+.p-switch button{border-color:var(--line);padding:8px 16px;font-weight:700}
+.p-switch [aria-pressed=true]{color:var(--signal);border-color:var(--signal);background:#102b3a}
+#p-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.p-tree h3{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--branch);margin:10px 0 16px}
+.p-tree h3:before,.p-tree h3:after{content:"";height:1px;flex:1;background:var(--branch);opacity:.32}
+.p-node{position:relative;display:flex;flex-direction:column;text-align:left;align-items:stretch;gap:4px;background:#12293a;padding:15px;min-height:110px;border:1px solid #395668;width:100%}
+.p-node b{font-size:18px;color:var(--paper)}
+.p-node small{font-size:13px;color:var(--branch);font-weight:600}
+.p-node span{color:#c5d9e2;font-size:14px}
+.p-node[aria-pressed=true]{outline:1px solid var(--gold);background:linear-gradient(120deg,#383528,#142a37)}
+.p-node[data-state=locked]:not([aria-pressed=true]){background:#0f202d;border-color:#243e50}
+.p-node[data-state=locked]:not([aria-pressed=true]) b,.p-node[data-state=locked]:not([aria-pressed=true]) small{color:var(--dim)}
+.p-node[data-state=added]{border-color:var(--branch);box-shadow:inset 4px 0 0 var(--branch)}
+.p-node[data-state=added] b:after{content:" ✓";color:var(--good)}
+.p-node+.p-node{margin-top:22px}
+.p-node+.p-node:before{content:"";position:absolute;height:13px;width:2px;left:calc(50% - 1px);top:-23px;background:var(--branch);opacity:.75}
+.p-node+.p-node:after{content:"";position:absolute;top:-11px;left:calc(50% - 5px);border:5px solid transparent;border-top-color:var(--branch)}
+#p-detail,.p-out,.p-controls{padding:21px;background:#102536;border:1px solid #304b5c;border-radius:7px}
+#p-detail{display:flex;flex-direction:column;gap:10px;border-top-color:var(--signal)}
+#p-detail h2{font-size:23px}
+#p-info{font-size:15px}
+#p-info strong{display:block;color:var(--signal);font-weight:600;margin:10px 0}
+#p-meta{color:var(--signal);font-size:13px;letter-spacing:.04em}
+#p-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+#p-facts div{border-top:1px solid var(--line);padding:6px 0 0}
+#p-facts dd{margin:0;font-size:16px;color:var(--paper)}
+#p-rule{font-size:13.5px;margin-top:auto}
+#p-take{background:var(--gold);color:#142637;font-weight:bold;width:100%;padding:11px}
+#p-take:disabled{background:#213e4e;color:#b9ceda;cursor:default}
+.p-out{margin:17px 0}
+#p-path{color:var(--signal);font-weight:bold;min-height:25px}
+#p-undo,#p-clear{border:1px solid #3f5f71;padding:5px 13px}
+#p-count{color:var(--gold)}
+.p-controls{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px}
+.p-controls label{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#dcecf4;font-size:14px;margin-top:10px}
+.p-controls input{flex:1;accent-color:var(--signal);padding:0}
+.p-controls output{font-variant-numeric:tabular-nums;color:var(--signal);min-width:78px;text-align:right}
+#p-level{color:var(--signal)}
+#p-time{height:12px;border-radius:4px;background:#263e50;position:relative;margin:19px 0 8px}
+#p-time em{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--signal)}
+#p-time i{position:absolute;top:-4px;height:20px;width:2px;background:var(--gold)}
+#p-milestones{position:relative;height:19px;color:var(--dim);font-size:13px}#p-milestones>*{position:absolute;transform:translateX(-50%)}#p-milestones>:first-child{transform:translateX(0)}#p-milestones>:last-child{transform:translateX(-100%)}
+#p-milestones b{color:var(--gold)}
+#p-next{margin-top:13px}
+.p-tip{color:var(--dim);font-size:14px;margin-top:10px}
+@media(max-width:1080px){.p-node{padding:12px;min-height:104px}.protocol-main{gap:16px}#p-branches{gap:9px}.p-node span{font-size:13px}}
+@media(max-width:940px){.protocol-main,.p-controls{grid-template-columns:1fr}.p-tree h3{font-size:15px}.p-controls{gap:14px}}
+@media(max-width:710px){#protocols h1{font-size:23px}.p-node{padding:9px 7px;min-height:78px}.p-node b{font-size:15px}.p-node small{font-size:12px}.p-node span{display:none}.p-tree h3{font-size:14px;gap:0}.p-tree h3:before,.p-tree h3:after{display:none}.p-node+.p-node{margin-top:20px}#p-detail,.p-out,.p-controls{padding:14px}.p-switch button{padding:6px 10px}.p-out{font-size:14px}.p-controls label{gap:6px}nav{gap:3px}nav button{padding:6px 2px;white-space:nowrap;font-size:12px}.p-controls output{min-width:65px}}
+</style>
+<style>:root{--sheet:url("data:image/png;base64,__PORTRAITS__")}</style>
+</head>
+<body>
+<header><div>
+  <div class="identity"><svg class="logo" viewBox="0 0 42 38" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4.8" d="M2 13 21 3 40 13 M3 23 21 13 39 23 M11 28 21 34 31 28"/></svg><b class="brand">铸潮</b><span class="subtitle">指挥官手册</span></div>
+  <nav aria-label="目录"><button data-view="library">装备对照</button><button data-view="matrix">伤害与护甲</button><button data-view="protocols">战地协议</button><button data-view="lab">交战试验</button><button data-view="field">战场指南</button></nav>
+  <span class="version">实战复盘　/　0.11.6</span>
+</div></header>
+<main>
+<section id="library">
+  <aside aria-label="筛选装备">
+    <div class="search"><input id="search" type="search" placeholder="搜索兵种、技能、用途" aria-label="搜索兵种、技能、用途" autocomplete="off"><kbd>/</kbd></div>
+    <div id="groups" aria-label="兵种和建筑分类"></div>
+    <div class="row"><span class="caption" id="count" aria-live="polite"></span><select id="tier" aria-label="科技等级"><option value="0">全部科技</option><option value="1">T1 基础</option><option value="2">T2 进阶</option><option value="3">T3 尖端</option></select></div>
+    <div id="options" aria-label="装备"></div>
+  </aside>
+  <div id="compare">
+    <div class="row compareHeading"><div><h1 id="pair"></h1><span class="caption" id="pairMeta"></span></div><span class="tiny">图例以蓝、红区分阵营，对局按队伍着色</span></div>
+    <div id="cards"></div>
+    <article class="bloc" id="calculator">
+      <div class="row"><h2>命中试算</h2><button class="caption" id="openMatrix">查看完整倍率表　›</button></div>
+      <p>选择目标护甲，对照两方常规武器的单发直击。切换目标时会自动选择合适的弹种。</p>
+      <div class="labels" id="armors" aria-label="目标护甲"></div>
+      <div id="readouts" aria-live="polite"></div>
+      <p class="tiny">以未晋升、未施放技能的目标计算，按游戏规则取整。溅射距离、友伤、射界、标记、护盾、烟幕、弹药和拦截会影响实战。武器能否锁定还取决于视野和目标所在水陆层。</p>
+    </article>
+  </div>
+</section>
+<section id="matrix" hidden>
+  <div class="row spaced"><div><h1>伤害与护甲</h1><p>横向查看护甲，纵向查看伤害类型。点列名高亮一种护甲，再回装备页试算。</p></div><button id="return" aria-pressed="true">返回装备对照</button></div>
+  <p class="tiny">以百分比为单位　　<span style="color:#7798aa">0 免疫</span>　　<span style="color:#ffaf95">低于 65 受阻</span>　　65 至 119 有效　　<span style="color:var(--good)">120 起克制</span></p>
+  <div class="wide"><table id="damage" aria-label="伤害与护甲倍率表"></table></div>
+  <p class="tiny" style="margin-top:15px">碾压需要先通过等级与接触判定。水面车辆和建筑受鱼雷、反舰导弹或深水炸弹攻击时，分别按轻舰和重舰计算。双管武器先将每发伤害取整，再结算下一枚。</p>
+</section>
+<section id="protocols" hidden>
+  <div class="row">
+    <h1>战地协议</h1>
+    <div class="p-switch" aria-label="选择协议阵营"><button data-branch="seawall">海堤工业</button><button data-branch="gale">岚翼联邦</button></div>
+  </div>
+  <p class="p-intro">试排五次升级。遭遇战按 <kbd>P</kbd> 满点演习。实战中按 <kbd>F9</kbd> 或点左下角的「战地协议」，用方向键选择，回车学习。</p>
+  <div class="protocol-main">
+    <div id="p-branches"></div>
+    <article id="p-detail">
+      <div id="p-meta"></div><h2 id="p-head"></h2>
+      <div id="p-info"></div><dl id="p-facts"></dl>
+      <div id="p-rule"></div><button id="p-take"></button>
+    </article>
+  </div>
+  <article class="p-out"><div class="row">
+    <div><span id="p-count"></span><div id="p-path" aria-live="polite"></div></div>
+    <div><button id="p-undo">撤回上一步</button> <button id="p-clear">重新试排</button></div>
+  </div><p class="p-tip">这里可以反复调整，不会写入存档。实战中每项只可学习一次，选定后无法撤回。主动指令用左侧图标或对应快捷键选择，左键指定战场或小地图，右键取消。</p></article>
+  <article class="p-controls">
+    <div><h2>战损与升级速度</h2>
+      <label>交战时间<input type="range" min="0" max="540" step="5" value="60" id="p-seconds"><output for="p-seconds"></output></label>
+      <label>损失步兵<input type="range" min="0" max="20" value="1" id="p-rifle"><output for="p-rifle"></output></label>
+      <label>损失坦克<input type="range" min="0" max="10" value="1" id="p-tank"><output for="p-tank"></output></label>
+    </div>
+    <div><h2 id="p-level"></h2><div id="p-time"></div><div id="p-milestones"></div><p id="p-next" aria-live="polite"></p><p class="p-tip" id="p-example"></p></div>
+  </article>
+  <p class="p-tip" id="p-mechanics"></p>
+</section>
+<section id="field" hidden>
+<h1 class="spaced">从第一车矿到决战</h1>
+<article id="campaign" class="bloc">
+  <div id="atlas">
+    <canvas id="districts" width="1440" height="966" role="img" aria-label="两处海上补给站和一处陆上补给站，地图同时显示金矿、基地、医院和汽修厂"></canvas>
+    <div id="atlasKey"><span style="color:#ffcd62">◆ 金矿</span><span>▣ 补给站</span><span style="color:#81e8be">✚ 医院</span><span style="color:#ffac73">⚙ 汽修厂</span><span>▲ 出生点</span></div>
+  </div>
+  <div id="budget">
+    <div class="row"><h2>矿区与补给</h2><div><button id="chooseBay">断潮湾</button> <button id="chooseStrait">双岬海峡</button></div></div>
+    <p class="sub" id="districtCount"></p>
+    <div class="row rate"><label for="mineN">正常采集的金矿</label><b id="mineCount"></b></div>
+    <input type="range" id="mineN" min="0" max="7" value="1" step="1">
+    <p id="mineRule"></p>
+    <h3>选择已占领的补给站</h3>
+    <div id="sites"><button>北部海域</button><button>南部海域</button><button>内陆</button></div>
+    <p id="supplyRule"></p>
+    <div class="calc" aria-live="polite"><div class="row"><span class="coin">每分钟持续收入</span><output id="total"></output></div>
+      <div id="split"><i></i><i></i></div><div class="row"><span id="goldIncome" style="color:#ffcf69"></span><span id="postIncome" style="color:#81e8be"></span></div>
+    </div>
+    <p class="sub" id="capital"></p>
+  </div>
+</article>
+<div class="notes">
+  <article class="bloc"><h2>第一次指挥　/　断潮湾</h2>
+    <p><a href="新手与联机.html" style="color:#65e0d1">打开带实机图的教程、键位与联机速查 →</a></p>
+    <p>主菜单按 <kbd>T</kbd> 开始新手教程。按「定位」找目标，用「教官提示」查原理。先展开基地，再用精炼厂、发电站和兵营建立补给，最后带部队攻下东岸。按空格再按 <kbd>F2</kbd> 可重练当前一步。</p>
+    <p>依次按 <kbd>B</kbd> <kbd>W</kbd> 预制精炼厂。再按一次 <kbd>W</kbd>，左键点金色矿坪。预制完会自动落地。选址时按住 <kbd>Alt</kbd> 寻找附近空位。按 <kbd>Esc</kbd> 或右键收起预览，保留订单与原标记。</p>
+  </article>
+  <article class="bloc"><h2>双人对战　/　局域网与公网</h2>
+    <p>主菜单按 <kbd>P</kbd>。同一局域网任选一人点「在这台电脑上开房」。使用公网服时填域名，点「在服务器上创建房间」。房主复制邀请，对方在联机页按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 并加入，双方准备后开战。</p>
+    <p>战斗中按 <kbd>O</kbd> 或 <kbd>/</kbd> 打开聊天，回车发送，<kbd>Esc</kbd> 关闭。聊天和菜单均不会暂停对局。掉线后自动尝试重连。教程和联机均不录制训练数据。</p>
+  </article>
+  <article class="bloc"><h2>海堤工业　/　守住前线</h2>
+    <p>第一座精炼厂放在金矿旁的金色地基上，兵营出步兵和反甲射手。选岸防步兵按 <kbd>Shift</kbd> + <kbd>F</kbd> 免费架枪，反甲射手按 <kbd>F</kbd> 可锁住冲来的载具。对手转向步兵时，花钱在矿线外侧建堡。</p>
+    <p>用照明弹提前发现绕后部队，迫击炮的泡沫烟幕能扑灭已燃起的地火。后期把两辆磐岳错位列阵，让装甲群轮流受盾。留出操作空间，防备流萤一次切断多辆护盾车。</p>
+  </article>
+  <article class="bloc"><h2>岚翼联邦　/　把握出击时机</h2>
+    <p>旋尾侦察车先找矿线，飞镰坦克从侧翼切出反甲导弹。用前排吸引火力，再让步兵加速穿过空地。超频提高承伤，迎着机枪开技能会很快减员。</p>
+    <p>星砂突击兵能迫使对方改变碾压路线。雨燕俯冲后损失整架飞机，适合补掉高价值设施。遇到成型护盾，让流萤切过护盾源，再用重炮和分弹收尾。</p>
+  </article>
+  <article class="bloc"><h2>基地与科技</h2><ul>
+    <li><strong>胜负规则</strong>　清除敌方所有正式建筑、防御塔和基地车。收车后仍算一个据点。围墙、临时堡垒、矿车和中立建筑不计。双方在同一帧失去最后据点则战平。</li>
+    <li>失去指挥部后，重工厂仍能生产基地车。保护剩余建筑，留出 2,850 资金。按 <kbd>H</kbd> 定位己方据点。</li>
+    <li>选中基地车按 <kbd>F</kbd> 展开。指挥部的陆地建造半径为 27 格，水面 44 格。合格建筑可再延伸 18 格，围墙不延伸。</li>
+    <li>「对手选择」提供简单、中等、困难、不可能和终极 Bot · 领航。领航需要本机 Python 3.10 或更高版本。主菜单按 <kbd>L</kbd> 回看最近实战，点击「最近战报」查看各时段的地图与部队。</li>
+    <li>右上角小地图下方点「维修」<kbd>R</kbd> 或「出售」<kbd>Delete</kbd>，再左键点己方建筑，立即执行。按住 <kbd>Shift</kbd> 可连续操作，右键或 <kbd>Esc</kbd> 退出。返款为按剩余耐久折算的半价及队列退款。指挥部按基地车计价，收车请按 <kbd>F</kbd>。出售最后的据点会导致战败。</li>
+    <li>侦察过的敌方建筑在雾中留残影。自行火炮、迫击炮兵、火箭车、攻城炮和巡洋舰会向旧址开火。右键指定残影，<kbd>X</kbd> 停火，<kbd>D</kbd> 驻守恢复。</li>
+    <li>普通建筑间需留 3.15 格，指挥部和超武留 3.45 格。涉及防御塔时留 2.35 格，围墙可贴建。放置时注意红色冲突区。</li>
+    <li>选中矿车按 <kbd>F</kbd> 暂停运输，展开 18 格范围的信标。收起后恢复原采矿路线。信标不提供队列，不能单独保住胜局。</li>
+    <li>标准基地车开局默认 4,000。精炼厂花费 2,500，点击金矿或对应金色地基放置。每矿一车，连续作业每 10 秒交矿 250。每座指挥部允许同时预制一个主建筑项目和一个防御项目。</li>
+    <li><kbd>B</kbd> 主建筑，<kbd>Shift</kbd> + <kbd>B</kbd> 防御。预制中或完成后按 <kbd>Enter</kbd> 选址，配合 <kbd>Ctrl</kbd> 指定主建筑，配合 <kbd>Shift</kbd> 指定防御。围墙等待完工再拖动连建。<kbd>Ctrl</kbd> + <kbd>H</kbd> 轮选基地。</li>
+    <li><kbd>I</kbd> 步兵，<kbd>U</kbd> 战车，<kbd>J</kbd> 海军，<kbd>K</kbd> 空军。前三张卡按 <kbd>Q W E</kbd>，后七张按住 <kbd>Ctrl</kbd> 再按 <kbd>A S D Z X C T</kbd>。<kbd>Shift</kbd> 批量生产或撤回最多 5 个同类单位。在另一座空闲基地再预制一座同名建筑也用 <kbd>Shift</kbd>。</li>
+    <li>下方队列左键定位生产建筑或选址，右键撤回该笔。右键生产卡撤销最新同类订单，<kbd>Ctrl</kbd> + <kbd>Backspace</kbd> 跨栏目撤回最新订单。</li>
+    <li>兵营花费 500，重工厂花费 2,000，机场花费 1,200。研究所花费 2,500，建造需 55 秒。实验室花费 3,200，建造需 65 秒。精炼厂解锁研究所。研究所开放 T2，保留研究所并建成实验室后开放 T3。科技前置失效会退回受限的未完成订单，已出厂部队保留。</li>
+    <li>断电后生产速度仅剩 38%，防御塔停火，超武充能和飞机装填暂停。每方常规兵力上限 100。</li>
+  </ul></article>
+  <article class="bloc"><h2>交火与地形</h2><ul>
+    <li>框选部队，右键移动或指定目标。<kbd>A</kbd> 后左键攻击移动，<kbd>Ctrl</kbd> + 右键持续炮击地面。高爆榴弹、集束火箭、舰炮弹和航空炸弹对己方造成半额溅射。</li>
+    <li>碾压等级达到对方被碾压等级才可压过。矿车为 1 / 2，主战坦克常态 1 / 3、副武器 2 / 3，双方英雄均为 0 / 4。碾压星砂突击兵会触发殉爆。</li>
+    <li>围墙用左键拖出整段，每段 50。中立驻军楼容纳 6 名步兵，临时堡垒容纳 3 名，驻军射程增加 3 格。选中建筑按 <kbd>F</kbd> 撤出。</li>
+    <li>双人图只有三座补给站，海上两座，陆地一座。工程师接管需 4 秒。每座首占获得 500，之后每 5 秒获得 30。海上站另可维修附近舰艇。</li>
+    <li>中立医院每秒为全图己方步兵恢复 0.65% 最大生命，汽修厂每秒为全图己方车辆恢复 0.45%。同类设施不叠加。中立设施被摧毁后无法重建。</li>
+  </ul></article>
+  <article class="bloc"><h2>海空与战略打击</h2><ul>
+    <li>基地车、侦察车、矿车、维修车、英雄和工程师可从沙滩下水。兵营、重工厂和机场只能建在陆地。船厂只能建在海面。</li>
+    <li>机场有 5 个固定翼机位，直升机与运输机不占用。截击机携弹 4 发，装填 4 秒。轰炸机携带整舱弹药，每轮装填 6 秒。返航、排队及起降另计。</li>
+    <li><kbd>Z</kbd> 发动战略打击，<kbd>C</kbd> 发动脉冲。海堤聚焦贯穿、护盾掩护。岚翼分弹落地，外圈随后引爆。切断供电、摧毁前置、封锁或摧毁武器均可打断引导。</li>
+  </ul></article>
+  <article class="bloc"><h2>指挥与保存</h2><ul>
+    <li>在设置中可以开启「下单即选址」与「常显生产键位」。按 <kbd>Ctrl</kbd> 加 <kbd>I U J K</kbd> 轮选对应生产建筑。<kbd>F4</kbd> 重复上一次单位生产，<kbd>Shift</kbd> + <kbd>F4</kbd> 最多再造 5 个。</li>
+    <li><kbd>F</kbd> 发动单位技能。需要目标时左键确认，右键取消指示，<kbd>X</kbd> 停止当前行动。按住 <kbd>Shift</kbd> 后右键追加路点。</li>
+    <li>右侧显示可用资金、用电和发电、人口和上限。把鼠标移到数字上可查余电和队列预留人口。</li>
+    <li>尾刀归最后一击。击毁造价总额超过自身 2 倍升一星，达到 3.5 倍升二星，达到 5 倍升三星。战损只影响战地协议。</li>
+    <li>完成击毁的单位独享战绩，每星增加 11.5% 基础伤害、降低 6.5% 常规承伤。二星起射击间隔缩短 8%，三星在 4 秒未受击后开始自愈。</li>
+    <li><kbd>Ctrl</kbd> + 数字保存编队，数字召回，双击定位。选中生产建筑后右键编队栏，新兵自动加入。</li>
+    <li>混编时右下角显示各兵种数量。用 <kbd>Tab</kbd> 轮换当前兵种，<kbd>F</kbd> 使用对应技能。点击兵种名可以只选该类单位。单选时，技能条底部显示冷却进度。</li>
+    <li><kbd>F1</kbd> 查操作，<kbd>F3</kbd> 看模型，<kbd>F10</kbd> 查科技。<kbd>H</kbd> 回基地，右上角小地图用红框标记遇袭位置，双框和进度条表示敌人正在占领。<kbd>F5</kbd> 优先跳到正在被占领的建筑，连按轮换警报，<kbd>T</kbd> 查看全图。</li>
+    <li>主菜单点「对局回放」或按 <kbd>O</kbd> 打开同版本 .tfr 或全局 .jsonl。拖动进度条定位，空格暂停，减号和加号在 0.25 到 16 倍之间调速。逗号和句号逐帧退进。</li>
+    <li>可存档的单人战局按空格暂停，再按 <kbd>F2</kbd> 或点击「保存战局」选择存档位。从主菜单「读取存档」继续。预选位置只在当局有效。战斗中直接按 <kbd>F2</kbd> 会选中全部作战单位。</li>
+  </ul></article>
+</div>
+</section>
+<section id="lab" hidden>
+  <h1>阵营交战试验</h1>
+  <p class="explain">以下为 0.11.3 版的交战记录，未启用战地协议。两军使用同一预算与编制，换边再战。选择作战条件，看看哪一方能保住更多战斗力。</p>
+  <div id="conditions">
+    <label>兵种<select id="domain"><option value="">全部编制</option><option value="land">纯陆军</option><option value="combined">海空混编</option></select></label>
+    <label>指令<select id="activation"><option value="">全部指令</option><option value="advance">攻击移动</option><option value="skills">主动用技能</option></select></label>
+    <label>队形<select id="layout"><option value="">全部队形</option><option value="line">镜像展开</option><option value="flanks">交错接敌</option></select></label>
+    <span id="sample" aria-live="polite"></span>
+  </div>
+  <div id="cohorts" aria-label="查看阶段"></div>
+  <div class="legend"><span>点击阶段查看编制。色条依次表示海堤占优、接近、岚翼占优的场次。</span><span>百分数为双方剩余价值占初始预算的平均差距。</span></div>
+  <div id="study">
+    <div class="bloc"><h2 id="phaseTitle"></h2><div id="scenarios"></div></div>
+    <div class="bloc" id="fallout"><div id="detail" aria-live="polite"></div><div id="roster"></div><p class="tiny" id="expSummary">点击兵种，比较双方装备、技能与克制关系。</p></div>
+  </div>
+  <p class="labnote">每种编制在每套条件下各打 16 场。按造价乘剩余生命比例计算残余价值，双方之差不超过预算的 2.5% 记为接近。每场最多 50 秒，关闭迷雾，保留装甲、弹药、拦截与友伤。主动用技能时双方执行同一套战术规则，未计入采矿、生产、付费工事和全图超武。这里衡量局部交战，完整遭遇战还取决于开局、侦察、地形与指挥。</p>
+</section>
+<noscript>请在支持 JavaScript 的浏览器中打开本页，或阅读同目录的《装备参数表.md》。</noscript>
+</main>
+<script type="text/plain" id="duels">__ENGAGEMENTS__</script>
+<script type="application/json" id="protocol-data">__PROTOCOLS__</script>
+<script type="application/json" id="resource-maps">__RESOURCE_MAPS__</script>
+<script type="application/json" id="data">__ROSTERS__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
+const names=['建设','防御','步兵','载具','海军','空军'],teams=['海堤工业','岚翼联邦'];
+const palettes=['var(--sea)','var(--gale)'];
+let active=3,chosen=2,category=-1,mode='library';
+const mark=(node,yes)=>node.setAttribute('aria-pressed',String(yes));
+function picture(slot,large=false){
+  return '<div class="pic'+(large?' big':'')+'" aria-hidden="true" style="background-position:'+((slot%10)*100/9)+'% '+(Math.floor(slot/10)*10)+'%"></div>';
+}
+function view(id){
+  mode=id;
+  for(const section of ['library','matrix','lab','field','protocols'])$(section).hidden=id!==section;
+  document.querySelectorAll('[data-view]').forEach(a=>mark(a,a.dataset.view===id));
+  if(id==='matrix')highlight();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-view]').forEach(a=>a.onclick=()=>view(a.dataset.view));
+$('openMatrix').onclick=()=>view('matrix');
+$('return').onclick=()=>view('library');
+for(let i=-1;i<names.length;++i){
+  const button=document.createElement('button');
+  button.textContent=i<0?'全部':names[i];
+  button.onclick=()=>{category=i;filter();};
+  $('groups').append(button);
+}
+function filter(){
+  const query=$('search').value.toLowerCase().trim().split(/\s+/),tier=+$('tier').value;
+  [...$('groups').children].forEach((b,i)=>mark(b,category===i-1));
+  const entries=data.units.filter(u=>{
+    if((category>=0&&category!==u.category)||(tier&&tier!==u.tier))return false;
+    const words=[names[u.category],u.domain,'t'+u.tier,...u.factions.flatMap(t=>[t.name,t.short,t.title,t.origin,t.skill,t.hint,t.advice,t.threat,data.armors[t.armor],data.weapons[t.hit]])].join(' ').toLowerCase();
+    return query.every(term=>words.includes(term));
+  }).sort((a,b)=>a.category-b.category||a.tier-b.tier||a.id-b.id);
+  $('count').textContent=entries.length+' 组装备';
+  $('options').replaceChildren();
+  $('compare').hidden=!entries.length;
+  if(!entries.length){
+    $('options').innerHTML='<p class="empty">没有匹配项。试试清除条件，或搜索「导弹」「两栖」。</p><button id="clear" aria-pressed="true">清除条件</button>';
+    $('clear').onclick=()=>{category=-1;$('search').value='';$('tier').value='0';filter();};return;
+  }
+  for(const u of entries){
+    const b=document.createElement('button');
+    b.type='button';b.className='pick';b.dataset.index=u.id;
+    b.innerHTML=picture(u.id)+'<span><strong>'+u.factions[0].name+'</strong><small>'+u.factions[1].name+'</small></span><b>T'+u.tier+'</b>';
+    b.onclick=()=>{select(u.id);if(innerWidth<927)$('compare').scrollIntoView({block:'nearest'});else window.scrollTo(0,0);};
+    $('options').append(b);
+  }
+  select(entries.some(u=>u.id===active)?active:entries[0].id);
+  const current=$('options').querySelector('[aria-pressed=true]');
+  if(innerWidth>=927)$('options').scrollTop=current.offsetTop-$('options').offsetTop-5;
+  else $('options').scrollLeft=current.offsetLeft-$('options').offsetLeft;
+}
+$('tier').onchange=filter;
+$('search').oninput=filter;
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&document.activeElement!==$('search')){
+    e.preventDefault();view('library');$('search').select();
+  }
+  if(e.key==='Escape'&&document.activeElement===$('search')){$('search').value='';filter();$('search').blur();}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&mode==='library'&&document.activeElement.classList.contains('pick')){
+    const next=e.key==='ArrowDown'?document.activeElement.nextElementSibling:document.activeElement.previousElementSibling;
+    e.preventDefault();if(next){next.focus();select(+next.dataset.index);}
+  }
+});
+function select(id){
+  active=id;
+  document.querySelectorAll('.pick').forEach(b=>mark(b,+b.dataset.index===id));
+  const u=data.units[active],structure=u.category<2;
+  $('pair').textContent=u.factions.map(t=>t.short).join('　/　');
+  $('pairMeta').textContent='T'+u.tier+'　·　'+names[u.category]+'　·　'+u.domain;
+  $('cards').replaceChildren();
+  u.factions.forEach((t,i)=>{
+    const card=document.createElement('article');card.className='card';
+    card.style.setProperty('--accent',palettes[i]);
+    const armed=t.damage>0;
+    const stats=[
+      ['费用',t.cost||'—'],[u.id===7?'展开时间':'生产时间',t.seconds+' 秒'],['耐久',t.hp],
+      ['护甲',data.armors[t.armor]],structure?['电力',(t.power>0?'+':'')+t.power]:['基础速度',t.speed+' 格/秒'],['视野',t.vision+' 格']
+    ];
+    if(armed)stats.push(['基础伤害',t.damage+(t.barrels===2?' × 2':'')],['射击间隔',u.rounds===1?'每轮返航':t.delay+' 秒'],['射程',(t.minRange?t.minRange+'–':'')+t.range+' 格']);
+    let extra=[];
+    if(!structure&&t.cost)extra.push('尾刀晋级　'+t.ranks.map((n,i)=>['一星 ','二星 ','三星 '][i]+n).join(' · '));
+    if(!structure)extra.push('行进速度　断潮湾 '+Number(t.speedBay.toFixed(2))+' 格/秒　·　双岬海峡 '+Number(t.speedStrait.toFixed(2))+' 格/秒');
+    if(structure)extra.push('占地 '+t.width+' × '+t.depth);
+    if(armed)extra.push(data.weapons[t.hit]+(t.blast?'，溅射半径 '+t.blast+' 格':'')+(t.friendly?'，有友伤':''));
+    if(u.rounds)extra.push('弹药 '+u.rounds+(u.rounds===1?' 舱':' 发')+'，装填 '+u.service+' 秒');
+    if(u.crush[2]!==99)extra.push('碾压 '+u.crush[0]+(u.crush[1]!==u.crush[0]?'，换装 '+u.crush[1]:'')+'　被碾压 '+u.crush[2]);
+    card.innerHTML='<div class="head"><div><div class="nameplate accent">'+teams[i]+'</div><h2>'+t.name+'</h2><p class="origin">'+t.origin+'</p></div>'+picture(id+i*data.units.length,true)+'</div>'+
+      '<dl>'+stats.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'+
+      '<p class="info">'+extra.join('<br>')+'</p>'+
+      '<div class="skill"><div class="row"><h3>F　'+t.skill+'</h3><span class="tiny">'+(t.cooldown?(t.alternate?'换装 ':u.id===5?'缓冲装甲冷却 ':u.id===38||u.id===39?'充能 ':'冷却 ')+t.cooldown+' 秒':'')+'</span></div><p class="info">'+t.hint+'</p>'+
+      (t.burst?'<p class="tiny">每轮 '+t.burst+' 发，每发基础威力 '+t.special+'。</p>':'')+
+      '</div><p class="info">'+t.advice+'</p><p class="caution"><b>警惕</b>'+t.threat+'</p>';
+    $('cards').append(card);
+  });
+  $('calculator').hidden=!u.factions.some(t=>t.damage>0);
+  calculate();
+}
+
+for(const [j,name] of data.armors.entries()){
+  const a=document.createElement('button');a.textContent=name;a.onclick=()=>{chosen=j;calculate();};$('armors').append(a);
+}
+function calculate(){
+  const u=data.units[active];
+  [...$('armors').children].forEach((a,j)=>mark(a,j===chosen));
+  $('readouts').innerHTML=u.factions.map((t,i)=>{
+    const [hit,base,actual]=t.match[chosen];
+    const display=(h,b,n,count)=>{
+      if(!n)return '<p>'+data.weapons[h]+'　无法对付该护甲</p>';
+      const mult=data.matrix[h][chosen];
+      return '<p>'+data.weapons[h]+'　'+b+' × '+mult+'% → <b>'+n+'</b>'+(count>1?'　双管合计 '+n*count:'')+'</p>';
+    };
+    let body=display(hit,base,actual,t.barrels);
+    if(t.alternate){
+      const [h,b]=t.alternate;
+      body+=display(h,b,Math.round(b*data.matrix[h][chosen]*.01),1);
+    }
+    return '<div class="calc" style="--accent:'+palettes[i]+'"><strong>'+t.short+'</strong>'+body+'</div>';
+  }).join('');
+}
+function highlight(){
+  document.querySelectorAll('[data-column]').forEach(el=>el.classList.toggle('selected',+el.dataset.column===chosen));
+}
+$('damage').innerHTML='<thead><tr><th>武器 / 护甲</th>'+data.armors.map((name,i)=>'<th data-column="'+i+'"><button data-choose="'+i+'">'+name+'</button></th>').join('')+'</tr></thead><tbody>'+
+  data.matrix.map((row,j)=>'<tr><th scope="row">'+data.weapons[j]+'</th>'+row.map((v,i)=>'<td data-column="'+i+'" class="'+(!v?'none':v<65?'weak':v>=120?'strong':'')+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
+document.querySelectorAll('[data-choose]').forEach(b=>b.onclick=()=>{chosen=+b.dataset.choose;highlight();calculate();});
+// The embedded CSV is produced by the actual simulation. Restrict its
+// contents at export time, and render labels only from our local dictionary.
+const labNames={
+  line:'步兵线列',screen:'反甲掩护',skirmish:'侦察车群',armor:'主战坦克',vanguard:'混合先锋',road:'公路纵队',
+  mortar:'迫击炮班',combined:'装甲协同',ambush:'伏击小队',howitzer:'自行火炮',picket:'步坦警戒',flank:'机动侧翼',
+  heavies:'超重集群',assault:'英雄突击',support:'磁暴支援',battery:'攻城护卫',guard:'英雄卫队',salvo:'远程齐射',
+  patrol:'海上巡逻',bay:'近海支援',channel:'海峡争夺',escort:'空中护航',rotors:'直升机群',landing:'抢滩先遣',
+  broadside:'巡洋编队',torpedoes:'潜艇猎群',littoral:'掠海打击',overwatch:'步兵制空','battery-air':'炮兵空援','air-cover':'要地防空',
+  'task-force':'航母编队','blue-water':'远洋猎潜','flight-deck':'舰空突击',breakthrough:'重装突破','bomb-run':'轰炸护航','final-push':'空地决战'
+};
+const records=$('duels').textContent.trim().split('\n').slice(1).map(row=>{
+  const [domain,layout,activation,phase,name,,side,budget,ticks,sea,wing,delta,winner,units]=row.split(',');
+  return {domain,layout,activation,phase:+phase,name,side:+side,budget:+budget,ticks:+ticks,sea:+sea,wing:+wing,delta:+delta,winner,units:units.split('|').map(Number)};
+});
+const phaseLabels=['','前期 · T1','中期 · T2','后期 · T3'];
+let period=1,trial='screen';
+function score(rows){
+  const sea=rows.filter(r=>r.winner==='seawall').length,wing=rows.filter(r=>r.winner==='gale').length;
+  const equal=rows.length-sea-wing,delta=rows.reduce((sum,r)=>sum+r.delta,0)/rows.length;
+  const margin=Math.abs(delta).toFixed(2)+'%',tag=delta<0?'gale':'sea';
+  const bar='<div class="labBar" aria-hidden="true">'+[sea,equal,wing].map(n=>'<span style="flex:'+n+'"></span>').join('')+'</div>';
+  const counts=bar+'<div class="row"><span class="sea">海堤 '+sea+'</span><span>接近 '+equal+'</span><span class="gale">岚翼 '+wing+'</span></div>';
+  const who=Math.abs(delta)<.005?'持平':(delta>0?'海堤 ':'岚翼 ')+margin;
+  return {counts,delta,who,tag};
+}
+function study(){
+  const sample=records.filter(r=>['domain','activation','layout'].every(key=>!$(key).value||$(key).value===r[key]));
+  $('sample').textContent=sample.length.toLocaleString('zh-CN')+' 场交战';
+  $('cohorts').replaceChildren();
+  for(let n=1;n<=3;++n){
+    const s=score(sample.filter(r=>r.phase===n)),btn=document.createElement('button');
+    btn.className='cohort';mark(btn,n===period);
+    btn.innerHTML='<div class="row"><b>'+phaseLabels[n]+'</b><span class="'+s.tag+'">'+s.who+'</span></div>'+s.counts;
+    btn.onclick=()=>{period=n;study();$('cohorts').children[n-1].focus({preventScroll:true});};
+    $('cohorts').append(btn);
+  }
+  const pool=sample.filter(r=>r.phase===period),list=[...new Set(pool.map(r=>r.name))];
+  $('phaseTitle').textContent=phaseLabels[period]+'　/　'+list.length+' 种编制';
+  if(!list.includes(trial))trial=list[0];
+  $('scenarios').replaceChildren();
+  function details(name){
+    trial=name;
+    [...$('scenarios').children].forEach(btn=>mark(btn,btn.dataset.trial===name));
+    const matches=pool.filter(r=>r.name===name),first=matches[0],s=score(matches);
+    const remain=key=>Math.round(matches.reduce((sum,r)=>sum+r[key],0)/matches.length);
+    $('detail').innerHTML='<div class="row"><h2>'+labNames[name]+'</h2><span class="'+s.tag+'">'+s.who+'</span></div>'+
+       '<p>'+matches.length+' 场　·　每方预算 '+first.budget.toLocaleString('zh-CN')+'　·　每方 '+first.units.length+' 个单位</p>'+s.counts+
+       '<p>平均剩余价值　<span class="sea">海堤 '+remain('sea')+'</span>　<span class="gale">岚翼 '+remain('wing')+'</span></p>';
+    $('roster').replaceChildren();
+    for(const id of new Set(first.units)){
+      const b=document.createElement('button'),pair=data.units[id].factions;
+      b.innerHTML=picture(id)+'<span>'+pair[0].short+' / '+pair[1].short+'</span><b>× '+first.units.filter(u=>u===id).length+'</b>';
+      b.title=pair[0].name+' / '+pair[1].name;b.dataset.equipment=id;
+      b.onclick=()=>{category=-1;$('tier').value='0';$('search').value='';active=id;view('library');filter();};
+      $('roster').append(b);
+    }
+  }
+  for(const name of list){
+    const s=score(pool.filter(r=>r.name===name)),b=document.createElement('button');
+    b.dataset.trial=name;b.innerHTML='<span>'+labNames[name]+'</span><b class="'+s.tag+'">'+s.who+'</b>';
+    b.onclick=()=>details(name);$('scenarios').append(b);
+  }
+  details(trial);
+}
+for(const select of document.querySelectorAll('#conditions select'))select.onchange=study;
+study();
+function buildProtocols(){
+  const db=JSON.parse($('protocol-data').textContent);
+  const all=new Map(db.nodes.map(n=>[n.id,n]));
+  const p=f=>$('p-'+f), sides=['seawall','gale'];
+  const paths=[[],[]], picked=['aviation','racks'];
+  let team=0;
+  const digits=n=>Number(n.toFixed(2));
+  const pct=n=>digits(100*n)+'%';
+  const ratio=n=>pct(n-1);
+  const spec=i=>data.units[i].factions[team];
+  const levelTime=()=> {
+    const seconds=+p('seconds').value, rifles=+p('rifle').value, tanks=+p('tank').value;
+    const lossR=spec(0).loss,lossT=spec(3).loss;
+    const earned=rifles*lossR+tanks*lossT,per=db.passive_xp_per_second;
+    const cap=db.thresholds[db.max_points-1];
+    const natural=seconds*per;
+    const xp=Math.min(cap,natural+earned);
+    const points=db.thresholds.filter(x=>xp>=x).length;
+    const wait=points===db.max_points?0:Math.ceil((db.thresholds[points]-xp)/per);
+    for(const key of ['seconds','rifle','tank']){
+      const input=p(key);
+      input.nextElementSibling.textContent=input.value+(key==='seconds'?' 秒':key==='rifle'?' 名':' 辆');
+    }
+    p('level').textContent='共获 '+points+' 点　/　'+xp+' 经验';
+    p('time').innerHTML='<em style="width:'+pct(xp/cap)+'"></em>'+
+      db.thresholds.slice(1,-1).map(n=>'<i style="left:'+pct(n/cap)+'"></i>').join('');
+    p('milestones').innerHTML=db.thresholds.map(n=>{
+      const tag=xp>=n?'b':'span';
+      return '<'+tag+' style="left:'+pct(n/cap)+'">'+n+'</'+tag+'>';
+    }).join('');
+    p('next').textContent=(wait?'无新增战损时，再过 '+wait+' 秒可获下一点。':'协议点已满。')+
+      '满级前，这些战损相当于 '+digits(earned/per)+' 秒自然积累。';
+    p('example').textContent=spec(0).short+' 每名 '+lossR+' 经验，'+spec(3).short+' 每辆 '+lossT+' 经验。试算只计敌方击毁。';
+    p('mechanics').textContent='开局即可学习一项。每秒积累 '+per+' 经验。'+db.loss_formula;
+  };
+  function effect(n){
+    const e=n.effect;
+    switch(n.id){
+    case 'hull':return '生命上限 +'+ratio(e.vehicle_ship_hp)+'，例如'+spec(3).short+'从 '+spec(3).hp+' 提高至 '+Math.round(spec(3).hp*e.vehicle_ship_hp)+'。';
+    case 'dome':return '范围内承伤降至 '+pct(e.incoming)+'。护盾同类效果不叠加。';
+    case 'blackout':return '封锁 '+e.disable+' 秒。预警后才结算，瞄准路口或密集炮塔。';
+    case 'racks':case 'aviation':return (e.aircraft_hp?'飞行单位生命上限 +'+ratio(e.aircraft_hp)+'。':'')+
+      '截击机弹量 '+(data.units[19].rounds+e.extra_interceptor_rounds)+' 发。轰炸机普攻额外投 '+e.extra_bombs+' 枚，每枚基础伤害为主弹的 '+pct(e.additional_damage_fraction)+'。F 齐射共 '+e.special_bombs+' 枚。';
+    case 'survey':return '持续提供该区域视野，同时识别潜航目标与磁雷。';
+    case 'turnaround':return '装填速度 ×'+e.rearm_speed+'，完成后恢复 '+pct(e.max_hp_healed)+' 生命上限。轰炸机装填用时 '+digits(data.units[21].service/e.rearm_speed)+' 秒。';
+    case 'recovery':return '返还造价的 '+pct(e.own_unit_refund)+'，军费向下取整。';
+    case 'swarm':return '每 '+e.period+' 秒修复 '+pct(e.heal_per_pulse)+' 生命上限并解除封锁。';
+    case 'grid':return '每座电站额外供电 '+e.extra_plant_power+'。供电正常时生产速度 +'+ratio(e.production_speed_online)+'。';
+    case 'pursuit':return '持续 '+e.on_kill_seconds+' 秒，移动速度 +'+ratio(e.speed)+'，射击间隔 ×'+e.interval+'，当前武器冷却缩至最多 '+e.current_shot_cap+' 秒。';
+    case 'frenzy':return '移动速度 +'+ratio(e.speed)+'，射速 +'+ratio(e.rate)+'，承受伤害 +'+ratio(e.incoming)+'。';
+    case 'drop':return '占用 '+e.population+' 人口，包含 '+spec(0).short+' × 2、'+spec(1).short+'和'+spec(43).short+'各一名。';
+    case 'flare':return '被标记目标承受伤害 +'+ratio(e.marked_incoming)+'。';
+    case 'run':return '共 '+e.count+' 枚，每 '+e.period+' 秒一枚，间距 '+e.spacing+' 格。基础伤害 '+e.raw+'，友伤 '+pct(e.friendly_multiplier)+'。';
+    case 'bounty':return '获得敌方被毁部队造价的 '+pct(e.enemy_unit_bounty)+'，军费向下取整。';
+    case 'mines':return '尝试布设 '+e.count+' 枚磁雷，落地后 '+e.arm_delay+' 秒武装，己方上限 '+e.max_mines+' 枚。';
+    case 'reactor':return '预警 '+n.delay+' 秒后殉爆，半径 '+n.radius+' 格。高爆伤害 '+e.raw+'，友伤 '+pct(e.friendly_multiplier)+'。';
+    }
+  }
+  function updatePlan(){
+    const tree=db.nodes.filter(n=>n.faction===sides[team]), path=paths[team];
+    const chosen=all.get(picked[team]),enough=path.length<db.max_points;
+    const parent=chosen.parent&&!path.includes(chosen.parent)?all.get(chosen.parent):null;
+    const keys=tree.filter(n=>n.active).map(n=>n.id);
+    $('protocols').dataset.team=sides[team];
+    for(const button of document.querySelectorAll('[data-branch]'))mark(button,button.dataset.branch===sides[team]);
+    for(const button of p('branches').querySelectorAll('button')){
+      const item=all.get(button.dataset.node);
+      const learned=path.includes(item.id),locked=item.parent&&!path.includes(item.parent);
+      mark(button,chosen===item);
+      button.dataset.state=learned?'added':locked?'locked':'available';
+      button.setAttribute('aria-label',item.name+(learned?'，已加入':locked?'，需要'+all.get(item.parent).name:''));
+    }
+    p('meta').textContent=chosen.branch+'  /  '+(chosen.active?'主动指令　Alt + '+'QWERT'[keys.indexOf(chosen.id)]:'常驻效果');
+    p('head').textContent=chosen.name;
+    p('info').innerHTML='<p>'+chosen.detail+'</p><strong>'+effect(chosen)+'</strong>';
+    let facts=[];
+    if(chosen.active){
+      facts.push(['半径',chosen.radius+' 格'],['冷却',chosen.cooldown+' 秒'],
+                 ['预警',chosen.delay?chosen.delay+' 秒':'立即生效'],
+                 ['地点',chosen.land_only?'可见陆地':chosen.requires_vision?'视野内':'全图']);
+      if(chosen.duration>.05)facts.push(['持续',chosen.duration+' 秒']);
+    }
+    facts.push(['协议代号',chosen.id]);
+    p('facts').innerHTML=facts.map(f=>'<div><dt>'+f[0]+'</dt><dd>'+f[1]+'</dd></div>').join('');
+    p('rule').textContent='前置条件　'+(chosen.parent?all.get(chosen.parent).name:'无');
+    p('take').disabled=path.includes(chosen.id)||!!parent||!enough;
+    p('take').textContent=path.includes(chosen.id)?'已加入方案':parent?'先学习'+parent.name:!enough?'五点已用完':'加入方案　·　使用一点';
+    p('count').textContent='升级顺序　'+path.length+' / '+db.max_points;
+    p('path').textContent=path.map(id=>all.get(id).name).join('　→　')||'选择任一首层节点开始试排';
+    p('clear').disabled=p('undo').disabled=!path.length;
+  }
+  function changeTeam(i){
+    team=i;
+    const tree=db.nodes.filter(n=>n.faction===sides[team]);
+    const tones=team?['#ff8874','#ffbd62','#dfa5ff']:['#65dfff','#a6bcff','#68ebbe'];
+    p('branches').replaceChildren();
+    for(const column of [1,2,3]){
+      const items=tree.filter(n=>n.column===column);
+      const col=document.createElement('div');
+      col.className='p-tree';col.style.setProperty('--branch',tones[column-1]);
+      col.innerHTML='<h3>'+items[0].branch+'</h3>';
+      for(const n of items){
+        const button=document.createElement('button');
+        button.className='p-node';button.dataset.node=n.id;
+        button.innerHTML='<small>'+(n.active?'主动指令':'常驻效果')+'</small><b>'+n.name+'</b><span>'+n.summary+'</span>';
+        button.onclick=()=>{picked[team]=n.id;updatePlan();};
+        col.append(button);
+      }
+      p('branches').append(col);
+    }
+    updatePlan();levelTime();
+  }
+  p('take').onclick=()=>{if(!p('take').disabled){paths[team].push(picked[team]);updatePlan();}};
+  p('undo').onclick=()=>{if(paths[team].length){picked[team]=paths[team].pop();updatePlan();}};
+  p('clear').onclick=()=>{paths[team].length=0;updatePlan();};
+  for(const button of document.querySelectorAll('[data-branch]'))button.onclick=()=>changeTeam(sides.indexOf(button.dataset.branch));
+  for(const el of document.querySelectorAll('.p-controls input'))el.oninput=levelTime;
+  changeTeam(0);
+}
+buildProtocols();
+function resourceAtlas(){
+  const cfg=JSON.parse($('resource-maps').textContent);
+  let map=cfg.maps[0],owns=[false,false,true];
+  const keys=[...$('sites').querySelectorAll('button')];
+  const n=x=>x.toLocaleString('zh-CN');
+  const surface=$('districts'),ctx=surface.getContext('2d'),layer=document.createElement('canvas');
+  const W=720,H=483;
+  ctx.scale(2,2);
+  function select(index){
+    map=cfg.maps[index];
+    $('mineN').max=map.mines.length;
+    mark($('chooseBay'),!index);mark($('chooseStrait'),index===1);
+    $('districtCount').textContent=map.mines.length+' 处金矿　·　2 座海上补给站　·　1 座陆上补给站';
+    layer.width=map.terrain[0].length;layer.height=map.terrain.length;
+    const land=layer.getContext('2d'),pixels=land.createImageData(layer.width,layer.height);
+    const shades={L:[61,101,86],b:[178,157,99],W:[12,47,68],s:[30,86,104],a:[101,141,123],'#':[23,42,53]};
+    map.terrain.forEach((line,z)=>[...line].forEach((v,x)=>{
+      const color=shades[v],off=(z*layer.width+x)*4;
+      for(let c=0;c<3;c++)pixels.data[off+c]=color[c];
+      pixels.data[off+3]=255;
+    }));
+    land.putImageData(pixels,0,0);
+    update();
+  }
+  function draw(){
+    const scale=Math.min((W-10)/layer.width,(H-10)/layer.height);
+    const w=layer.width*scale,h=layer.height*scale;
+    const at=([x,z])=>[W*.5+x*scale,H*.5+z*scale];
+    ctx.clearRect(0,0,W,H);
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(layer,(W-w)*.5,(H-h)*.5,w,h);
+    ctx.strokeStyle='#d9f7ff18';ctx.lineWidth=1;
+    ctx.beginPath();
+    for(let i=-10;i<11;i++){
+      ctx.moveTo(W*.5+i*w/12,(H-h)*.5);ctx.lineTo(W*.5+i*w/12,(H+h)*.5);
+      ctx.moveTo((W-w)*.5,H*.5+i*h/8);ctx.lineTo((W+w)*.5,H*.5+i*h/8);
+    }
+    ctx.stroke();
+    function pin(p,color,label,r=12){
+      const [x,z]=at(p);
+      ctx.beginPath();ctx.arc(x,z,r,0,Math.PI*2);
+      ctx.fillStyle='#091923';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=color;ctx.stroke();
+      ctx.fillStyle=color;ctx.font='bold '+(r+4)+'px "Segoe UI Symbol","Microsoft YaHei"';
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x,z+.8);
+    }
+    map.mines.forEach(m=>pin(m.at,'#ffcd62','◆',10));
+    map.bases.forEach((p,i)=>pin(p,i?'#ff9277':'#80ceff','▲',13));
+    map.facilities.filter(f=>f.service!=='supply').forEach(f=>{
+      const med=f.service==='hospital';pin(f.at,med?'#81e8be':'#ffac73',med?'✚':'⚙');
+    });
+    map.stations.forEach((p,i)=>{
+      const [x,z]=at(p),color=owns[i]?'#90ffe0':'#ecf7fb';
+      pin(p,color,owns[i]?'✓':'▣',14);
+      const right=i===2,dx=right?56:0,dz=right?0:i===1?-32:32;
+      ctx.fillStyle='#041521ed';ctx.fillRect(x+dx-37,z+dz-13,74,26);
+      ctx.fillStyle=color;ctx.font='bold 15px "Microsoft YaHei"';ctx.fillText(keys[i].textContent,x+dx,z+dz);
+    });
+  }
+  function update(){
+    const mines=Number($('mineN').value),posts=owns.filter(Boolean).length;
+    const gold=mines*cfg.rate*60/cfg.cycle,credit=posts*cfg.amount*60/cfg.period;
+    $('mineCount').textContent=mines+' 座';
+    $('mineRule').textContent='每座金矿只用一辆矿车，每 '+cfg.cycle+' 秒交矿 '+cfg.rate+'。';
+    $('supplyRule').textContent='每站每 '+cfg.period+' 秒获得 '+cfg.amount+'，首次占领另得 '+cfg.prize+'。';
+    $('capital').textContent='精炼厂投入 '+n(mines*data.units[9].factions[0].cost)+'，含配套矿车。按矿线畅通、持续占领计算，首占奖金另计。';
+    $('total').textContent=n(gold+credit);
+    $('goldIncome').textContent='采矿　'+n(gold);$('postIncome').textContent='补给　'+n(credit);
+    [...$('split').children].forEach((el,i)=>el.style.width=((i?credit:gold)/Math.max(1,gold+credit)*100)+'%');
+    keys.forEach((k,i)=>mark(k,owns[i]));
+    draw();
+  }
+  $('mineN').oninput=update;
+  $('chooseBay').onclick=()=>select(0);$('chooseStrait').onclick=()=>select(1);
+  keys.forEach((k,i)=>k.onclick=()=>{owns[i]=!owns[i];update()});
+  select(0);
+}
+resourceAtlas();
+filter();view(['#field','#protocols','#lab','#matrix'].includes(location.hash)?location.hash.slice(1):'library');
+</script>
+</body></html>

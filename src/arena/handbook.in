@@ -1,0 +1,6 @@
+// Only fixed release documents and the minimal example are embedded.
+constexpr char botManual[]=R"TFHELP(@BOT_DOCUMENT@)TFHELP";
+constexpr char botReplay[]=R"TFHELP(@BOT_REPLAY@)TFHELP";
+constexpr char botPrompt[]=R"TFHELP(@BOT_PROMPT@)TFHELP";
+constexpr char playerReview[]=R"TFHELP(@PLAYER_REVIEW@)TFHELP";
+constexpr char botStarter[]=R"TFHELP(@BOT_STARTER@)TFHELP";

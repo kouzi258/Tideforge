@@ -1,0 +1,165 @@
+{
+  "actions": {
+    "advance": "units, at, queue? | 沿途接敌",
+    "attack": "units, target, queue? | 攻击已知目标",
+    "board": "units, target | 登上己方运输工具",
+    "cancel": "actor, index? | 取消订单并退款，默认索引 0",
+    "clear_rally": "actor | 清除集结点",
+    "crush": "units, at 或 target, queue? | 碾压",
+    "engineer": "units, target, queue? | 工程师占领或修复",
+    "follow": "units, target, queue? | 支援单位跟随",
+    "garrison": "units, target, queue? | 步兵驻扎",
+    "ground": "units, at, queue? | 强制对地，可误伤",
+    "hold": "units, queue? | 原地警戒",
+    "mine": "units, mine, queue? | 派一辆矿车到已有己方精炼厂且空缺的金矿",
+    "move": "units, at, queue? | 移动",
+    "patrol": "units, at, queue? | 往返巡逻",
+    "place": "actor, at, kind? | 指定并行栏中已预制的建筑，省略 kind 放最先下单的就绪项。精炼厂必须用对应矿的 pad",
+    "rally": "actor, at, advance? | 设集结点。Refinery 仅接受配套 mine，可安排空闲矿车",
+    "reinforce": "enabled | 巅峰决战，开启或关闭己方工厂的自动补员，默认开启",
+    "repair": "actor | 开关建筑维修",
+    "sell": "actor | 出售已就绪的己方建筑，含指挥部。中立设施不可售，最后一个据点售出会战败",
+    "stop": "units | 停止并清空队列",
+    "support": "protocol, at | 向 [x,z] 施放已学习的主动协议，可用列表见 protocols.ready",
+    "train": "kind, actor? | 下单，建筑完工后还要 place。未指定生产者则自动挑选",
+    "undo": "units | 撤销末尾路径点",
+    "unlock": "protocol | 学习协议。检查 protocols.learnable，按列从上到下逐项解锁",
+    "use": "actor, at? 或 target? | 按 F。self 不加参数，point 传 at，optional_point 可省略，enemy 与 structure 传 target。运输机/登陆艇传卸载点",
+    "wall": "actor, at, end | 沿主轴每两格放一段，最多 25 段，额外按段付费"
+  },
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "actor": {
+        "description": "当前视野中的编号",
+        "maximum": 2147483647,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "advance": {
+        "description": "进攻集结",
+        "type": "boolean"
+      },
+      "at": {
+        "description": "位置 [x,z]",
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "cmd": {
+        "description": "参阅 arena_rules(section=actions)",
+        "enum": [
+          "advance",
+          "attack",
+          "board",
+          "cancel",
+          "clear_rally",
+          "crush",
+          "engineer",
+          "follow",
+          "garrison",
+          "ground",
+          "hold",
+          "mine",
+          "move",
+          "patrol",
+          "place",
+          "rally",
+          "reinforce",
+          "repair",
+          "sell",
+          "stop",
+          "support",
+          "train",
+          "undo",
+          "unlock",
+          "use",
+          "wall"
+        ],
+        "type": "string"
+      },
+      "enabled": {
+        "description": "自动补兵开关",
+        "type": "boolean"
+      },
+      "end": {
+        "description": "墙线终点",
+        "items": {
+          "type": "number"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "type": "array"
+      },
+      "index": {
+        "description": "生产队列下标",
+        "maximum": 9,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "kind": {
+        "description": "生产条目，区分大小写",
+        "type": "string"
+      },
+      "mine": {
+        "description": "矿床编号",
+        "maximum": 99,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "protocol": {
+        "description": "unlock 或 support 的协议代号，见 arena_rules(section=protocols)",
+        "enum": [
+          "hull",
+          "dome",
+          "blackout",
+          "aviation",
+          "survey",
+          "turnaround",
+          "recovery",
+          "swarm",
+          "grid",
+          "pursuit",
+          "frenzy",
+          "drop",
+          "racks",
+          "flare",
+          "run",
+          "bounty",
+          "mines",
+          "reactor"
+        ],
+        "type": "string"
+      },
+      "queue": {
+        "description": "追加路径点",
+        "type": "boolean"
+      },
+      "target": {
+        "description": "当前视野中的编号",
+        "maximum": 2147483647,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "units": {
+        "items": {
+          "description": "当前视野中的编号",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maxItems": 100,
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "cmd"
+    ],
+    "type": "object"
+  }
+}

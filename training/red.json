@@ -1,0 +1,266 @@
+[
+  {
+    "module": "gambit",
+    "params": {
+      "book": "capture",
+      "home": 1,
+      "lane": 13,
+      "objective": "mine",
+      "stance": 0,
+      "start": 29
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "capture",
+      "home": 2,
+      "lane": 13,
+      "objective": "mine",
+      "stance": 0,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "assault",
+      "home": 1,
+      "lane": 20,
+      "objective": "mine",
+      "stance": 0,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "capture",
+      "home": 1,
+      "lane": 13,
+      "objective": "mine",
+      "stance": 1,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "capture",
+      "home": 0,
+      "lane": 13,
+      "objective": "power",
+      "stance": 1,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "take",
+      "home": 1,
+      "lane": 26,
+      "objective": "yard",
+      "stance": 1,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "infantry",
+      "home": 1,
+      "lane": 13,
+      "objective": "yard",
+      "stance": 0,
+      "start": 12
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "boom",
+      "home": 2,
+      "lane": -21,
+      "objective": "mine",
+      "stance": 1,
+      "start": 12
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "wall",
+      "home": 2,
+      "lane": -19,
+      "objective": "mine",
+      "stance": 0,
+      "start": 0
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "assault",
+      "home": 2,
+      "lane": -19,
+      "objective": "mine",
+      "stance": 0,
+      "start": 0
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "air",
+      "home": 2,
+      "lane": 26,
+      "objective": "mine",
+      "stance": 0,
+      "start": 36
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "assault",
+      "home": 1,
+      "lane": 17,
+      "objective": "mine",
+      "stance": 1,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "assault",
+      "home": 0,
+      "lane": -14,
+      "objective": "mine",
+      "stance": 0,
+      "start": 3
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "air",
+      "home": 2,
+      "lane": 26,
+      "objective": "mine",
+      "stance": 1,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "take",
+      "home": 1,
+      "lane": -14,
+      "objective": "mine",
+      "stance": 1,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "take",
+      "home": 1,
+      "lane": -17,
+      "objective": "mine",
+      "stance": 1,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "take",
+      "home": 1,
+      "lane": -14,
+      "objective": "mine",
+      "stance": 0,
+      "start": 3
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "infantry",
+      "home": 0,
+      "lane": -14,
+      "objective": "mine",
+      "stance": 0,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "infantry",
+      "home": 1,
+      "lane": -17,
+      "objective": "mine",
+      "stance": 0,
+      "start": 3
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "boom",
+      "home": 2,
+      "lane": 13,
+      "objective": "mine",
+      "stance": 1,
+      "start": 12
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "sapper",
+      "home": 1,
+      "lane": -19,
+      "objective": "mine",
+      "stance": 1,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "wall",
+      "home": 2,
+      "lane": 0,
+      "objective": "mine",
+      "stance": 0,
+      "start": 6
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "infantry",
+      "home": 0,
+      "lane": -14,
+      "objective": "mine",
+      "stance": 0,
+      "start": 12
+    }
+  },
+  {
+    "module": "gambit",
+    "params": {
+      "book": "wall",
+      "home": 0,
+      "lane": 0,
+      "objective": "yard",
+      "stance": 1,
+      "start": 81
+    }
+  }
+]

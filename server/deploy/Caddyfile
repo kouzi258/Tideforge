@@ -1,0 +1,4 @@
+# Replace this host with the public name of the game service.
+pvp.example.com {
+    reverse_proxy 127.0.0.1:39711
+}

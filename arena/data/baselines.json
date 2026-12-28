@@ -1,0 +1,269 @@
+{
+  "baselines": [
+    {
+      "decision_seconds": 1.27,
+      "first_wave_schedule": 194.0,
+      "id": "practice",
+      "level": 0,
+      "name": "练习",
+      "production_target": 26,
+      "reaction_seconds": 1.3,
+      "reaction_ticks": 26,
+      "revision": "0.11.8",
+      "scripted_showmanship": false,
+      "style": "慢速出击，适合验证开局、采集与集结。",
+      "wave_interval": 75.0
+    },
+    {
+      "decision_seconds": 1.27,
+      "first_wave_schedule": 132.0,
+      "id": "standard",
+      "level": 1,
+      "name": "标准",
+      "production_target": 46,
+      "reaction_seconds": 0.4,
+      "reaction_ticks": 8,
+      "revision": "0.11.8",
+      "scripted_showmanship": false,
+      "style": "常规扩张与多线进攻，检验持续生产。",
+      "wave_interval": 51.0
+    },
+    {
+      "decision_seconds": 0.8,
+      "first_wave_schedule": 91.0,
+      "id": "hard",
+      "level": 2,
+      "name": "强敌",
+      "production_target": 65,
+      "reaction_seconds": 0.2,
+      "reaction_ticks": 4,
+      "revision": "0.11.8",
+      "scripted_showmanship": false,
+      "style": "前压、抢矿与快速补兵，检验防守和反攻。",
+      "wave_interval": 38.0
+    },
+    {
+      "decision_seconds": 0.3,
+      "first_wave_schedule": 84.0,
+      "id": "impossible",
+      "level": 3,
+      "name": "不可能",
+      "production_target": 83,
+      "reaction_seconds": 0.1,
+      "reaction_ticks": 2,
+      "revision": "0.11.8",
+      "scripted_showmanship": true,
+      "style": "侦察、针对性编队与攻防切换。大幅领先时可能表演或暂缓拆家。",
+      "wave_interval": 26.0
+    },
+    {
+      "decision_seconds": 0.3,
+      "first_wave_schedule": 84.0,
+      "id": "impossible_full",
+      "level": 3,
+      "name": "不可能·全力",
+      "production_target": 83,
+      "reaction_seconds": 0.1,
+      "reaction_ticks": 2,
+      "revision": "0.11.8",
+      "scripted_showmanship": false,
+      "style": "达到原版表演条件时直接总攻，不嘲讽、不停火。",
+      "wave_interval": 26.0
+    },
+    {
+      "decision_seconds": 0.3,
+      "first_wave_schedule": 84.0,
+      "id": "impossible_attack",
+      "level": 3,
+      "name": "不可能·强攻",
+      "production_target": 83,
+      "reaction_seconds": 0.1,
+      "reaction_ticks": 2,
+      "revision": "0.11.8",
+      "scripted_showmanship": false,
+      "style": "从开局使用原生总攻战术，不进入表演。保留开局进攻保护时间。",
+      "wave_interval": 26.0
+    }
+  ],
+  "reference": {
+    "frames": 876463,
+    "games": 112,
+    "limit_seconds": 600,
+    "order": [
+      "win",
+      "draw",
+      "loss"
+    ],
+    "records": {
+      "harbor": {
+        "native": {
+          "hard": [
+            0,
+            4,
+            0
+          ],
+          "impossible": [
+            0,
+            4,
+            0
+          ],
+          "practice": [
+            1,
+            3,
+            0
+          ],
+          "standard": [
+            1,
+            2,
+            1
+          ]
+        },
+        "scripts": {
+          "rush": [
+            4,
+            1,
+            3
+          ],
+          "starter": [
+            3,
+            2,
+            3
+          ],
+          "student": [
+            3,
+            2,
+            3
+          ]
+        }
+      },
+      "rush": {
+        "native": {
+          "hard": [
+            0,
+            1,
+            3
+          ],
+          "impossible": [
+            1,
+            2,
+            1
+          ],
+          "practice": [
+            2,
+            2,
+            0
+          ],
+          "standard": [
+            2,
+            1,
+            1
+          ]
+        },
+        "scripts": {
+          "harbor": [
+            3,
+            1,
+            4
+          ],
+          "starter": [
+            2,
+            3,
+            3
+          ],
+          "student": [
+            6,
+            0,
+            2
+          ]
+        }
+      },
+      "starter": {
+        "native": {
+          "hard": [
+            0,
+            0,
+            4
+          ],
+          "impossible": [
+            0,
+            2,
+            2
+          ],
+          "practice": [
+            2,
+            2,
+            0
+          ],
+          "standard": [
+            1,
+            1,
+            2
+          ]
+        },
+        "scripts": {
+          "harbor": [
+            3,
+            2,
+            3
+          ],
+          "rush": [
+            3,
+            3,
+            2
+          ],
+          "student": [
+            3,
+            2,
+            3
+          ]
+        }
+      },
+      "student": {
+        "native": {
+          "hard": [
+            0,
+            1,
+            3
+          ],
+          "impossible": [
+            0,
+            2,
+            2
+          ],
+          "practice": [
+            3,
+            1,
+            0
+          ],
+          "standard": [
+            1,
+            3,
+            0
+          ]
+        },
+        "scripts": {
+          "harbor": [
+            3,
+            2,
+            3
+          ],
+          "rush": [
+            2,
+            0,
+            6
+          ],
+          "starter": [
+            3,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    "ticks_per_decision": 20,
+    "version": "0.11.4"
+  },
+  "side": 1,
+  "source": "Game::tick",
+  "version": "0.11.8"
+}

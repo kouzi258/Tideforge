@@ -1,0 +1,56 @@
+{
+  "frames": 138738,
+  "games": 24,
+  "limit_seconds": 900,
+  "order": [
+    "win",
+    "draw",
+    "loss"
+  ],
+  "records": {
+    "Breaker": {
+      "scripts": {
+        "harbor": [
+          2,
+          0,
+          6
+        ],
+        "rush": [
+          4,
+          0,
+          4
+        ]
+      }
+    },
+    "harbor": {
+      "scripts": {
+        "Breaker": [
+          6,
+          0,
+          2
+        ],
+        "rush": [
+          4,
+          0,
+          4
+        ]
+      }
+    },
+    "rush": {
+      "scripts": {
+        "Breaker": [
+          4,
+          0,
+          4
+        ],
+        "harbor": [
+          4,
+          0,
+          4
+        ]
+      }
+    }
+  },
+  "ticks_per_decision": 15,
+  "version": "0.11.5"
+}

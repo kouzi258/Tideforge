@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>铸潮 · 实战复盘</title>
+<style>
+:root{color-scheme:dark;--bg:#081823;--panel:#102936;--edge:#2a4753;--a:#5ce4db;--b:#ff916f;--gold:#ffc969;--white:#edf5f8;--note:#afc5ce;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:15px/1.55 DengXian,"Microsoft YaHei UI",sans-serif}
+main{width:min(1450px,95vw);margin:0 auto;padding:20px 0}
+header,.row,.legend,.nav,footer{display:flex;align-items:center;gap:14px}
+header,.row,footer{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+.brand{font:800 18px/1.2 "Microsoft YaHei UI",sans-serif;letter-spacing:2px;display:flex;align-items:center;gap:12px}
+.brand svg{width:30px;height:30px}.brand span{font:700 13px var(--mono);letter-spacing:3px;color:var(--note)}
+nav,small,.label,footer{font-size:13px;color:var(--note)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Microsoft YaHei UI",sans-serif}
+h1{font-size:clamp(24px,2.2vw,35px);line-height:1.5}h2{font-size:18px;font-weight:700}h3{font-size:15px}
+h1 i{font:700 14px var(--mono);color:var(--note);padding:0 .7em}
+.a{color:var(--a)}.b{color:var(--b)}.gold{color:var(--gold)}
+.headline{padding:20px 0;flex-wrap:wrap}.result{font-size:18px;color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(340px,1fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.inset{padding:16px 20px}.tools{padding:14px 18px;flex-wrap:wrap}
+button,select{color:inherit;font:inherit;background:var(--bg);border:1px solid var(--edge);border-radius:5px;padding:6px 12px;cursor:pointer}
+select{font-size:13px}button:hover,select:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mono,.clock,.nums,td,th,time{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.clock{font-size:22px;color:var(--gold);font-weight:700}
+.mapbox{position:relative;background:#0b2230;border-block:1px solid var(--edge)}
+canvas{display:block;width:100%}#map{height:clamp(310px,42vh,532px)}
+#tip{display:none;position:absolute;background:var(--bg);padding:6px 10px;color:var(--white);border:1px solid var(--edge);border-radius:4px;font-size:13px;pointer-events:none}
+.legend{gap:8px 16px;flex-wrap:wrap;color:var(--note);font-size:13px;padding:9px 18px;border-bottom:1px solid var(--edge)}
+.legend b{margin-right:4px}.legend .gold{margin-left:auto}
+#metric{max-width:49%}#plot{height:124px;cursor:crosshair;touch-action:none}
+.chart{padding:12px 18px 15px}.chart .row{margin-bottom:6px}
+.nav{gap:10px;padding:8px 0 0}.nav input{min-width:60px;flex:1;accent-color:var(--gold);cursor:pointer}
+.nav button{height:34px;padding:0 10px;font-weight:700}
+.nav .play{background:var(--gold);color:var(--bg);min-width:68px}
+.nav .mono{font-size:13px;color:var(--note)}
+table{width:100%;border-collapse:collapse;text-align:right}
+table td,table th{width:30%;padding:6px 0;border-bottom:1px solid var(--edge);font-size:15px}
+table th{font:400 14px "Microsoft YaHei UI",sans-serif;text-align:left;width:40%;color:var(--note)}
+table td:nth-child(2){color:var(--a)}table td:nth-child(3){color:var(--b)}
+tr:first-child td{font-size:13px;color:var(--white)}
+.queue{margin-top:10px;font-size:13px;overflow-wrap:anywhere}.queue div{margin-top:4px}.queue span{margin-right:8px}
+.log{margin-top:16px}.log h2{display:flex;gap:8px;align-items:baseline}
+#events{max-height:310px;overflow:auto;padding:0 8px 10px;scrollbar-color:var(--edge) transparent}
+#events button{width:100%;text-align:left;background:none;border:1px solid transparent;display:grid;grid-template-columns:61px 6px 1fr;gap:10px;align-items:baseline;padding:9px 9px}
+#events button:hover,#events button.active{background:var(--bg);border-color:var(--edge)}
+#events button time{color:var(--gold);font-size:13px}
+#events button i{display:block;background:currentColor;height:10px;border-radius:2px}
+#events button small{display:block;margin-top:2px}
+details{margin-top:14px;color:var(--note);padding:12px 4px;font-size:14px}
+summary{cursor:pointer;color:var(--white)}details p{margin-top:9px;max-width:87ch}
+footer{padding-top:14px;border-top:1px solid var(--edge);flex-wrap:wrap;overflow-wrap:anywhere}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.headline{padding:14px 0}.inset{padding:14px 16px}.nav{gap:6px}.nav button{padding:0 8px}#map{height:clamp(260px,62vw,475px)}}
+@media(max-width:550px){h1 span{display:block}h1 i{padding:0}.headline{align-items:flex-start}main{width:94vw;padding:12px 0}.brand span{display:none}.tools{padding:10px 12px}.row{gap:8px}h2{font-size:16px}.label{font-size:12px}.legend{padding:8px 12px;gap:6px 9px}.legend .gold{margin-left:0}.chart{padding:10px 12px}#events button{grid-template-columns:52px 4px 1fr}.nav .mono{display:none}.nav .play{min-width:55px}.result{font-size:16px}}
+</style>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#ffc969" d="M0 10 18 1 36 10 36 16 18 7 0 16ZM4 19 18 12 32 19 32 25 18 18 4 25ZM10 28 18 24 26 28 18 34Z"/></svg>铸潮<span>TIDEFORGE</span>实战复盘</div>
+  <nav id="head"></nav>
+</header>
+<div class="row headline">
+  <div><h1><span class="a" id="blue"></span><i>VS</i><span class="b" id="red"></span></h1><p id="details" class="label"></p></div>
+  <div id="result" class="result"></div>
+</div>
+<div class="grid">
+<section class="panel">
+  <div class="row tools"><h2>战场态势</h2><div class="nav" style="padding:0">
+    <select id="vision" aria-label="过滤地图单位"><option value="-1">双方单位</option><option value="0">玩家可见单位</option><option value="1">对手可见单位</option></select>
+    <output id="time" class="clock"></output></div>
+  </div>
+  <div class="mapbox"><canvas id="map" aria-label="双方单位和建筑在当前采样点的位置"></canvas><div id="tip"></div></div>
+  <div class="legend"><span><b>▣</b>基地</span><span><b>■</b>建筑</span><span><b>●</b>部队</span><span><b>▲</b>空军</span><span><b>◆</b>舰艇</span><span class="gold">◇ 矿区</span></div>
+  <div class="chart">
+    <div class="row"><h2>战况走势</h2><select id="metric" aria-label="选择图表数据"></select></div>
+    <canvas id="plot" aria-label="点击曲线跳转到战况，或拖动下方时间轴"></canvas>
+    <div class="nav"><button id="prev" aria-label="上一个采样点">‹</button><button id="play" class="play">播放</button>
+      <button id="next" aria-label="下一个采样点">›</button><input type="range" id="seek" step="1" min="0" aria-label="回看时间轴"><span class="mono" id="total"></span></div>
+  </div>
+</section>
+<div>
+  <section class="panel inset"><div class="row"><h2>双方战况</h2><small class="mono" id="tick"></small></div>
+    <table id="stats"></table><div class="queue" id="queue"></div>
+  </section>
+  <section class="panel log"><div class="row inset"><h2>回看标记 <small id="count"></small></h2><small>点击定位</small></div><div id="events"></div></section>
+</div>
+</div>
+<details><summary>如何解读这份战报</summary>
+<p>开局后每 5 秒采样一次，另含最后一个完整模拟帧。点击标记会同步地图和双方数据。地图的可见性筛选只影响单位和建筑，表格始终显示全局数据。悬停单位可查编号、坐标与耐久。需要确认先后手、精确命令或击杀归属时，请在游戏中打开同名 TFR 录像。</p>
+<p>作战单位总价按兵种标价合计，包含支援单位，排除建筑、基地车与矿车。防空数只统计已就绪且武器可以打击直升机或轰炸机的单位与建筑，未扣除距离、断电、弹药等因素。对地飞机包括可以攻击建筑或坦克的机种。地图不绘制载具内的乘员。</p>
+<p>有钱空队列标记要求标准经济下连续至少 15 秒的采样点均有生产建筑、至少 2,500 资金、可用人口和空队列。对地飞机与防空数量仅反映编制。出售、工程师占领和战损都可能令据点减少，具体原因要回看录像。</p></details>
+<footer><span id="logfile"></span><span id="code" class="mono"></span></footer>
+</main>
+<script type="application/json" id="data">__PLAYER_DATA__</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id), put=(id,text)=>el(id).textContent=text
+const R=JSON.parse(el('data').textContent), C=R.config, T=R.timeline, N=T.length-1, end=T[N].tick
+const chart=R.chart, [W,H]=chart.extent, isFree=C.blitz
+const colors=['#5ce4db','#ff916f'], sideNames=['玩家',R.opponent], factions=[C.faction,C.enemy_faction].map(x=>x==='gale'?'岚翼联邦':'海堤工业')
+const clock=t=>[Math.floor(t/1200),Math.floor(t/20)%60].map(x=>(''+x).padStart(2,'0')).join(':')
+const fmt=n=>Number(n).toLocaleString('zh-CN'), clip=(v,l,h)=>Math.max(l,Math.min(h,v))
+const text=(tag,value,style='')=>{const x=document.createElement(tag);x.textContent=value;x.className=style;return x}
+const opening={standard:'基地车开局',joint:'海空前线',coast:'海岸攻防',field:'步兵前线',arsenal:'超武决战',heroes:'双雄前线',protocols:'协议演习'}
+put('head',[C.map==='bay'?'断潮湾':'双岬海峡',isFree?'巅峰决战':opening[C.opening],C.mist?'战场迷雾':'全图可见',R.version].join('　/　'))
+put('blue',sideNames[0]+' · '+factions[0]);put('red',R.opponent+' · '+factions[1])
+put('details','时长 '+clock(end)+'　玩家指令 '+fmt(R.player_actions)+' 条'+(C.policy?'　脚本决策 '+fmt(R.bot_decisions)+' 次':'')+'　每 5 秒采样')
+put('result',R.bot_error?'脚本中断':({win:'玩家获胜',loss:'对手获胜',draw:'平局',interrupted:'中途结束'})[R.result.result]||'对局结束')
+put('logfile',R.replay);put('code','校验值  '+R.result.checksum);put('total',clock(end))
+const metrics=[
+ ['作战单位总价',s=>s.army_value],['剩余据点',s=>s.holdings],['已占人口',s=>s.economy.pop],
+ ['对地飞机',s=>s.strike_aircraft],['防空数量',s=>s.anti_air],['击毁数量',s=>s.economy.kills],['协议施放',s=>s.protocol_casts]]
+if(!isFree)metrics.push(['可用资金',s=>s.economy.cash],['累计收入',s=>s.economy.earned],['剩余电力',s=>s.economy.power-s.economy.used])
+metrics.forEach(([label],i)=>el('metric').add(new Option(label,i)))
+const marks=[]
+function mark(i,side,title,note,metric){
+  marks.push({i,side,title:sideNames[side]+' · '+title,note,metric})
+}
+for(let s=0;s<2;s++){
+  let idle=-1,air=false
+  for(let i=0;i<=N;i++){
+    const r=T[i],now=r.sides[s],other=r.sides[1-s],prev=i?T[i-1].sides[s]:null,e=now.economy
+    if(prev){
+      if(prev.economy.online&&!e.online&&!isFree)mark(i,s,'电力不足','发电 '+e.power+'，用电 '+e.used,'剩余电力')
+      if(!prev.economy.online&&e.online&&!isFree)mark(i,s,'恢复供电','剩余 '+(e.power-e.used),'剩余电力')
+      if(now.holdings<prev.holdings)mark(i,s,'据点减少',prev.holdings+' → '+now.holdings+'，可回看出售、占领或战损','剩余据点')
+      if(now.tech>prev.tech)mark(i,s,'进入 T'+now.tech,'生产建筑与新单位队列可在上方查看','作战单位总价')
+      if(now.launches>prev.launches)mark(i,s,'发动战略打击','本局累计 '+now.launches+' 次','剩余据点')
+      if(now.army_value<=prev.army_value*.78&&prev.army_value-now.army_value>=1500)
+        mark(i,s,'部队总价下降',fmt(prev.army_value)+' → '+fmt(now.army_value),'作战单位总价')
+    }
+    const exposed=now.anti_air===0&&other.strike_aircraft>=3
+    if(exposed&&!air)mark(i,s,'缺少防空单位','对方有 '+other.strike_aircraft+' 架对地飞机，需回看其实际位置','对地飞机')
+    air=exposed
+    if(!isFree&&e.cash>=2500&&now.producers>0&&e.pop+e.reserved<100&&!Object.keys(now.training).length){
+      if(idle===-1)idle=i
+      if(idle>=0&&r.tick-T[idle].tick>=300){
+        mark(idle,s,'资金充足但队列为空','连续采样至少 15 秒，资金均不低于 2,500','可用资金');idle=-2
+      }
+    }else idle=-1
+  }
+}
+marks.sort((a,b)=>a.i-b.i)
+const eventBox=el('events')
+const links=marks.map(m=>{
+  const b=document.createElement('button'), body=text('div',m.title)
+  b.append(text('time',clock(T[m.i].tick)),text('i','',m.side?'b':'a'),body)
+  body.append(text('small',m.note));b.onclick=()=>{pause();el('metric').value=metrics.findIndex(([key])=>key===m.metric);show(m.i)}
+  eventBox.append(b);return b
+})
+put('count',marks.length+' 处')
+if(!marks.length)eventBox.append(text('p','这段记录没有触发回看标记。可拖动时间轴比较双方开局。','inset label'))
+const terrain=document.createElement('canvas')
+terrain.width=W;terrain.height=H
+const mask=terrain.getContext('2d')
+chart.rows.forEach((row,z)=>Array.from(row).forEach((n,x)=>{
+  mask.fillStyle=['#0d3145','#194558','#816e4b','#345553'][+n]||'#0d3145';mask.fillRect(x,z,1,1)
+}))
+function canvas(id){
+  const c=el(id),w=c.clientWidth,h=c.clientHeight,k=window.devicePixelRatio||1
+  c.width=Math.round(w*k);c.height=Math.round(h*k)
+  const ctx=c.getContext('2d');ctx.scale(k,k);return [ctx,w,h]
+}
+let pieces=[],index=0,timer=0
+function mapDraw(r){
+  const [g,w,h]=canvas('map'),scale=Math.min((w-16)/(2*W),(h-14)/(2*H)),cx=w/2,cz=h/2
+  const mapX=x=>cx+x*scale,mapY=z=>cz+z*scale
+  g.drawImage(terrain,mapX(-W),mapY(-H),2*W*scale,2*H*scale)
+  g.strokeStyle='#afc5ce22';g.lineWidth=1
+  for(let x=0;x<12;x++)g.strokeRect(mapX(W*(x/6-1)),mapY(-H),W/6*scale,2*H*scale)
+  for(let z=0;z<8;z++)g.strokeRect(mapX(-W),mapY(H*(z/4-1)),W*2*scale,H/4*scale)
+  g.strokeStyle='#ffc969';g.lineWidth=1.5
+  for(const [x,z] of chart.mines){g.save();g.translate(mapX(x),mapY(z));g.rotate(.7854);g.strokeRect(-3,-3,6,6);g.restore()}
+  for(const [x,z,s] of r.stations){g.fillStyle=s===-1?'#afc5ce':colors[s];g.fillRect(mapX(x)-1,mapY(z)-4,2,8);g.fillRect(mapX(x)-4,mapY(z)-1,8,2)}
+  pieces=[]
+  const vision=+el('vision').value
+  for(const side of r.sides)for(const [id,k,x,z,hp,seen,f] of side.positions){
+    const s=side.side
+    if(vision!==-1&&s!==vision&&!seen)continue
+    const type=chart.types[k],role=type[2]
+    pieces.push({s,id,k,x:mapX(x),y:mapY(z),name:type[f],role,
+        info:type[f]+'  #'+id+'  ·  ('+x.toFixed(1)+', '+z.toFixed(1)+')  ·  '+hp+'%'})
+  }
+  pieces.sort((a,b)=>(a.role==='hq')-(b.role==='hq'))
+  for(const p of pieces){
+    const {s,x,y,role}=p
+    g.fillStyle=colors[s];g.strokeStyle='#081823';g.lineWidth=1
+    g.beginPath()
+    if(role==='hq'){g.rect(x-6,y-6,12,12);g.rect(x-3,y-3,6,6)}
+    else if(role==='building'||role==='tower')g.rect(x-3.7,y-3.7,7.4,7.4)
+    else if(role==='air'){g.moveTo(x,y-5);g.lineTo(x-4,y+3);g.lineTo(x+4,y+3);g.closePath()}
+    else if(role==='ship'){g.moveTo(x,y-5);g.lineTo(x-3.5,y);g.lineTo(x,y+5);g.lineTo(x+3.5,y);g.closePath()}
+    else g.arc(x,y,role==='foot'?2.15:3.15,0,Math.PI*2)
+    g.fill('evenodd');g.stroke()
+  }
+}
+el('map').onpointermove=e=>{
+  const tip=el('tip')
+  let best=11,hit
+  for(const p of pieces){const d=Math.hypot(e.offsetX-p.x,e.offsetY-p.y);if(d<best){hit=p;best=d}}
+  if(!hit){tip.style.display='none';return}
+  tip.textContent=hit.info;tip.style.display='block';tip.style.color=colors[hit.s]
+  tip.style.left=clip(hit.x+10,4,el('map').clientWidth-tip.offsetWidth-4)+'px'
+  tip.style.top=Math.max(4,hit.y-tip.offsetHeight-8)+'px'
+}
+el('map').onpointerleave=()=>el('tip').style.display='none'
+function plot(){
+  const [g,w,h]=canvas('plot'),m=metrics[+el('metric').value][1]
+  const data=T.map(row=>row.sides.map(m)),max=Math.max(1,...data.flat()),min=Math.min(0,...data.flat())
+  const x=t=>7+(w-14)*t/end,y=v=>12+(h-36)*(max-v)/(max-min)
+  g.font='12px Consolas,monospace'
+  g.lineWidth=1;g.textAlign='left'
+  for(const v of [max,min]){
+    g.fillStyle='#afc5ce';g.fillText(fmt(v),7,y(v)+(v===max?-2:-5))
+    g.strokeStyle='#2a4753';g.beginPath();g.moveTo(7,y(v));g.lineTo(w-7,y(v));g.stroke()
+  }
+  for(let s=0;s<2;s++){
+    g.strokeStyle=colors[s];g.lineWidth=2.4;g.setLineDash(s?[6,3]:[]);g.beginPath()
+    T.forEach((f,i)=>g.lineTo(x(f.tick),y(data[i][s])))
+    g.stroke()
+  }
+  g.setLineDash([]);g.fillStyle='#ffc969';g.fillRect(x(T[index].tick)-.7,0,1.4,h-20)
+  for(const p of marks)g.fillRect(x(T[p.i].tick)-1.2,h-22,2.4,5)
+  g.fillStyle='#afc5ce';g.textAlign='center'
+  for(let i=0;i<=4;i++)g.fillText(clock(end*i/4),clip(x(end*i/4),20,w-20),h-2)
+}
+function seekTo(e){
+  const t=clip((e.offsetX-7)/(el('plot').clientWidth-14),0,1)*end
+  pause()
+  const lastInterval=(T[Math.max(0,N-1)].tick+end)/2
+  show(t>lastInterval?N:Math.min(N-1,Math.round(t/100)))
+}
+el('plot').onpointerdown=e=>{el('plot').setPointerCapture(e.pointerId);seekTo(e)}
+el('plot').onpointermove=e=>{if(e.buttons&1)seekTo(e)}
+function show(i){
+  index=clip(i,0,N);el('seek').value=index
+  const r=T[index],s=r.sides
+  put('time',clock(r.tick));put('tick','第 '+fmt(r.tick)+' 帧');el('tip').style.display='none'
+  const stats=el('stats');stats.replaceChildren()
+  function row(label,values){
+    const tr=document.createElement('tr');tr.append(text('th',label))
+    for(const v of values)tr.append(text('td',v))
+    stats.append(tr)
+  }
+  row('指标',sideNames)
+  row('作战单位总价',s.map(t=>fmt(t.army_value)))
+  row('据点 / 科技',s.map(t=>t.holdings+' / T'+t.tech))
+  row('可用资金',s.map(t=>isFree?'∞':fmt(t.economy.cash)))
+  row('用电 / 发电',s.map(t=>isFree?'∞':t.economy.used+' / '+t.economy.power))
+  row('已占人口',s.map(t=>t.economy.pop))
+  row('对地飞机 / 防空',s.map(t=>t.strike_aircraft+' / '+t.anti_air))
+  row('击毁 / 损失',s.map(t=>t.economy.kills+' / '+t.economy.losses))
+  row('协议 / 超武',s.map(t=>t.protocol_casts+' / '+t.launches))
+  const box=el('queue');box.replaceChildren()
+  for(const side of s){
+    const j=side.side,q=Object.entries(side.training)
+    const div=document.createElement('div');div.append(text('span',sideNames[j]+' 队列',j?'b':'a'))
+    div.append(document.createTextNode(q.length?q.map(([k,count])=>chart.types[k][factions[j]==='岚翼联邦'?1:0]+' × '+count).join('、'):'空'))
+    box.append(div)
+  }
+  links.forEach((link,n)=>link.classList.toggle('active',marks[n].i===index))
+  mapDraw(r);plot()
+}
+function pause(){clearInterval(timer);timer=0;put('play','播放')}
+el('play').onclick=()=>{
+  if(timer){pause();return}
+  if(index===N)show(0)
+  put('play','暂停')
+  timer=setInterval(()=>{show(index+1);if(index===N)pause()},450)
+}
+el('prev').onclick=()=>{pause();show(index-1)}
+el('next').onclick=()=>{pause();show(index+1)}
+el('seek').max=N;el('seek').oninput=e=>{pause();show(+e.target.value)}
+el('vision').onchange=()=>mapDraw(T[index]);el('metric').onchange=plot
+window.addEventListener('resize',()=>show(index))
+show(marks.length?marks[0].i:N)
+</script>
+</html>

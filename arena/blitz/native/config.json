@@ -1,0 +1,165 @@
+{
+  "engine": "0.11.5",
+  "options": {
+    "command": "bench",
+    "exe": "TideforgeMCP.exe",
+    "run_dir": "arena/blitz/native",
+    "bot": "Breaker",
+    "out": "arena/runs",
+    "blitz": true,
+    "seconds": 900,
+    "ticks": 20,
+    "transport": "engine",
+    "view": "full",
+    "timeout": 5,
+    "dataset": false,
+    "record": true,
+    "maps": [
+      "bay",
+      "strait"
+    ],
+    "factions": [
+      "seawall",
+      "gale"
+    ],
+    "sparring": null,
+    "opponents": [
+      "practice",
+      "standard",
+      "hard",
+      "impossible_full"
+    ],
+    "jobs": 5,
+    "watch": false
+  },
+  "schedule": [
+    [
+      "practice",
+      "bay",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "practice",
+      "bay",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "practice",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "practice",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "standard",
+      "bay",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "standard",
+      "bay",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "standard",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "standard",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "hard",
+      "bay",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "hard",
+      "bay",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "hard",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "hard",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "impossible_full",
+      "bay",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "impossible_full",
+      "bay",
+      "gale",
+      "seawall",
+      false,
+      null
+    ],
+    [
+      "impossible_full",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      null
+    ],
+    [
+      "impossible_full",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      null
+    ]
+  ]
+}

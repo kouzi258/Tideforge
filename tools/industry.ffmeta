@@ -1,0 +1,33 @@
+;FFMETADATA1
+title=铸潮 · 矿区争夺 0.11.2
+comment=由游戏引擎录制。前四章预置工程师展示站点接管，第五章开始为独立的基地车开局，跳过部分预制等待时间。配乐与音效来自游戏。
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=7000
+title=内陆补给站 · 工程师接管
+[CHAPTER]
+TIMEBASE=1/1000
+START=7000
+END=14000
+title=北部海域 · 水上补给
+[CHAPTER]
+TIMEBASE=1/1000
+START=14000
+END=21000
+title=南部海域 · 首占奖励
+[CHAPTER]
+TIMEBASE=1/1000
+START=21000
+END=26000
+title=全图 · 三站收入
+[CHAPTER]
+TIMEBASE=1/1000
+START=26000
+END=33000
+title=基地车开局 · 双栏预制
+[CHAPTER]
+TIMEBASE=1/1000
+START=33000
+END=48000
+title=固定矿坪 · 第一车矿

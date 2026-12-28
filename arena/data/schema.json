@@ -1,0 +1,688 @@
+[
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "开局速查、参赛任务、可运行脚本与分章接口手册。初次接入从这里开始。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "topic": {
+          "description": "默认 quick。prompt 取任务，starter 取 Python 示例，script 取脚本入口及查询，其他选项查对应章节。",
+          "enum": [
+            "quick",
+            "prompt",
+            "starter",
+            "replay",
+            "script",
+            "mcp",
+            "observation",
+            "commands",
+            "data",
+            "training"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "arena_help"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "列出内置四档陪练、出击节奏及 112 局参考战绩。数组顺序为胜、平、负。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "arena_baselines"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "对局外查表。unit 需 kind，roster 和 unit 可设 faction，map 可设地图。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "faction": {
+          "description": "海堤工业或岚翼联邦",
+          "enum": [
+            "seawall",
+            "gale"
+          ],
+          "type": "string"
+        },
+        "kind": {
+          "description": "类型代号，如 MCV、Tank、Refinery。查看 roster",
+          "type": "string"
+        },
+        "map": {
+          "description": "小图或大图",
+          "enum": [
+            "bay",
+            "strait"
+          ],
+          "type": "string"
+        },
+        "section": {
+          "description": "数据类别",
+          "enum": [
+            "constants",
+            "actions",
+            "unit",
+            "roster",
+            "damage",
+            "map",
+            "protocols"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "arena_rules"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "找回当前局的 match 和 tick，不推进。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "arena_status"
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "开始一局带迷雾的遭遇战，返回己方状态。未结束时默认拒绝重开。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "blitz": {
+          "description": "巅峰决战，无限资源，开局三军和 T3 基地",
+          "type": "boolean"
+        },
+        "enemy_faction": {
+          "description": "海堤工业或岚翼联邦",
+          "enum": [
+            "seawall",
+            "gale"
+          ],
+          "type": "string"
+        },
+        "faction": {
+          "description": "海堤工业或岚翼联邦",
+          "enum": [
+            "seawall",
+            "gale"
+          ],
+          "type": "string"
+        },
+        "limit_seconds": {
+          "description": "游戏秒数上限，默认 900",
+          "maximum": 3600,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "map": {
+          "description": "小图或大图",
+          "enum": [
+            "bay",
+            "strait"
+          ],
+          "type": "string"
+        },
+        "opponent": {
+          "description": "内置陪练，默认 standard",
+          "enum": [
+            "practice",
+            "standard",
+            "hard",
+            "impossible",
+            "impossible_full",
+            "impossible_attack"
+          ],
+          "type": "string"
+        },
+        "record": {
+          "description": "写入本机专用录像目录",
+          "type": "boolean"
+        },
+        "replace": {
+          "description": "放弃当前进行中的比赛",
+          "type": "boolean"
+        },
+        "starting_cash": {
+          "description": "标准经济双方等额开局资金，默认 4000",
+          "maximum": 50000,
+          "minimum": 4000,
+          "type": "integer"
+        },
+        "view": {
+          "description": "简洁、完整或分组摘要。默认 brief",
+          "enum": [
+            "brief",
+            "full",
+            "summary"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "arena_new"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "按迷雾重读己方兵力、生产、资源、敌情。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "match": {
+          "description": "当前对局的 match 字符串",
+          "type": "string"
+        },
+        "view": {
+          "description": "简洁、完整或分组摘要。默认 brief",
+          "enum": [
+            "brief",
+            "full",
+            "summary"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "match"
+      ],
+      "type": "object"
+    },
+    "name": "arena_observe"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "按类型、位置或编号分页查看本方与可见实体的状态。默认按距己方出生点从近到远排序。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "ids": {
+          "items": {
+            "description": "已知对象编号",
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
+        },
+        "kind": {
+          "description": "类型代号，如 MCV、Tank、Refinery。查看 roster",
+          "type": "string"
+        },
+        "limit": {
+          "description": "最多返回多少项，默认 16",
+          "maximum": 64,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "match": {
+          "description": "当前对局的 match 字符串",
+          "type": "string"
+        },
+        "near": {
+          "description": "按距此点的距离排序",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "offset": {
+          "description": "跳过前 N 项",
+          "maximum": 1000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "radius": {
+          "description": "仅返回范围内的单位",
+          "maximum": 1000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "team": {
+          "description": "默认 own",
+          "enum": [
+            "own",
+            "enemy",
+            "neutral"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "match"
+      ],
+      "type": "object"
+    },
+    "name": "arena_units"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "查看己方单位技能、可生产内容和最近可见目标的伤害估算与碾压资格。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "description": "己方在场对象编号",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "match": {
+          "description": "当前对局的 match 字符串",
+          "type": "string"
+        }
+      },
+      "required": [
+        "match",
+        "actor"
+      ],
+      "type": "object"
+    },
+    "name": "arena_inspect"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "按距离返回可尝试的建造坐标，不花钱。真实放置可能因占位变化而失败。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "description": "仅 Base 展开时必传，填己方就绪的 MCV 编号",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "kind": {
+          "description": "类型代号，如 MCV、Tank、Refinery。查看 roster",
+          "type": "string"
+        },
+        "limit": {
+          "description": "个数，默认 8",
+          "maximum": 64,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "match": {
+          "description": "当前对局的 match 字符串",
+          "type": "string"
+        },
+        "near": {
+          "description": "搜索中心，默认己方出生点、基地车或港口",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "radius": {
+          "description": "搜索半径，默认 26",
+          "maximum": 64,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "match",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "name": "arena_sites"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "查局部地形及视野。每个字符串一行，visible 为当前可见的格子。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "description": "中心点，默认出生点",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "match": {
+          "description": "当前对局的 match 字符串",
+          "type": "string"
+        },
+        "radius": {
+          "description": "半径，默认 10",
+          "maximum": 48,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "match"
+      ],
+      "type": "object"
+    },
+    "name": "arena_terrain"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "传当前 tick 和指令列表，空列表表示等待。只有这里会走时。每个动作单独回报，失败也会推进。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "actor": {
+                "description": "当前视野中的编号",
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "advance": {
+                "description": "进攻集结",
+                "type": "boolean"
+              },
+              "at": {
+                "description": "位置 [x,z]",
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "cmd": {
+                "description": "参阅 arena_rules(section=actions)",
+                "enum": [
+                  "advance",
+                  "attack",
+                  "board",
+                  "cancel",
+                  "clear_rally",
+                  "crush",
+                  "engineer",
+                  "follow",
+                  "garrison",
+                  "ground",
+                  "hold",
+                  "mine",
+                  "move",
+                  "patrol",
+                  "place",
+                  "rally",
+                  "reinforce",
+                  "repair",
+                  "sell",
+                  "stop",
+                  "support",
+                  "train",
+                  "undo",
+                  "unlock",
+                  "use",
+                  "wall"
+                ],
+                "type": "string"
+              },
+              "enabled": {
+                "description": "自动补兵开关",
+                "type": "boolean"
+              },
+              "end": {
+                "description": "墙线终点",
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "index": {
+                "description": "生产队列下标",
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "description": "生产条目，区分大小写",
+                "type": "string"
+              },
+              "mine": {
+                "description": "矿床编号",
+                "maximum": 99,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "protocol": {
+                "description": "unlock 或 support 的协议代号，见 arena_rules(section=protocols)",
+                "enum": [
+                  "hull",
+                  "dome",
+                  "blackout",
+                  "aviation",
+                  "survey",
+                  "turnaround",
+                  "recovery",
+                  "swarm",
+                  "grid",
+                  "pursuit",
+                  "frenzy",
+                  "drop",
+                  "racks",
+                  "flare",
+                  "run",
+                  "bounty",
+                  "mines",
+                  "reactor"
+                ],
+                "type": "string"
+              },
+              "queue": {
+                "description": "追加路径点",
+                "type": "boolean"
+              },
+              "target": {
+                "description": "当前视野中的编号",
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "units": {
+                "items": {
+                  "description": "当前视野中的编号",
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "maxItems": 100,
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "cmd"
+            ],
+            "type": "object"
+          },
+          "maxItems": 64,
+          "type": "array"
+        },
+        "match": {
+          "description": "当前对局的 match 字符串",
+          "type": "string"
+        },
+        "tick": {
+          "description": "上次返回的当前 tick，防止重放",
+          "maximum": 72000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ticks": {
+          "description": "推进帧数，20 帧为一秒，默认 20",
+          "maximum": 200,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "view": {
+          "description": "简洁、完整或分组摘要。默认 brief",
+          "enum": [
+            "brief",
+            "full",
+            "summary"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "match",
+        "tick",
+        "actions"
+      ],
+      "type": "object"
+    },
+    "name": "arena_step"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true
+    },
+    "description": "结束后复盘当前 record=true 的对局。返回全局实体、经济、事件和双方操作。单位按 offset 分页，历史窗口包含起点和目标帧。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "history": {
+          "description": "回看之前多少帧的指令和事件，默认 0",
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "limit": {
+          "description": "每次返回单位数，默认 24",
+          "maximum": 64,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "match": {
+          "description": "当前对局的 match 字符串",
+          "type": "string"
+        },
+        "offset": {
+          "description": "单位列表起点，默认 0",
+          "maximum": 100000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tick": {
+          "description": "目标帧，0 为开局，20 帧为一秒",
+          "maximum": 72000,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "match",
+        "tick"
+      ],
+      "type": "object"
+    },
+    "name": "arena_replay"
+  },
+  {
+    "annotations": {
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    },
+    "description": "结束并释放此局，保留已写入的录像。",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "match": {
+          "description": "当前对局的 match 字符串",
+          "type": "string"
+        }
+      },
+      "required": [
+        "match"
+      ],
+      "type": "object"
+    },
+    "name": "arena_close"
+  }
+]

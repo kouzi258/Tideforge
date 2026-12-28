@@ -1,0 +1,20 @@
+[Unit]
+Description=Tideforge 1v1 game server
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/tideforge/TideforgeServer --bind 127.0.0.1 --port 39711 --rooms 8
+WorkingDirectory=/opt/tideforge
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

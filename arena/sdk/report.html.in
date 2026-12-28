@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>铸潮 · AI 对战记录</title>
+<style>
+:root{--sea:#102938;--navy:#183e54;--frost:#edf3f5;--blue:#167699;--red:#c85e4b;--gold:#f9bc5d;--muted:#556e7b;--line:#cfdee3;--win:#147b70;--draw:#99adb5;--code:Consolas,'Cascadia Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--frost);color:var(--sea);font:15px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1392px;padding:0 4.5%;margin:auto}header{background:var(--sea);color:#f7fbfc}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:215px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--gold);font:700 14px var(--code);letter-spacing:.15em}.brand svg{width:32px;height:32px}h1{margin:12px 0 2px;font:800 clamp(32px,3.4vw,48px)/1.3 'Microsoft YaHei',sans-serif;letter-spacing:-.03em}
+header p{margin:8px 0 0;color:#b9d2dc;font-size:14px}.maps{display:flex;gap:12px;align-items:center;flex-shrink:0}.maps button{position:relative;width:clamp(145px,15vw,217px);background:#13354a;border-radius:8px;border:1px solid #436071;transition:background .18s,transform .18s;padding:10px 8px 7px;overflow:hidden}.maps button:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#fafaff09 1px,transparent 1px),linear-gradient(90deg,#fafaff09 1px,transparent 1px);background-size:17px 17px;pointer-events:none}
+.maps .map{height:112px;display:block;width:100%;overflow:visible}.maps button:hover{background:#1a4860;transform:translateY(-2px)}.maps button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.map-title{display:flex;justify-content:space-between;align-items:center;margin:4px 6px 0;font-weight:700}.map-title small{font:12px var(--code);color:#afcad3}.maps button[disabled]{opacity:.35;cursor:default}
+nav{background:white;border-bottom:1px solid var(--line)}nav .wrap,.bar,.line,.details{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav .wrap{min-height:64px}.tabs{display:flex;gap:23px}.tabs button{font-weight:700;line-height:62px;border-bottom:3px solid transparent;color:var(--muted)}.tabs button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}.tabs button[disabled]{display:none}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}select,input{border:1px solid var(--line);background:white;border-radius:5px;padding:7px 11px;font-size:14px}input{width:148px}#reset,.link{color:var(--blue);font-size:14px;font-weight:700}.link:hover,#reset:hover{text-decoration:underline}
+main.wrap{padding-bottom:42px}section{margin:29px 0 30px}h2{font-size:22px;line-height:1.3;margin:0}h2 small{font-size:15px;color:var(--muted);font-weight:400;margin-left:10px}.bar{margin-bottom:15px}
+.legend{font-size:13px;color:var(--muted);display:flex;gap:16px;align-items:center}.legend i{display:inline-block;width:10px;height:10px;margin:0 6px 0 0;border-radius:3px}.w{background:var(--win)}.d{background:var(--draw)}.l{background:var(--red)}
+.scroll{background:white;border:1px solid var(--line);border-radius:9px;overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center;white-space:nowrap}th{font-size:13px;font-weight:600;background:#e2ebef;padding:12px;color:#405d6b}td{padding:10px 11px;border-top:1px solid #dde8ec}th:first-child,td:first-child{text-align:left;padding-left:20px}
+.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;z-index:1;min-width:150px}.matrix td:first-child{background:white}
+.matrix td{height:72px}.matrix th:nth-child(2),.matrix td:nth-child(2){background:#f3f8fa;min-width:116px}.matrix th{background:#dfe9ee}.matrix th:nth-child(2){background:#d6e5eb}
+.player{font-size:16px;font-weight:750;display:flex;align-items:center;gap:10px}.rank{font:700 15px var(--code);color:var(--blue);min-width:22px}.ident{display:block;color:var(--muted);font:13px/1.4 var(--code);margin-left:32px;max-width:200px;text-overflow:ellipsis;overflow:hidden}
+.pct{font:700 21px var(--code);display:block;letter-spacing:-.03em}.sum{font:13px var(--code);color:var(--muted)}.cell{padding:7px 10px;min-width:100px;width:100%;transition:background .12s;border-radius:5px;border:1px solid transparent}.cell:hover{background:#ecf6fa;border-color:var(--line)}.cell[aria-pressed=true]{background:#e1f4fc;border-color:var(--blue)}.score{font:600 15px/1.4 var(--code)}.band{display:flex;height:5px;margin:6px auto 0;gap:2px;max-width:150px;overflow:hidden;border-radius:4px}.band b{display:block}.none{color:var(--draw)}.note,footer{font-size:13px;color:var(--muted);margin:11px 0 0}
+#list{min-width:958px;font-size:14px}#list td{padding-top:13px;padding-bottom:13px}#list td:nth-child(2){text-align:left}#list tr:hover{background:#f5fafb}.code{font:14px var(--code)}.blue{color:var(--blue)}.red{color:var(--red)}.team{display:inline-block;text-align:center;min-width:41px;font-size:12px;background:#e4f2f7;margin-right:7px;border-radius:4px;padding:2px 5px}.team.red{background:#ffede7}.win{color:var(--win)}.loss{color:var(--red)}.draw{color:var(--muted)}
+#focus{font-weight:500;color:var(--blue)}.empty{padding:30px;text-align:center;color:var(--muted)}.details{justify-content:flex-start;background:#dcecf2;padding:12px 18px;margin-top:9px;font-size:14px;border-radius:6px}.details[hidden]{display:none}.details input{flex:1;min-width:174px}.pager{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:13px}.pager button{border:1px solid var(--line);border-radius:5px;background:white;padding:6px 12px}.pager button:disabled{opacity:.38;cursor:default}footer{padding-top:17px;border-top:1px solid var(--line)}.visually-hidden{position:absolute;clip:rect(0,0,0,0);overflow:hidden;width:1px;height:1px}
+@media(max-width:840px){.wrap{padding-inline:18px}header .wrap{min-height:0;padding-block:26px}.maps button{width:138px;padding:7px}.maps .map{height:88px}.map-title small{display:none}.map-title{justify-content:center}.tabs{gap:17px}header p{font-size:13px}.controls{gap:7px}nav .wrap{padding-bottom:13px;gap:8px}.tabs button{line-height:48px}}
+@media(max-width:680px){header .wrap{flex-direction:column;align-items:stretch;padding-block:20px}header h1{margin-top:7px}.maps button{width:50%}.maps .map{height:76px}.map-title small{display:block}.map-title{font-size:14px;justify-content:space-between}.legend{gap:10px}.bar{gap:8px}h2{font-size:20px}.matrix td:first-child,.matrix th:first-child{min-width:112px;padding-left:12px}.rank{min-width:13px}.player{font-size:15px;gap:7px}.ident{margin-left:20px}.matrix td{padding:7px}section{margin-top:20px}.controls select{max-width:130px}input{width:122px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 7h30l-5 7h-7v14l-3 4-3-4V14H8z" fill="currentColor"/><path d="M4 17l8 4v5l-8-5zm28 0-8 4v5l8-5z" fill="#86cee8"/></svg>铸潮　/　TIDEFORGE</div>
+<h1>AI 对战记录</h1><p id="meta"></p></div><div id="maps" class="maps" aria-label="点击地图进行筛选"></div></div></header>
+<nav><div class="wrap"><div class="tabs"><button id="duels">脚本对决</button><button id="native">内置陪练</button></div>
+<div class="controls"><select id="layout" aria-label="地图"><option value="">全部地图</option><option value="bay">断潮湾</option><option value="strait">双岬海峡</option></select>
+<select id="force" aria-label="行方阵营"><option value="">全部阵营</option><option value="seawall">海堤工业</option><option value="gale">岚翼联邦</option></select>
+<button id="reset">重置筛选</button></div></div></nav>
+<main class="wrap">
+<section><div class="bar"><h2>交手记录<small id="rounds"></small></h2>
+<div class="legend"><span><i class="w"></i>胜</span><span><i class="d"></i>平</span><span><i class="l"></i>负</span></div></div>
+<div class="scroll" id="matrix"></div>
+<p class="note" id="explain"></p></section>
+<section><div class="bar"><h2>逐局战报<small id="focus"></small></h2>
+<div class="controls"><button id="restore" class="link" hidden>清除对阵</button><input id="search" placeholder="查找选手或局号" aria-label="查找选手或局号"><select id="sort" aria-label="排序"><option value="number">按局号</option><option value="duration">最长对局优先</option><option value="kills">击杀最多优先</option></select></div></div>
+<div class="scroll"><table id="list"><thead><tr><th>局号</th><th>选手 · 出生侧</th><th>对手</th><th>地图</th><th>所用阵营</th><th>结果</th><th>时长</th><th>击杀 / 损失</th><th>收入</th><th>录像</th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="details" id="details" hidden><span id="recap"></span><input id="path" readonly aria-label="录像路径"><button id="copy" class="link">复制路径</button><span>在观战界面按 O 粘贴</span></div>
+<div class="pager"><span id="pages"></span><button id="prev">上一页</button><button id="next">下一页</button></div></section>
+<footer id="footer"></footer></main>
+<script type="application/json" id="records">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),payload=JSON.parse($("records").textContent),all=payload.matches;
+const aliases=new Map([["rush","疾潮"],["harbor","远港"],["starter","新兵"],["student","学徒"]]);
+const pretty=n=>aliases.get(n)||n, labels={bay:"断潮湾",strait:"双岬海峡",seawall:"海堤工业",gale:"岚翼联邦",win:"胜",draw:"平",loss:"负"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const enemy=n=>n.opponent==="external", initial=all.some(enemy);
+let duel=initial,focusPair=null,page=0,perPage=12,views=[],entries=[],lookup=new Map();
+function clock(f){const seconds=Math.floor(f/20);return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function showMap(k){
+  const map=payload.maps[k],w=map.width,h=map.height,scale=w/168;
+  const btn=document.createElement("button"),count=all.filter(d=>d.map===k).length;
+  btn.dataset.key=k;btn.disabled=!count;btn.setAttribute("aria-label","筛选"+labels[k]);
+  const marker=(p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+scale*6+'" fill="'+(i?'#fe947e':'#69dcff')+'" stroke="#f6fafc" stroke-width="'+(scale*1.7)+'"/>';
+  const ore=p=>'<path d="M0 -3 3 0 0 3 -3 0Z" transform="translate('+p.join(" ")+') scale('+scale+')" fill="#ffc767"/>';
+  btn.innerHTML='<svg class="map" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><path d="'+map.land+'" fill="#477788"/>'+map.mines.map(ore).join("")+map.bases.map(marker).join("")+'</svg><span class="map-title">'+labels[k]+'<small>'+count+' 局</small></span>';
+  btn.onclick=()=>{$("layout").value=$("layout").value===k?"":k;update()};
+  $("maps").append(btn);
+}
+["bay","strait"].forEach(showMap);
+$("meta").textContent=all.length+" 局  ·  单局上限 "+payload.seconds+" 秒  ·  每 "+payload.ticks/20+" 秒决策一次";
+$("footer").textContent="铸潮 "+payload.version+"　/　每局独立推演。正式建筑、防御塔和基地车全部失去时判负，同帧失守或超时记平。录像须与游戏版本一致。";
+$("duels").disabled=!initial;$("native").disabled=!all.some(g=>!enemy(g));
+function other(g){
+  return {...g,bot:g.rival,rival:g.bot,side:1-g.side,faction:g.enemy_faction,enemy_faction:g.faction,
+    earned:g.enemy_earned,enemy_earned:g.earned,kills:g.rival_kills,losses:g.rival_losses,
+    result:({win:"loss",loss:"win",draw:"draw"})[g.result]};
+}
+function record(rows){
+  let w=0,d=0,l=0;
+  rows.forEach(g=>g.result==="win"?w++:g.result==="draw"?d++:l++);
+  return {w,d,l,n:rows.length,pct:(w+d/2)/Math.max(1,rows.length)};
+}
+function filterRows(){
+  const m=$("layout").value,f=$("force").value;
+  let base=all.filter(g=>duel===enemy(g)&&(!m||g.map===m));
+  views=base.flatMap(g=>duel&&g.bot!==g.rival?[g,other(g)]:[g]).filter(g=>!f||f===g.faction);
+  const chosen=new Set();
+  entries=views.filter(g=>!chosen.has(g.number)&&chosen.add(g.number));
+}
+function update(){
+  page=0;focusPair=null;filterRows();renderMatrix();renderList();
+}
+function selectPair(p){
+  focusPair=JSON.stringify(p)===JSON.stringify(focusPair)?null:p;
+  page=0;$("search").value="";renderMatrix();renderList();
+}
+function renderMatrix(){
+  $("duels").setAttribute("aria-pressed",duel);$("native").setAttribute("aria-pressed",!duel);
+  document.querySelectorAll("#maps button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.key===$("layout").value));
+  const scripts=Array.from(new Set(views.map(r=>r.bot))), stats=scripts.map(k=>({k,...record(views.filter(g=>g.bot===k))}));
+  stats.sort((a,b)=>b.pct-a.pct||b.w-a.w||a.k.localeCompare(b.k));
+  const vs=duel?Array.from(new Set([...stats.map(a=>a.k),...views.map(g=>g.rival)])):
+             ["练习","标准","强敌","不可能"].filter(k=>views.some(g=>g.rival===k));
+  $("rounds").textContent=entries.length+" 局";
+  $("explain").textContent="每格依次为行方的胜、平、负。胜计 1 分，平计半分，得分率按已打场次计算。点击对手格查看对应录像。"+
+   (duel?"每场只计一局，双方各有一条交手记录。":"内置陪练固定在东侧。");
+  if(!stats.length){$("matrix").innerHTML='<div class="empty">当前筛选没有比赛，请更换地图或阵营。</div>';return}
+  let cells=[];
+  const row=(a,idx)=>{
+    let title=esc(pretty(a.k)),id=aliases.has(a.k)?'<span class="ident">'+esc(a.k)+'</span>':"";
+    let out='<tr><td><button class="player" data-script="'+idx+'"><span class="rank">'+String(idx+1).padStart(2,"0")+'</span>'+title+'</button>'+id+'</td>';
+    out+='<td><span class="pct">'+(100*a.pct).toFixed(1)+'%</span><span class="sum">'+[a.w,a.d,a.l].join(" / ")+'</span></td>';
+    for(const rival of vs){
+      const s=record(views.filter(g=>g.bot===a.k&&g.rival===rival));
+      if(!s.n){out+='<td class="none">—</td>';continue}
+      const n=cells.push([a.k,rival])-1,pressed=focusPair&&focusPair[0]===a.k&&focusPair[1]===rival;
+      out+='<td><button class="cell" aria-pressed="'+Boolean(pressed)+'" data-pair="'+n+'" aria-label="'+esc(pretty(a.k)+" 对 "+pretty(rival)+"，"+s.w+" 胜 "+s.d+" 平 "+s.l+" 负")+'"><span class="score">'+[s.w,s.d,s.l].join(" / ")+'</span><span class="band">'+
+        ["w","d","l"].map(i=>s[i]?'<b class="'+i+'" style="flex:'+s[i]+'"></b>':"").join("")+'</span></button></td>';
+    }
+    return out+"</tr>";
+  };
+  $("matrix").innerHTML='<table class="matrix"><thead><tr><th>出战脚本</th><th>得分率</th>'+vs.map(k=>'<th>'+esc(pretty(k))+'</th>').join("")+'</tr></thead><tbody>'+stats.map(row).join("")+'</tbody></table>';
+  $("matrix").querySelectorAll("[data-pair]").forEach(b=>b.onclick=()=>selectPair(cells[+b.dataset.pair]));
+  $("matrix").querySelectorAll("[data-script]").forEach(b=>b.onclick=()=>selectPair([stats[+b.dataset.script].k,null]));
+}
+function renderList(){
+  $("details").hidden=true;
+  const focus=focusPair,query=$("search").value.toLowerCase().trim();
+  let rows=(focus?views.filter(g=>g.bot===focus[0]&&(!focus[1]||g.rival===focus[1])):entries).filter(g=>
+    [g.bot,g.rival,pretty(g.bot),pretty(g.rival),"#"+String(g.number).padStart(3,"0")].join(" ").toLowerCase().includes(query));
+  $("restore").hidden=!focus;$("focus").textContent=(focus?focus.filter(Boolean).map(pretty).join(" 对 ")+" · ":"")+rows.length+" 局";
+  const sort=$("sort").value;
+  rows.sort((a,b)=>(sort==="duration"?b.tick-a.tick:sort==="kills"?b.kills-a.kills:0)||a.number-b.number);
+  const pages=Math.max(1,Math.ceil(rows.length/perPage));page=Math.max(0,Math.min(pages-1,page));
+  $("pages").textContent=(page+1)+" / "+pages;$("prev").disabled=page===0;$("next").disabled=page+1>=pages;
+  const shown=rows.slice(page*perPage,(page+1)*perPage);
+  lookup=new Map(shown.map(r=>[String(r.number),r]));
+  $("body").innerHTML=shown.map(r=>'<tr><td class="code">#'+String(r.number).padStart(3,"0")+'</td><td><span class="team '+(r.side?"red":"blue")+'">'+(r.side?"东":"西")+'</span>'+esc(pretty(r.bot))+'</td><td>'+esc(pretty(r.rival))+'</td><td>'+labels[r.map]+'</td><td>'+labels[r.faction]+'</td><td class="'+r.result+'"><b>'+labels[r.result]+'</b></td><td class="code">'+clock(r.tick)+'</td><td class="code">'+r.kills+' / '+r.losses+'</td><td class="code">'+r.earned.toLocaleString("zh-CN")+'</td><td>'+(r.replay?'<button class="link" data-rec="'+r.number+'">定位录像</button>':"未录制")+'</td></tr>').join("")||'<tr><td colspan="10"><div class="empty">未找到符合条件的比赛。</div></td></tr>';
+  $("body").querySelectorAll("[data-rec]").forEach(b=>b.onclick=()=>{
+    const r=lookup.get(b.dataset.rec);
+    const url=new URL(r.replay,location.href);
+    $("path").value=url.protocol==="file:"?decodeURIComponent(url.pathname).replace(/^\/([a-zA-Z]:)/,"$1").replaceAll("/","\\"):r.replay;
+    $("recap").textContent="#"+r.number+"　校验值 "+r.checksum;
+    $("details").hidden=false;$("copy").textContent="复制路径";$("details").scrollIntoView({block:"nearest"});
+  });
+}
+$("copy").onclick=async()=>{
+  const box=$("path");box.focus();box.select();
+  let copied=false;
+  try{await navigator.clipboard.writeText(box.value);copied=true}catch{try{copied=document.execCommand("copy")}catch{}}
+  $("copy").textContent=copied?"已复制":"按 Ctrl+C 复制";
+};
+$("prev").onclick=()=>{page--;renderList()};$("next").onclick=()=>{page++;renderList()};
+$("duels").onclick=()=>{duel=true;update()};$("native").onclick=()=>{duel=false;update()};
+$("restore").onclick=()=>{focusPair=null;page=0;renderMatrix();renderList()};
+$("reset").onclick=()=>{$("layout").value=$("force").value=$("search").value="";$("sort").value="number";update()};
+$("layout").onchange=$("force").onchange=update;
+$("sort").onchange=$("search").oninput=()=>{page=0;renderList()};
+update();
+</script>
+</body></html>

@@ -1,0 +1,326 @@
+{
+  "action_limit": 64,
+  "armor": {
+    "Air": "轻空",
+    "ArmoredAir": "重空",
+    "Boat": "轻舰",
+    "Cloth": "步兵",
+    "Concrete": "建筑",
+    "Fort": "工事",
+    "Heavy": "重甲",
+    "Hull": "重舰",
+    "Light": "轻甲",
+    "Submerged": "潜航",
+    "Super": "超重",
+    "Wall": "围墙"
+  },
+  "base_lanes": [
+    "main",
+    "defense"
+  ],
+  "base_reach": 27.0,
+  "blitz": {
+    "initial_cooldowns": {
+      "Orbital": 75,
+      "Pulse": 48
+    },
+    "production_rate": {
+      "gale": 2.25,
+      "seawall": 1.75
+    },
+    "protocol_points": 3,
+    "reinforce_ticks": 40,
+    "starting_population": 43,
+    "technology": 3,
+    "unlimited": true
+  },
+  "building_memory": {
+    "clear": "reconnaissance",
+    "observation": "last_seen_buildings",
+    "stop": "stop",
+    "target": "last_observed_position",
+    "unit_flag": "weapon.blind_fire"
+  },
+  "command_limit": 3,
+  "delivery_seconds": 1.75,
+  "dock_reach": 44.0,
+  "extension_reach": 18.0,
+  "facility_stacking": false,
+  "fort": {
+    "cost": 260,
+    "hp": 690,
+    "lifetime": 60.0,
+    "seats": 3,
+    "seconds": 2.0
+  },
+  "hangar_slots": 5,
+  "harvest_seconds": 5.75,
+  "hauler_reach": 18.0,
+  "hospital_infantry_per_second": 0.0065,
+  "house_seats": 6,
+  "load_value": 250,
+  "low_power_production": 0.38,
+  "max_queue": 10,
+  "max_seconds": 3600,
+  "mine_cycle_seconds": 10.0,
+  "objectives": [
+    {
+      "ability": {
+        "aim": "self",
+        "hint": "步兵右键驻扎，最多 6 人，射程增加 3 格。选中后按 F 撤出。",
+        "name": "撤出驻军"
+      },
+      "air": false,
+      "airfield_slot": false,
+      "amphibious": false,
+      "armor": "Concrete",
+      "class": "objective",
+      "cost": 0,
+      "crush": 0,
+      "crush_active": 0,
+      "depth": 5.0,
+      "description": "驻军射击 · 可被摧毁",
+      "extends_land": 0.0,
+      "extends_water": 0.0,
+      "faction": "seawall",
+      "factory": "None",
+      "height": 4.6,
+      "hp": 1580,
+      "infantry": false,
+      "keeps_in_play": false,
+      "kind": "House",
+      "loss_xp": 0,
+      "magazine": 0,
+      "military": false,
+      "name": "中立建筑",
+      "placement": "map",
+      "power": 0,
+      "requires": [],
+      "resist": 99,
+      "sea": false,
+      "seconds": 0,
+      "sight": 18.0,
+      "speed": 0.0,
+      "speed_bay": 0.0,
+      "speed_strait": 0.0,
+      "tier": 1,
+      "transport_capacity": 0,
+      "weapon": {
+        "ammo": "None",
+        "base_damage": 0,
+        "blast": 0.0,
+        "blind_fire": false,
+        "ground": "None",
+        "guns": 1,
+        "interval": 0.0,
+        "min_range": 0.0,
+        "range": 0.0,
+        "vs": {
+          "Air": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "ArmoredAir": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Boat": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Cloth": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Concrete": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Fort": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Heavy": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Hull": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Light": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Submerged": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Super": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Wall": {
+            "ammo": "None",
+            "direct": 0
+          }
+        }
+      },
+      "width": 6.0
+    },
+    {
+      "ability": {
+        "aim": "self",
+        "hint": "首次占领获得 500，之后每 5 秒获得 30。海上站可缓慢维修附近舰艇。摧毁后永久消失。",
+        "name": "工程师接管"
+      },
+      "air": false,
+      "airfield_slot": false,
+      "amphibious": false,
+      "armor": "Hull",
+      "class": "objective",
+      "cost": 0,
+      "crush": 0,
+      "crush_active": 0,
+      "depth": 5.0,
+      "description": "工程师占领 · 可被摧毁",
+      "extends_land": 0.0,
+      "extends_water": 0.0,
+      "faction": "seawall",
+      "factory": "None",
+      "height": 4.2,
+      "hp": 1450,
+      "infantry": false,
+      "keeps_in_play": false,
+      "kind": "Station",
+      "loss_xp": 0,
+      "magazine": 0,
+      "military": false,
+      "name": "补给站",
+      "placement": "map",
+      "power": 0,
+      "requires": [],
+      "resist": 99,
+      "sea": false,
+      "seconds": 0,
+      "sight": 14.0,
+      "speed": 0.0,
+      "speed_bay": 0.0,
+      "speed_strait": 0.0,
+      "tier": 1,
+      "transport_capacity": 0,
+      "weapon": {
+        "ammo": "None",
+        "base_damage": 0,
+        "blast": 0.0,
+        "blind_fire": false,
+        "ground": "None",
+        "guns": 1,
+        "interval": 0.0,
+        "min_range": 0.0,
+        "range": 0.0,
+        "vs": {
+          "Air": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "ArmoredAir": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Boat": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Cloth": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Concrete": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Fort": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Heavy": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Hull": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Light": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Submerged": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Super": {
+            "ammo": "None",
+            "direct": 0
+          },
+          "Wall": {
+            "ammo": "None",
+            "direct": 0
+          }
+        }
+      },
+      "width": 5.0
+    }
+  ],
+  "population": 100,
+  "reference_version": "0.11.4",
+  "refinery_position": "mines[].pad",
+  "rules": "清除全部敌方正式建筑、防御塔与基地车。围墙、野战堡、矿车与中立设施不计。同帧出局或超时平局。碾压需己方 crush >= 目标 resist，双方在陆地。direct 是基础直接命中总伤害，未计范围衰减、状态、拦截与特殊技能。",
+  "sell": {
+    "base_price": "MCV",
+    "blitz_refund": 0,
+    "refund_queue": true,
+    "return_on_health": 0.5
+  },
+  "site_gaps": {
+    "beacon": 2.8,
+    "command_or_super": 3.45,
+    "objective": 2.4,
+    "standard": 3.15,
+    "tower": 2.35,
+    "wall": 0
+  },
+  "starting_cash": 4000,
+  "starting_cash_max": 50000,
+  "station_income": 30,
+  "station_period": 5.0,
+  "step_limit": 200,
+  "supply_first_capture": 500,
+  "ticks_per_second": 20,
+  "version": "0.11.8",
+  "veterancy": {
+    "basis": "last_hit_cost",
+    "credit": "仅尾刀单位累计敌方造价。运输载员随车阵亡计入，指挥部按基地车，野战堡按建造费。免费援军、友伤与中立目标不计。",
+    "thresholds": [
+      ">2x",
+      ">=3.5x",
+      ">=5x"
+    ]
+  },
+  "victory": {
+    "counts": "roster[].keeps_in_play",
+    "excluded": [
+      "Wall",
+      "House",
+      "Station",
+      "Hauler"
+    ],
+    "objective": "elimination",
+    "simultaneous": "draw"
+  },
+  "workers_per_mine": 1,
+  "workshop_vehicle_per_second": 0.0045,
+  "xp_damage_per_star": 0.115,
+  "xp_reduction_per_star": 0.065
+}

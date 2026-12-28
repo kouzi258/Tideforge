@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巅峰决战 · 80 场实战 | 铸潮</title>
+<style>
+:root{color-scheme:dark;--ink:#eff6f7;--muted:#a2b5bd;--gold:#ffd177;--teal:#67e1d4;--line:#2a414e;--red:#ffa087}
+*{box-sizing:border-box}
+body{margin:0;background:#09151f;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1240px,94%);margin:auto}nav{display:flex;align-items:center;gap:1.35rem;padding:16px 0}nav b{font-size:18px;letter-spacing:.12em;margin-right:auto}
+.logo{display:inline-block;transform:rotate(45deg);background:var(--gold);height:13px;width:13px;margin:0 14px 0 5px;box-shadow:4px 4px #09151f,7px 7px var(--gold)}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#112a38;border-radius:12px;padding:38px 4%;border:1px solid #314956}
+.hero:before,.hero:after{position:absolute;content:"";inset:0;z-index:-1}.hero:before{left:30%;background:url(sortie.png) 15% 48%/125% auto no-repeat}.hero:after{background:linear-gradient(96deg,#102633 0%,#102633 31%,#102633e8 40%,#10263328 84%),linear-gradient(transparent 70%,#06101988)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,58px);letter-spacing:.08em;line-height:1.35;margin:8px 0 12px}
+.hero p{font-size:16px;max-width:510px;text-shadow:0 1px 4px #00101c}.tag{font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--gold)}
+section{margin:32px 0}.cap{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:13px}h2{font-size:22px}h3{font-size:20px}
+small,.soft{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+article{background:#112433;border:1px solid var(--line);padding:17px 19px 19px;border-radius:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+article strong{color:var(--gold);font-size:14px;letter-spacing:.06em}article small{font-size:13px}article p{font-size:14px;color:#bfd0d8;flex:1;margin:5px 0 9px}article em{font-style:normal;color:var(--teal);margin-right:6px}
+button,select{font:inherit;border-radius:5px;border:1px solid #395768;background:#142c3c;color:var(--ink);padding:7px 13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}article button{width:100%;background:#193949;color:var(--teal);font-weight:700;font-size:14px}
+.filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.filters label{margin-left:auto;display:flex;gap:8px;align-items:center;cursor:pointer}
+input{width:17px;height:17px;accent-color:var(--teal)}#count{color:var(--gold);font-weight:700}
+.scroll{overflow:auto;margin-top:15px;max-height:610px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;text-align:left;width:100%;white-space:nowrap}
+th,td{padding:11px 13px;border-bottom:1px solid var(--line)}th{font-size:13px;color:#bcd0d9;background:#132a39;position:sticky;top:0}
+td{font-size:14px}tbody tr:hover{background:#102939}td button{font-size:13px;color:var(--teal);padding:4px 10px}td i{font-size:12px;color:var(--muted);font-style:normal;margin-left:7px}
+.blue{color:var(--teal)}.red{color:var(--red)}.gold{color:var(--gold)}
+#stats{background:#0f2230;padding:16px 18px;border-radius:7px;margin:14px 0}#stats p{margin:4px 0}
+#message{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:94%;min-width:300px;padding:11px 24px;color:#09202a;background:var(--teal);border-radius:8px;text-align:center;font-weight:700;z-index:2}
+aside{margin:12px 0;padding:12px 18px;background:#102331;border-left:3px solid var(--gold);color:#cfdae0;font-size:14px}
+footer{padding:20px 0 42px;border-top:1px solid var(--line);color:#afc3cb;font-size:14px}footer a{margin-right:18px;display:inline-block}
+[hidden]{display:none!important}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:990px){.grid{grid-template-columns:1fr 1fr}.hero:after{background:linear-gradient(95deg,#102633 30%,#102633d9 60%,#10263370)}.filters label{margin-left:0}}
+@media(max-width:620px){body{font-size:14px}.grid{grid-template-columns:1fr}nav{gap:.7rem}nav b{font-size:15px}nav a:first-of-type{display:none}.hero{padding:25px 20px}.hero p{font-size:14px}.hero:before{left:0;background-size:150% auto}.hero:after{background:#0b1d2ad6}section{margin:21px 0}h2{font-size:19px}article{gap:3px}.filters select{flex:1 1 42%}}
+</style></head>
+<body>
+<nav><b><span class="logo"></span>铸潮</b><a href="../start.html">Bot 接入</a><a href="../challenge.html">标准赛战报</a><a href="../../docs/指挥官手册.html">装备手册</a></nav>
+<main>
+<header class="hero"><div class="tag">海堤工业　 /　 岚翼联邦　　 0.11.5</div><h1>巅峰决战</h1>
+<p>每方 16 座建筑，43 个单位，三级科技。<br>自带海陆空部队，无限资源，工厂自动补员。</p></header>
+<section><div class="cap"><h2>四场精选</h2><span class="soft">游戏主菜单按 F12 → 切到巅峰决战 → 巅峰精选，按 N 换场</span></div>
+<div class="grid" id="picks"></div>
+<aside>想看指定对局，点击「复制录像路径」，回到游戏主菜单按 O，把路径粘到文件名栏并打开。空格暂停，− / + 调整倍速，拖动进度条可跳到推荐时间。按 T 看全图，A 切回自动跟拍。</aside></section>
+<section><div class="cap"><h2>全部对局</h2><span id="count"></span></div>
+<div class="filters">
+<select id="type" aria-label="赛制"><option value="">所有赛制</option><option value="cup">脚本循环赛</option><option value="native">内置陪练赛</option></select>
+<select id="who" aria-label="参赛方"><option value="">所有参赛方</option></select>
+<select id="map" aria-label="地图"><option value="">两张地图</option><option value="bay">断潮湾</option><option value="strait">双岬海峡</option></select>
+<select id="tick" aria-label="决策间隔"><option value="">决策间隔</option><option value="20">每 1 秒</option><option value="15">每 0.75 秒</option></select>
+<select id="sort" aria-label="排序"><option value="id">赛程顺序</option><option value="short">短局优先</option><option value="long">长局优先</option><option value="kills">击杀最多</option></select>
+<button id="reset">重置</button><label><input type="checkbox" id="spoilers">显示胜负与统计</label></div>
+<div id="stats" hidden></div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></section>
+<footer>脚本循环赛交换阵营与出生侧，另跑破阵对四档陪练。每局最多 15 分钟，到时未分胜负记平。「不可能·全力」关闭放水。频率为外部脚本决策间隔，模拟始终每秒 20 帧。结果反映这批对战，不能直接推算玩家胜率。<br>
+<a href="cup/report.html">循环赛 · 1 秒</a><a href="cup-fast/report.html">循环赛 · 0.75 秒</a><a href="native/report.html">陪练赛 · 1 秒</a><a href="native-fast/report.html">陪练赛 · 0.75 秒</a><a href="../replays/巅峰突袭.jsonl" download>下载突袭全局数据</a></footer>
+</main>
+<div id="message" role="status" hidden></div>
+<script>
+"use strict";
+const games=<!--DATA-->;
+const $=id=>document.getElementById(id);
+const names={Breaker:"破阵",rush:"疾潮",harbor:"远港",practice:"练习",standard:"标准",hard:"强敌",impossible_full:"不可能·全力"};
+const maps={bay:"断潮湾",strait:"双岬海峡"},teams={seawall:"海堤",gale:"岚翼"};
+const fmt=n=>String(n).padStart(2,"0");
+const time=g=>fmt(Math.floor(g.tick/1200))+":"+fmt(Math.floor(g.tick/20)%60);
+function seats(g){
+ const t=[[g.bot,g.faction,g.kills],[g.opponent==="external"?g.rival:g.opponent,g.enemy_faction,g.rival_kills]];
+ return g.side?t.reverse():t;
+}
+const win=g=>g.result==="draw"?-1:g.result==="win"?g.side:1-g.side;
+const pair=g=>seats(g).map((p,i)=>'<span class="'+(i?"red":"blue")+'">'+names[p[0]]+'</span>').join("　/　");
+function path(f){
+ const url=new URL(f,location.href);
+ if(url.protocol!=="file:")return url.href;
+ return decodeURIComponent(url.pathname).replace(/^\/(\w:)/,"$1").replace(/\//g,"\\");
+}
+let hide;
+function notify(msg){
+ clearTimeout(hide);$("message").hidden=false;$("message").textContent=msg;
+ hide=setTimeout(()=>$("message").hidden=true,3000);
+}
+function copy(f){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(f).then(()=>notify("已复制　回到主菜单按 O，在文件名栏粘贴")).catch(()=>prompt("复制完整录像路径",f));
+ }else prompt("复制完整录像路径",f);
+}
+document.addEventListener("click",e=>{if(e.target.dataset.file)copy(path(e.target.dataset.file))});
+for(const [k,v] of Object.entries(names))$("who").add(new Option(v,k));
+$("picks").innerHTML=games.filter(g=>g.feature).sort((a,b)=>a.feature.index-b.feature.index).map(g=>{
+ const f=g.feature;
+ return '<article><strong>0'+(f.index+1)+'　'+maps[g.map]+'　 /　'+time(g)+'</strong><h3>'+f.title+'</h3><div>'+pair(g)+'</div><p><em>'+f.at+'</em>'+f.note+'</p><button data-file="../replays/'+f.alias+'.tfr">复制录像路径</button></article>';
+}).join("");
+function outcomes(list){
+ let tabs={};
+ function score(k,w,i){let s=tabs[k]??=[0,0,0];s[w<0?1:i===w?0:2]++}
+ for(const g of list)seats(g).forEach((p,i)=>{score(names[p[0]],win(g),i);score(teams[p[1]],win(g),i)});
+ const result=keys=>keys.filter(k=>tabs[k]).map(k=>'<b>'+k+'</b>　'+tabs[k][0]+' 胜 '+tabs[k][1]+' 平 '+tabs[k][2]+' 负').join("　　 ");
+ return '<p>'+result(Object.values(names))+'</p><p>'+result(Object.values(teams))+'</p>';
+}
+function show(){
+ const filters=["type","who","map","tick","sort"].map(k=>$(k).value);
+ const [type,who,map,tick,sort]=filters,reveal=$("spoilers").checked;
+ const list=games.filter(g=>(!type||g.group.startsWith(type))&&(!map||map===g.map)&&(!who||seats(g).some(p=>p[0]===who))&&(!tick||+tick===g.ticks));
+ if(sort==="short")list.sort((a,b)=>a.tick-b.tick);
+ if(sort==="long")list.sort((a,b)=>b.tick-a.tick);
+ if(sort==="kills")list.sort((a,b)=>b.kills+b.rival_kills-a.kills-a.rival_kills);
+ $("count").textContent=list.length+" / "+games.length+" 场";
+ $("stats").hidden=!reveal||!list.length;
+ $("stats").innerHTML=reveal?["cup","native"].map((key,i)=>{
+   const part=list.filter(g=>g.group.startsWith(key));
+   return part.length?'<p class="gold">'+["脚本循环赛","内置陪练赛"][i]+'　'+part.length+' 局</p>'+outcomes(part):""
+ }).join(""):"";
+ $("head").innerHTML="<tr><th>赛程</th><th>蓝方 / 西</th><th>红方 / 东</th><th>地图</th><th>间隔</th><th>时长</th>"+(reveal?"<th>击杀 蓝 / 红</th><th>胜方</th>":"")+"<th>原始录像</th></tr>";
+ $("rows").innerHTML=list.map(g=>{
+  const two=seats(g), w=win(g);
+  return "<tr><td>"+(g.group.startsWith("cup")?"循环":"陪练")+" "+fmt(g.number)+"</td>"+two.map((p,i)=>'<td><b class="'+(i?"red":"blue")+'">'+names[p[0]]+'</b><i>'+teams[p[1]]+'</i></td>').join("")+"<td>"+maps[g.map]+"</td><td>"+(g.ticks/20)+" 秒</td><td>"+time(g)+"</td>"+(reveal?"<td>"+two[0][2]+" / "+two[1][2]+"</td><td>"+(w<0?"平局":names[two[w][0]])+"</td>":"")+'<td><button data-file="'+g.group+'/'+g.replay+'">复制录像路径</button></td></tr>';
+ }).join("")||'<tr><td colspan="9">没有同时满足这些条件的比赛。可重置筛选。</td></tr>';
+ document.querySelector(".scroll").scrollTop=0;
+}
+document.querySelector(".filters").addEventListener("change",show);
+$("reset").onclick=()=>{document.querySelectorAll("select").forEach(s=>s.selectedIndex=0);$("spoilers").checked=false;show()};
+show();
+</script>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>铸潮 · AI 竞技场接入指南</title>
+<style>
+:root{--ocean:#102938;--ink:#143346;--blue:#106689;--line:#d2e0e6;--mist:#edf3f5;--amber:#f9bc5d;--data:Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}html{scroll-padding-top:28px}body{margin:0;color:var(--ink);font:16px/1.76 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;background:white}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer;background:var(--blue);color:white;border:0;border-radius:5px;font-weight:600;font-size:14px;line-height:1.6;padding:9px 15px;font-family:inherit}button:hover{filter:brightness(1.1)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+header{background:var(--ocean);color:white}.box{max-width:1340px;margin:auto;padding-inline:4.7%}header .box{display:flex;align-items:center;justify-content:space-between;gap:38px;min-height:290px;padding-block:28px}
+.brand{font:700 15px var(--data);letter-spacing:.15em;color:var(--amber);display:flex;gap:12px;align-items:center}.brand svg{width:32px;height:32px}
+h1{font-size:clamp(32px,3.15vw,48px);line-height:1.2;margin:22px 0 14px}header p{max-width:540px;color:#c0dbe6;margin:0 0 22px}.links{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.links button{background:var(--amber);color:var(--ocean);font-weight:bold;font-size:15px}.links a{color:#94e0ff;font-weight:600;font-size:15px}
+header img{width:min(42%,472px);box-shadow:0 16px 48px #00121c85;border:1px solid #5e7c8c;border-radius:8px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:6%;align-items:start}.side{position:sticky;top:18px;max-height:calc(100vh - 32px);overflow:auto;padding-block:20px 32px;padding-right:16px}
+nav{display:grid;gap:2px}nav a{padding:6px 10px;border-radius:4px;font-size:14px;line-height:1.48;color:#3e6376}nav .level1{margin-top:14px;color:var(--ocean);font-weight:700}nav .level2{padding-left:18px}nav a[aria-current=true]{color:var(--blue);background:#e1f3fa;font-weight:700}nav a:hover{background:var(--mist);text-decoration:none}.mobile{display:none}
+main{padding-bottom:80px;min-width:0}article{max-width:900px;padding-top:40px}h2{font-size:29px;line-height:1.4;border-bottom:3px solid var(--ocean);margin:0 0 20px;padding-bottom:14px}h3{font-size:23px;line-height:1.4;margin:36px 0 14px}h4{font-size:18px;margin:24px 0 12px}li{padding-left:5px;margin-bottom:9px}li::marker{color:var(--blue);font-weight:700}ol,ul{padding-left:23px}
+main img{display:block;width:100%;height:auto;margin:24px 0;border-radius:8px}code{font:14.5px/1.6 var(--data);color:#155877;background:var(--mist);padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--ocean);color:#d9edf5;overflow:auto;padding:22px 20px;margin:17px 0 18px;border-radius:7px}pre code{color:inherit;background:none;padding:0;font-size:14px;line-height:1.73}.codebox{position:relative;padding-top:20px}.codebox button{background:#24516a;color:white;position:absolute;right:11px;top:23px;padding:7px 14px}.config{background:var(--mist);padding:16px 19px 1px;border-radius:7px}.config h4{margin:0 0 10px}.switch button{background:white;color:var(--blue);border:1px solid var(--line);margin-right:8px}.switch [aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.config pre{margin-top:5px}.config .codebox button{top:11px}
+.sheet{overflow:auto;border:1px solid var(--line);border-radius:7px;margin:15px 0}table{width:100%;border-collapse:collapse;font-size:14.5px;text-align:left;line-height:1.68}td,th{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top}th{background:#e3eef3;color:var(--ink)}tr:last-child td{border-bottom:0}tr td:first-child{min-width:132px;font-weight:600}td code{font-size:14px}tr:hover td{background:#f4f9fb}
+#copied{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ocean);border-radius:5px;color:white;padding:10px 16px}
+@media(max-width:940px){header .box{gap:20px}.layout{grid-template-columns:1fr}.side{display:none}.box{padding-inline:5%}.mobile{display:block;margin:22px 0 0;background:var(--mist);padding:12px;border-radius:6px}summary{cursor:pointer;font-weight:700}article{padding-top:30px}}
+@media(max-width:640px){header img{display:none}header .box{padding-block:24px;min-height:0}body{font-size:15px}h2{font-size:24px}h3{font-size:20px}.sheet table{min-width:460px}pre{padding:18px 12px}pre code{font-size:13px}.config{padding-inline:12px}.config pre{margin-top:19px}.config .codebox button{top:24px}.config .codebox{margin-top:-10px}}
+</style></head>
+<body>
+<header id="top"><div class="box"><div>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 7h30l-5 7h-7v14l-3 4-3-4V14H8z" fill="currentColor"/><path d="M4 17l8 4v5l-8-5zm28 0-8 4v5l8-5z" fill="#86cee8"/></svg>铸潮　/　TIDEFORGE</div>
+<h1>AI 竞技场接入指南</h1>
+<p>从一份脚本开始，挑战四档陪练。也可以让两位选手交换出生侧，重放同一战场上的两套战术。</p>
+<div class="links"><button id="share">复制给参赛模型的任务</button><a id="connect" href="#config">MCP 配置</a><a href="#replay">回放与训练数据</a><a href="blitz/index.html">巅峰决战 ↗</a><a href="challenge.html">破阵战报 ↗</a><a href="benchmarks/report.html">四档基准 ↗</a></div>
+</div><img src="../docs/AI竞技场-观战.png" alt="破阵与铁辙在断潮湾交火"></div></header>
+<div class="box layout"><aside class="side"><nav><!--NAV--></nav></aside>
+<main><details class="mobile"><summary>查看目录</summary></details><!--GUIDE--></main></div>
+<textarea hidden id="task"><!--PROMPT--></textarea><div id="copied" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const folder=location.protocol==="file:"?decodeURIComponent(new URL("../",location.href).pathname).replace(/^\/([a-zA-Z]:)/,"$1").replaceAll("/","\\"):"C:\\Games\\Tideforge\\";
+const exe=folder+"TideforgeMCP.exe";
+let clear;
+async function copy(s){
+  let ok=false;
+  try{await navigator.clipboard.writeText(s);ok=true}catch{
+    const box=document.createElement("textarea");box.value=s;document.body.append(box);box.select();
+    try{ok=document.execCommand("copy")}catch{}box.remove();
+  }
+  const note=$("copied");note.style.display="block";note.textContent=ok?"已复制到剪贴板":"请直接选中文字后按 Ctrl+C";
+  clearTimeout(clear);clear=setTimeout(()=>note.style.display="none",1800);
+}
+function config(json){
+  $("jsonConfig").setAttribute("aria-pressed",json);$("tomlConfig").setAttribute("aria-pressed",!json);
+  $("config").textContent=json?JSON.stringify({mcpServers:{tideforge:{command:exe,args:[]}}},null,2):
+      "[mcp_servers.tideforge]\ncommand = "+JSON.stringify(exe)+"\nargs = []";
+}
+config(true);$("jsonConfig").onclick=()=>config(true);$("tomlConfig").onclick=()=>config(false);
+$("connect").href="#"+document.querySelector(".config").previousElementSibling.id;
+$("share").onclick=()=>copy($("task").value);
+document.querySelectorAll("pre").forEach(block=>{
+  const panel=document.createElement("div");panel.className="codebox";block.before(panel);panel.append(block);
+  const button=document.createElement("button");button.textContent="复制";button.onclick=()=>copy(block.textContent);panel.append(button);
+});
+const nav=document.querySelector("nav");
+const mobile=document.querySelector(".mobile");
+mobile.append(nav.cloneNode(true));mobile.querySelector("nav").onclick=()=>{mobile.open=false};
+const links=Array.from(nav.querySelectorAll("a")),regions=links.map(a=>document.querySelector(a.getAttribute("href")));
+let active;
+function track(){
+  let id=0;regions.forEach((r,i)=>{if(r.getBoundingClientRect().top<100)id=i});
+  if(active===id)return;
+  links.forEach((el,i)=>el.setAttribute("aria-current",i===id));active=id;
+  const item=links[id],aside=nav.parentElement;
+  if(item.offsetTop<aside.scrollTop||item.offsetTop+item.offsetHeight>aside.scrollTop+aside.clientHeight)aside.scrollTop=Math.max(0,item.offsetTop-aside.clientHeight*.3);
+}
+window.addEventListener("scroll",track,{passive:true});track();
+</script></body></html>

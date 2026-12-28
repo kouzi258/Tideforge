@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>铸潮 · 全线决战战报</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1822;--panel:#112632;--line:#2b4350;--ink:#f0f5f4;--thin:#a7c1cc;--mint:#70e6c5;--gold:#ffcc7c;--rose:#ffa79d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.7 'Microsoft YaHei UI',system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}main,nav{max-width:1232px;margin:auto;padding:0 36px}
+nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}nav strong{margin-right:auto;letter-spacing:2px}a{color:var(--mint);text-underline-offset:4px}
+header{padding:42px 0 20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,5vw,52px);line-height:1.4;font-weight:700;letter-spacing:.04em}h2{margin:30px 0 10px;font-size:21px}
+small,.muted,p{color:var(--thin)}p{max-width:72ch}#headline{color:var(--mint);font-size:clamp(18px,3.5vw,34px);font-weight:bold;text-align:right;line-height:1.4}#headline small{font-weight:400;font-size:14px;display:block}
+.tag{color:var(--gold);font-size:13px;letter-spacing:2px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px;margin-top:14px}
+article{background:var(--panel);padding:15px 17px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:9px}
+article p{font-size:14px;flex:1}article h3{margin:0;font-size:17px}article .key{color:var(--mint);font:600 13px/1.5 Consolas,monospace;display:flex;justify-content:space-between}
+button,select,input{font:inherit;background:#0d1f2b;color:var(--ink);border:1px solid #49616b;padding:7px 12px;border-radius:6px;cursor:pointer}
+input{cursor:text;min-width:140px;flex:1}button{color:var(--mint);font-size:14px}button:hover,button:focus-visible{border-color:var(--mint);background:#173b46}
+.controls{display:flex;gap:10px;margin:14px 0;align-items:center;flex-wrap:wrap}#out{color:var(--mint)}.scroll{overflow:auto;max-height:63vh;border:1px solid var(--line);border-radius:8px;margin-top:9px}
+table{width:100%;border-spacing:0;text-align:left;white-space:nowrap;font-size:14px}td,th{padding:8px 12px;border-bottom:1px solid var(--line)}th{background:var(--panel);color:var(--thin);position:sticky;top:0}tr:hover{background:#102d38}td button{padding:3px 10px}.win{color:var(--mint)}.loss{color:var(--rose)}.draw{color:var(--gold)}
+footer{padding:18px 0 50px}#copied{background:#164355;border:1px solid #568192;width:min(94vw,760px);padding:15px;position:fixed;z-index:3;bottom:12px;left:50%;transform:translateX(-50%);box-shadow:0 4px 35px #02080d88;border-radius:8px}
+#copied input{width:100%;margin-top:6px}#close{float:right;padding:1px 8px}kbd{display:inline-block;background:#152f3c;border:1px solid #3b5968;padding:0 6px;border-radius:4px}
+@media(max-width:780px){main,nav{padding:0 15px}header{grid-template-columns:1fr;padding:26px 0 4px}#headline{text-align:left}select,input{max-width:100%}nav{gap:10px;font-size:14px}}
+</style>
+<nav><strong>铸潮　 /　 0.11.6</strong><a href="start.html">Bot 接入</a><a href="blitz/index.html">巅峰决战</a><a href="benchmarks/report.html">四档基准赛</a><a href="challenge_results/duels/report.html">换边对战</a></nav>
+<main>
+<header><section><div class="tag">AI 竞技场　 /　 全线决战</div><h1>破阵战报</h1><p>两张地图，四种阵营组合。原生 AI 使用全力或开局强攻模式，关闭表演。每局 15 分钟，到时双方仍有据点就记平局。</p></section>
+<div id="headline"></div></header>
+<p>固定间隔 48 局。另三组各 128 局，每轮在 5 至 40 帧之间随机决定下令间隔。调参用第 61 至 68 组，复测用第 101 至 108 组，追加测试用第 201 至 208 组。随机数改变指令间隔，游戏地图与经济规则保持一致。</p>
+<h2>九场精选</h2>
+<p>游戏主菜单按 <kbd>F12</kbd> 选「精选对局」，观战时按 <kbd>N</kbd> 切换。也可先复制路径，再按 <kbd>O</kbd> 粘贴到文件名栏。时间提示为建议观看的位置。</p>
+<div id="picks" class="grid"></div>
+<h2>逐局查看</h2>
+<p>胜负和击杀均按左列选手统计。游弋只控制基地车沿海岸转向，游弋负表示对手成功完成追捕。<a href="challenge_results/counter/scores.csv">基地车对照表</a>记录每局敌军碾压数、展开和收车时机。单、双基地计划共 8 局，均在第二辆车出厂前结束。另有 112 局常规难度基准赛可从页首查看。</p>
+<div class="controls">
+<select id="group" aria-label="赛程"><option value="native">固定间隔</option><option value="validation">变速验证</option><option value="extra">追加变速测试</option><option value="tuning">变速调参</option><option value="duels">双脚本换边</option><option value="coast">外海搜捕</option><option value="counter">基地车对照</option><option value="">全部赛程</option></select>
+<select id="map" aria-label="地图"><option value="">全部地图</option><option value="bay">断潮湾</option><option value="strait">双岬海峡</option></select>
+<select id="result" aria-label="胜负"><option value="">全部结果</option><option value="win">胜</option><option value="draw">平</option><option value="loss">负</option></select>
+<select id="sort" aria-label="排序"><option value="idx">按场次</option><option value="slow">长局在前</option><option value="kills">击杀高的在前</option></select>
+<input id="query" type="search" placeholder="搜选手、阵营、编号" aria-label="搜索"><button id="reset">清空筛选</button></div>
+<div id="out" role="status"></div>
+<div class="scroll"><table><thead><tr><th>场次</th><th>选手</th><th>对手</th><th>地图</th><th>下令间隔</th><th>结果</th><th>时长</th><th>击杀</th><th>回放</th></tr></thead><tbody id="matches"></tbody></table></div>
+<footer class="muted">同一套脚本和规则下的固定测试，结果不能直接推算为对人类或其他模型的胜率。完整记录见游戏目录下的 arena/challenge_results。</footer>
+</main>
+<aside id="copied" hidden><button id="close">关闭</button><span id="status" role="status"></span><input id="path" readonly aria-label="本机录像路径"></aside>
+<script>
+const games=@ROWS@,picks=@PICKS@,record=@TOTALS@;
+const el=id=>document.getElementById(id), node=(tag,txt,cls)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
+const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const team=k=>k==='seawall'?'海堤':'岚翼';
+const labels={Breaker:'破阵',Roller:'铁辙',Nomad:'远帆',Drifter:'游弋',win:'胜',draw:'平',loss:'负',bay:'断潮湾',strait:'双岬海峡',native:'固定',validation:'验证',extra:'追加',tuning:'调参',duels:'换边',coast:'追捕',counter:'战术',ram:'收车冲锋',hold:'守点',park:'收车停驻',stay:'原地部署',move:'迁址',single:'单基地计划',double:'双基地计划',guard114:'反冲测试'};
+const score=r=>(r.win||0)+' 胜　'+(r.draw||0)+' 平　'+(r.loss||0)+' 负';
+el('headline').append(score(record),node('small','破阵挑战不放水的“不可能” · 共 '+Object.values(record).reduce((a,b)=>a+b,0)+' 局'));
+function copier(file,label){
+ const b=node('button',label);b.onclick=async()=>{
+ const url=new URL(file,document.baseURI);
+ const path=url.protocol==='file:'?decodeURIComponent(url.pathname).replace(/^\/([A-Za-z]:)/,'$1').replaceAll('/','\\'):url.href;
+ el('path').value=path;el('copied').hidden=false;
+ try{await navigator.clipboard.writeText(path);el('status').textContent='已复制。在游戏里按 O，粘贴路径后回车。'}
+ catch{el('path').focus();el('path').select();el('status').textContent='按 Ctrl+C 复制选中的路径，在游戏里按 O 打开。'}
+ };return b;
+}
+el('close').onclick=()=>el('copied').hidden=true;
+picks.forEach((p,i)=>{let article=node('article'),tag=node('div',undefined,'key');
+ tag.append(node('span','0'+(i+1)+'  /  '+time(p.duration)),node('span','看点 '+time(p.at)));
+ article.append(tag,node('h3',p.name),node('p',p.note),copier(p.file,'复制录像路径'));el('picks').append(article)});
+function draw(){
+ const q=el('query').value.trim().toLowerCase(),s=el('sort').value;
+ const rows=games.filter(r=>['group','map','result'].every(k=>!el(k).value||el(k).value===r[k])&&
+ [r.bot,r.rival,r.scenario,labels[r.scenario],labels[r.bot],labels[r.rival],team(r.team),team(r.other),r.cadence,String(r.idx).padStart(3,'0')].join(' ').toLowerCase().includes(q));
+ if(s!=='idx')rows.sort((a,b)=>s==='slow'?b.time-a.time:b.kills-a.kills);
+ const totals={};const table=el('matches');table.replaceChildren();
+ rows.forEach(r=>{const row=node('tr');totals[r.result]=(totals[r.result]||0)+1;
+ const cols=[labels[r.group]+' '+String(r.idx).padStart(3,'0'),(labels[r.bot]||r.bot)+' · '+team(r.team)+(r.blue?' 蓝':' 红'),(labels[r.scenario]||labels[r.rival]||r.rival)+' · '+team(r.other),labels[r.map],r.cadence,labels[r.result],time(r.time),r.kills];
+ cols.forEach((c,i)=>row.append(node('td',c,i===5?r.result:'')));const cell=node('td');cell.append(copier(r.file,'复制路径'));row.append(cell);table.append(row)});
+ el('out').textContent=rows.length+' 局　 / 　'+score(totals);
+}
+for(let key of ['group','map','result','sort','query'])el(key).oninput=draw;
+el('reset').onclick=()=>{for(let key of ['group','map','result','sort'])el(key).selectedIndex=0;el('query').value='';draw()};draw();
+</script></html>

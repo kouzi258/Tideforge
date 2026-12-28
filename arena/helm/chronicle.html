@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>领航同局实测 · 铸潮</title>
+<link rel="stylesheet" href="chronicle.css">
+<script src="history10.js" defer></script><script src="chronicle.js" defer></script>
+</head>
+<body>
+<header><div class="edge top">
+<div class="sig"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M22 2 4 30 22 22 40 30Z M22 2V22"/><path d="M3 36Q12 31 22 36T41 36M13 41Q20 38 26 41"/></g></svg><b>铸潮</b><span>战术研究</span></div>
+<nav id="sections" aria-label="选择实验"></nav><span class="checked" id="checked"></span></div></header>
+<main class="edge">
+<section class="intro"><div><span class="cap" id="scope"></span><h1 id="title">领航同局实测</h1><p id="desc"></p></div>
+<div id="verdict" aria-live="polite"></div></section>
+<section class="board">
+<div class="bar"><div><h2>同一列，同一个开局</h2><span class="hint">点选色块查看那一局，可用左右键逐列切换。</span></div>
+<div class="legend"><span class="w">胜</span><span class="l">负</span><span class="d">未决</span></div></div>
+<div id="page-nav" aria-label="切换开局分组" hidden></div>
+<div id="table" tabindex="0" role="region" aria-label="各版本战果，左右键选择开局，回车查看所选局"></div>
+<div id="group-note" class="hint"></div></section>
+<section class="lab">
+<div class="bar filters">
+<div class="context"><span class="cap">对照录像</span><h2 id="selected" tabindex="-1"></h2></div>
+<div class="pick"><label>基准<select id="left"></select></label><button type="button" id="swap" aria-label="交换两个版本">⇄</button><label>对照<select id="right"></select></label></div></div>
+<div class="choices">
+<div id="flips" role="group" aria-label="筛选变化"></div>
+<div class="chooser"><button type="button" id="prev" aria-label="上一局">‹</button><select aria-label="选择开局" id="match"></select><button type="button" id="next" aria-label="下一局">›</button></div>
+</div>
+<p class="pair-result" id="pair-result" aria-live="polite"></p>
+<div id="detail" class="duo"></div>
+<div class="hint" id="open"></div>
+</section>
+<details class="notes"><summary>怎么看这组结果</summary><div id="notes"></div></details>
+<footer><span>铸潮　/　领航实验记录</span><span id="signature"></span></footer>
+</main>
+<noscript>在本机浏览器中开启 JavaScript 以查看对照。</noscript>
+</body></html>

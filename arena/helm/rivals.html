@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>五档对手 · 铸潮</title>
+<link rel="stylesheet" href="chart.css">
+<style>
+.shell{max-width:1240px}
+main.shell{padding:32px 0 58px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.35}
+.headline,.controls,.top,.tipline,.scale{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.headline{align-items:flex-start;gap:18px;margin-bottom:20px}
+.headline p,main small,.tipline,.legend2{color:var(--hint)}
+.headline p{margin-top:8px;max-width:740px}
+.controls{border-block:1px solid var(--line);padding:13px 0;margin-bottom:16px}
+fieldset{display:flex;flex-wrap:wrap;gap:12px 20px;padding:0;margin:0;border:0}
+select{margin-left:6px}
+#scorecards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#scorecards article{background:var(--box);padding:15px 17px;border:1px solid var(--line);border-radius:9px}
+#scorecards article:last-child{background:#10292f;border-color:#29665e}
+h2{font-size:22px}h3{font-size:17px}.scale{margin:12px 0 8px;font-variant-numeric:tabular-nums;gap:4px;font-size:14px}
+.rail{height:9px;display:flex;border-radius:3px;overflow:hidden;background:var(--line)}
+.rail span{display:block}
+.w{color:var(--k)}.l{color:var(--e)}.d{color:#b6c5d7}
+.tipline{margin:12px 0 31px;font-size:14px}
+button[aria-pressed=true]{border-color:#7ceadc;background:#16423e;color:#b4fff6}
+.top{margin-bottom:12px}.legend2{font-size:14px;margin:10px 0;line-height:1.85}
+#matrix{width:100%;overflow:auto;max-height:min(62vh,780px);border:1px solid var(--line);border-radius:8px}
+#matrix table{font-size:14px;width:100%;margin:0;text-align:left;border-spacing:0;border-collapse:separate;white-space:nowrap;font-variant-numeric:tabular-nums}
+#matrix td,#matrix th{padding:10px 14px;text-align:left;background:#0d1c28;border-bottom:1px solid #203543}
+#matrix th{color:#cee1eb}
+#matrix thead th{position:sticky;top:0;background:#192d3d;z-index:1}
+#matrix tbody tr:nth-child(even)>*{background:#10212f}
+#matrix tbody tr:hover>*{background:#172e40}
+#matrix th:first-child{position:sticky;left:0}#matrix thead th:first-child{z-index:2}
+#matrix td small{margin-left:7px}#matrix .file{display:block;user-select:all;font-size:12px;line-height:1.6;color:#b3cbdc}
+#mode{display:flex;gap:7px}
+@media(max-width:980px){#scorecards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:660px){.mast{height:auto;flex-wrap:wrap;padding:14px 0;gap:12px}.stamp{display:none}#scorecards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#scorecards article{padding:12px}#scorecards article:last-child{grid-column:1/-1}#matrix td,#matrix th{padding:8px}main.shell{padding:22px 0 36px}select{padding:5px 7px}}
+.native-review{font-size:14px;margin-top:22px;background:var(--box);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.native-review summary{cursor:pointer;color:var(--k);font-weight:600}
+.native-review p{line-height:1.85;margin:12px 0}
+.native-review ul{padding-left:20px}
+.native-review li{margin:6px 0}
+.native-review code{overflow-wrap:anywhere;color:var(--hl)}
+.native-review a{color:var(--k)}
+</style>
+<script src="levels.js" defer></script>
+<script src="rivals.js" defer></script>
+</head>
+<body>
+<header><div class="shell mast">
+<a href="index.html#compare" class="brand"><b>铸潮</b><span>领航复盘</span></a>
+<nav><a href="index.html#compare">对照录像</a><a href="index.html#score">实战测试</a><a class="active" href="rivals.html" aria-current="page">五档对手</a></nav>
+<div class="stamp"><i></i> 离线复盘 <span>0.11.8</span></div>
+</div></header>
+<main class="shell">
+<div class="headline"><div><h1>五档对手，同一批挑战</h1>
+<p>每行由同一个脚本从一侧发起挑战。另一侧轮流换成菜单里的五个对手。表中的胜负都从菜单对手的角度看。选择地图和阵营，看看哪一档更适合陪你练。</p></div>
+<div id="mode" role="group" aria-label="对战模式"><button type="button" data-mode="standard" aria-pressed="true">标准遭遇战</button><button type="button" data-mode="blitz" aria-pressed="false">巅峰决战</button></div></div>
+<div class="controls">
+<fieldset>
+<label>地图<select id="map"><option value="">全部</option><option value="bay">断潮湾</option><option value="strait">双岬海峡</option></select></label>
+<label>对手阵营<select id="faction"><option value="">全部</option><option value="seawall">海堤</option><option value="gale">岚翼</option></select></label>
+<label id="funds">开局资金<select id="cash"><option value="">全部</option><option value="4000">4,000</option><option value="6600">6,600</option><option value="16100">16,100</option><option value="50000">50,000</option></select></label>
+</fieldset>
+<button id="clear" type="button">清除筛选</button></div>
+<div id="scorecards"></div>
+<div class="tipline"><span id="total" role="status">正在读取已校验的对局…</span><span id="limit"></span></div>
+<div class="top"><h2>按开局对照</h2><label><input type="checkbox" id="files"> 显示回放文件名</label><a download href="levels.csv">下载全部逐局数据 ↓</a></div>
+<div id="matrix" role="region" tabindex="0" aria-label="各档对手逐局成绩"></div>
+<p class="legend2">脚本席位每 0.1 秒做一次决策，内置对手沿用游戏各档节奏。不可能保留娱乐行为。未决保留在总局数内。场次有限，脚本成绩不能预测你的胜率。</p>
+<p class="legend2">从「全场回放与对战数据」压缩包解压 <code>levels</code> 文件夹。在游戏主菜单选择「对局回放」，按表中的文件名打开录像。<span id="verified"></span></p>
+<details class="native-review">
+<summary>侦察车丢了以后怎么办？看四档陪练的调整记录</summary>
+<p>困难和不可能在丢失早期侦察车后，可以派空闲步兵继续探路，同时留出资金防地面突袭。这项调整不用于简单、中等或巅峰决战。</p>
+<p>每档重复同样的 20 个开局，外部脚本每半秒下达一次指令。胜负变化集中在下面四组。两档各自的总胜负没有改变。简单、中等的每局终局校验值都与调整前一致。</p>
+<ul>
+<li><code>case03-hard.tfr</code>　困难对铁辙，4,000 资金，从失利到获胜。</li>
+<li><code>case05-hard.tfr</code>　困难对工程师抢占，5,400 资金，从获胜到失利。</li>
+<li><code>case04-impossible.tfr</code>　不可能对抢点，4,000 资金，从失利到未决。</li>
+<li><code>case07-impossible.tfr</code>　不可能对沿岸突击，8,460 资金，从未决到失利。</li>
+</ul>
+<p>从完整回放包的 <code>fieldtrial/before</code> 与 <code>fieldtrial/after</code> 打开同名录像。这 160 场开发赛与上面的五档挑战分开统计。</p>
+<a href="fieldtrial.csv" download>下载四档调整前后的逐场记录 ↓</a>
+</details>
+</main></body></html>

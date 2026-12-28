@@ -1,0 +1,54 @@
+{
+  "frames": 136139,
+  "games": 12,
+  "limit_seconds": 900,
+  "order": [
+    "win",
+    "draw",
+    "loss"
+  ],
+  "records": {
+    "Breaker": {
+      "scripts": {
+        "Drifter": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    "Drifter": {
+      "native": {
+        "hard": [
+          0,
+          0,
+          2
+        ],
+        "impossible_full": [
+          0,
+          0,
+          2
+        ],
+        "practice": [
+          0,
+          0,
+          2
+        ],
+        "standard": [
+          0,
+          0,
+          2
+        ]
+      },
+      "scripts": {
+        "Breaker": [
+          0,
+          0,
+          4
+        ]
+      }
+    }
+  },
+  "ticks_per_decision": 20,
+  "version": "0.11.4"
+}

@@ -1,0 +1,5641 @@
+[
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 17.0,
+      "hint": "7 秒内射速提高 83%，移速提高 28%，边走边打，承伤增加 36%。",
+      "name": "抢攻号令",
+      "timer": 7.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Cloth",
+    "class": "infantry",
+    "cost": 120,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 0.85,
+    "description": "疾行压制 · 易受集火",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 1.75,
+    "hp": 97,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Rifle",
+    "loss_xp": 44,
+    "magazine": 0,
+    "military": true,
+    "name": "逐风轻步兵",
+    "power": 0,
+    "requires": [],
+    "resist": 1,
+    "sea": false,
+    "seconds": 3,
+    "sight": 12.0,
+    "speed": 4.53,
+    "speed_bay": 5.164,
+    "speed_strait": 7.248,
+    "stars_xp": [
+      241,
+      420,
+      600
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Rifle",
+      "base_damage": 23,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Rifle",
+      "guns": 1,
+      "interval": 0.373,
+      "min_range": 0.0,
+      "range": 6.8,
+      "vs": {
+        "Air": {
+          "ammo": "Rifle",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Rifle",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Rifle",
+          "direct": 2
+        },
+        "Cloth": {
+          "ammo": "Rifle",
+          "direct": 23
+        },
+        "Concrete": {
+          "ammo": "Rifle",
+          "direct": 3
+        },
+        "Fort": {
+          "ammo": "Rifle",
+          "direct": 2
+        },
+        "Heavy": {
+          "ammo": "Rifle",
+          "direct": 2
+        },
+        "Hull": {
+          "ammo": "Rifle",
+          "direct": 1
+        },
+        "Light": {
+          "ammo": "Rifle",
+          "direct": 9
+        },
+        "Submerged": {
+          "ammo": "Rifle",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Rifle",
+          "direct": 1
+        },
+        "Wall": {
+          "ammo": "Rifle",
+          "direct": 0
+        }
+      }
+    },
+    "width": 0.85
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 19.0,
+      "hint": "9 秒内射程增加 3 格，移速增加 28%，承伤增加 36%。火箭直接伤害提高 6%，并引发威力 44、半径 2.5 的二次爆炸，有友伤。",
+      "name": "裂甲战斗部",
+      "timer": 9.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Cloth",
+    "class": "infantry",
+    "cost": 270,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 0.93,
+    "description": "机动破甲 · 爆炸溅射",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 1.8,
+    "hp": 82,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Rocket",
+    "loss_xp": 77,
+    "magazine": 0,
+    "military": true,
+    "name": "穿岩反甲兵",
+    "power": 0,
+    "requires": [],
+    "resist": 1,
+    "sea": false,
+    "seconds": 4,
+    "sight": 13.0,
+    "speed": 4.06,
+    "speed_bay": 4.628,
+    "speed_strait": 6.496,
+    "stars_xp": [
+      541,
+      945,
+      1350
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Rocket",
+      "base_damage": 124,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Rocket",
+      "guns": 1,
+      "interval": 2.21,
+      "min_range": 0.0,
+      "range": 9.2,
+      "vs": {
+        "Air": {
+          "ammo": "Rocket",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Rocket",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Rocket",
+          "direct": 125
+        },
+        "Cloth": {
+          "ammo": "Rocket",
+          "direct": 40
+        },
+        "Concrete": {
+          "ammo": "Rocket",
+          "direct": 93
+        },
+        "Fort": {
+          "ammo": "Rocket",
+          "direct": 107
+        },
+        "Heavy": {
+          "ammo": "Rocket",
+          "direct": 171
+        },
+        "Hull": {
+          "ammo": "Rocket",
+          "direct": 91
+        },
+        "Light": {
+          "ammo": "Rocket",
+          "direct": 129
+        },
+        "Submerged": {
+          "ammo": "Rocket",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Rocket",
+          "direct": 129
+        },
+        "Wall": {
+          "ammo": "Rocket",
+          "direct": 126
+        }
+      }
+    },
+    "width": 0.93
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 24.0,
+      "hint": "8 秒内提速 35%，扩大视野至 24 格，并标记周围 16 格内敌军 8 秒，标记目标承伤增加 20%。",
+      "name": "突入标记",
+      "timer": 8.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": true,
+    "armor": "Light",
+    "class": "vehicle",
+    "cost": 480,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 1.55,
+    "description": "两栖穿插 · 集火标记",
+    "faction": "gale",
+    "factory": "Factory",
+    "height": 1.4,
+    "hp": 312,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Scout",
+    "loss_xp": 123,
+    "magazine": 0,
+    "military": true,
+    "name": "旋尾侦察车",
+    "power": 0,
+    "requires": [],
+    "resist": 2,
+    "sea": false,
+    "seconds": 5,
+    "sight": 18.0,
+    "speed": 9.15,
+    "speed_bay": 10.431,
+    "speed_strait": 14.64,
+    "stars_xp": [
+      961,
+      1680,
+      2400
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Auto",
+      "base_damage": 32,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Auto",
+      "guns": 1,
+      "interval": 0.3,
+      "min_range": 0.0,
+      "range": 7.8,
+      "vs": {
+        "Air": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Auto",
+          "direct": 18
+        },
+        "Cloth": {
+          "ammo": "Auto",
+          "direct": 43
+        },
+        "Concrete": {
+          "ammo": "Auto",
+          "direct": 9
+        },
+        "Fort": {
+          "ammo": "Auto",
+          "direct": 6
+        },
+        "Heavy": {
+          "ammo": "Auto",
+          "direct": 8
+        },
+        "Hull": {
+          "ammo": "Auto",
+          "direct": 5
+        },
+        "Light": {
+          "ammo": "Auto",
+          "direct": 32
+        },
+        "Submerged": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Auto",
+          "direct": 4
+        },
+        "Wall": {
+          "ammo": "Auto",
+          "direct": 0
+        }
+      }
+    },
+    "width": 2.4
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 1.6,
+      "hint": "穿甲主炮与反甲导弹切换间隔 1.6 秒。导弹基础威力 184，射程 10.8，间隔 2.52 秒。副武器可碾压轻甲，导弹可被拦截。",
+      "name": "切换破甲导弹",
+      "timer": 6.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "alternate": {
+      "ammo": "ATGM",
+      "base_damage": 184,
+      "interval": 2.52,
+      "range": 10.8
+    },
+    "amphibious": false,
+    "armor": "Heavy",
+    "class": "vehicle",
+    "cost": 870,
+    "crush": 1,
+    "crush_active": 2,
+    "depth": 2.0,
+    "description": "侧击猎杀 · 可换装导弹",
+    "faction": "gale",
+    "factory": "Factory",
+    "height": 1.76,
+    "hp": 799,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Tank",
+    "loss_xp": 209,
+    "magazine": 0,
+    "military": true,
+    "name": "飞镰突击坦克",
+    "power": 0,
+    "requires": [],
+    "resist": 3,
+    "sea": false,
+    "seconds": 9,
+    "sight": 13.0,
+    "speed": 5.46,
+    "speed_bay": 6.224,
+    "speed_strait": 8.736,
+    "stars_xp": [
+      1741,
+      3045,
+      4350
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Cannon",
+      "base_damage": 158,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Cannon",
+      "guns": 1,
+      "interval": 1.74,
+      "min_range": 0.0,
+      "range": 8.5,
+      "vs": {
+        "Air": {
+          "ammo": "Cannon",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Cannon",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Cannon",
+          "direct": 139
+        },
+        "Cloth": {
+          "ammo": "Cannon",
+          "direct": 43
+        },
+        "Concrete": {
+          "ammo": "Cannon",
+          "direct": 126
+        },
+        "Fort": {
+          "ammo": "Cannon",
+          "direct": 107
+        },
+        "Heavy": {
+          "ammo": "Cannon",
+          "direct": 167
+        },
+        "Hull": {
+          "ammo": "Cannon",
+          "direct": 106
+        },
+        "Light": {
+          "ammo": "Cannon",
+          "direct": 161
+        },
+        "Submerged": {
+          "ammo": "Cannon",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Cannon",
+          "direct": 136
+        },
+        "Wall": {
+          "ammo": "Cannon",
+          "direct": 171
+        }
+      }
+    },
+    "width": 3.1
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 23.0,
+      "hint": "指定 6 至 21 格内的区域。沿射击方向逐枚向前轰击，3 枚榴弹落点相距 2.32 格，有友伤。",
+      "max_range": 21.0,
+      "min_range": 6.0,
+      "name": "递进炮击",
+      "timer": 1.5
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Light",
+    "class": "vehicle",
+    "cost": 1180,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 1.9,
+    "description": "纵向齐射 · 迎击纵队",
+    "faction": "gale",
+    "factory": "Factory",
+    "height": 2.26,
+    "hp": 395,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Gun",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "鸣沙自行火炮",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 2,
+    "sea": false,
+    "seconds": 13,
+    "sight": 14.0,
+    "speed": 4.26,
+    "speed_bay": 4.856,
+    "speed_strait": 6.816,
+    "stars_xp": [
+      2361,
+      4130,
+      5900
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "HE",
+      "base_damage": 193,
+      "blast": 2.9,
+      "blind_fire": true,
+      "ground": "HE",
+      "guns": 1,
+      "interval": 3.46,
+      "min_range": 5.0,
+      "range": 16.2,
+      "vs": {
+        "Air": {
+          "ammo": "HE",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "HE",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "HE",
+          "direct": 158
+        },
+        "Cloth": {
+          "ammo": "HE",
+          "direct": 291
+        },
+        "Concrete": {
+          "ammo": "HE",
+          "direct": 295
+        },
+        "Fort": {
+          "ammo": "HE",
+          "direct": 270
+        },
+        "Heavy": {
+          "ammo": "HE",
+          "direct": 104
+        },
+        "Hull": {
+          "ammo": "HE",
+          "direct": 100
+        },
+        "Light": {
+          "ammo": "HE",
+          "direct": 164
+        },
+        "Submerged": {
+          "ammo": "HE",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "HE",
+          "direct": 87
+        },
+        "Wall": {
+          "ammo": "HE",
+          "direct": 324
+        }
+      }
+    },
+    "width": 3.2
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 21.0,
+      "hint": "F 在平坦陆地或开阔水面展开，延伸 18 格建造范围，保留矿石和原采矿路线。无建造队列，不能维持胜局。再次按 F 收拢。受袭可触发 8 秒缓冲装甲。",
+      "name": "展开施工信标",
+      "timer": 8.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": true,
+    "armor": "Light",
+    "class": "vehicle",
+    "cost": 650,
+    "crush": 1,
+    "crush_active": 1,
+    "depth": 1.9,
+    "description": "两栖采矿 · 扩展建造",
+    "faction": "gale",
+    "factory": "Refinery",
+    "height": 1.94,
+    "hp": 650,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Hauler",
+    "loss_xp": 161,
+    "magazine": 0,
+    "military": false,
+    "name": "寻脉采矿车",
+    "power": 0,
+    "requires": [],
+    "resist": 2,
+    "sea": false,
+    "seconds": 8,
+    "sight": 10.0,
+    "speed": 4.62,
+    "speed_bay": 5.267,
+    "speed_strait": 7.392,
+    "stars_xp": [
+      1301,
+      2275,
+      3250
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 3.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "经沙滩下水。在 7 × 6 格完整陆地或海面上展开指挥部，耗时 3 秒。",
+      "name": "展开基地",
+      "timer": 3.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": true,
+    "armor": "Super",
+    "class": "vehicle",
+    "cost": 2850,
+    "crush": 3,
+    "crush_active": 3,
+    "depth": 2.65,
+    "description": "两栖指挥核心 · 可碾压重甲",
+    "faction": "gale",
+    "factory": "Factory",
+    "height": 2.65,
+    "hp": 3150,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "MCV",
+    "loss_xp": 0,
+    "magazine": 0,
+    "military": false,
+    "name": "行云基地车",
+    "power": 0,
+    "requires": [],
+    "resist": 4,
+    "sea": false,
+    "seconds": 28,
+    "sight": 17.0,
+    "speed": 3.93,
+    "speed_bay": 4.48,
+    "speed_strait": 6.288,
+    "stars_xp": [
+      5701,
+      9975,
+      14250
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.2
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "收起为基地车，可重新部署。已预制的建筑自动退款。",
+      "name": "收起基地",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Fort",
+    "class": "building",
+    "cost": 0,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 6.0,
+    "description": "指挥核心 · 建筑预制",
+    "extends_land": 27.0,
+    "extends_water": 44.0,
+    "faction": "gale",
+    "factory": "None",
+    "height": 5.3,
+    "hp": 3150,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Base",
+    "loss_xp": 0,
+    "magazine": 0,
+    "military": false,
+    "name": "天铎指挥部",
+    "placement": "both",
+    "power": 18,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 3,
+    "sight": 24.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 7.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "开启或关闭消耗资金的结构维修。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Concrete",
+    "class": "building",
+    "cost": 440,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 4.0,
+    "description": "为基地供电",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 3.5,
+    "hp": 976,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Plant",
+    "loss_xp": 57,
+    "magazine": 0,
+    "military": false,
+    "name": "风轮发电站",
+    "placement": "both",
+    "power": 40,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 5,
+    "sight": 10.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "开启或关闭消耗资金的结构维修。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Concrete",
+    "class": "building",
+    "cost": 2500,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 4.0,
+    "description": "指定矿坪 · 附送专属矿车",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 4.05,
+    "hp": 1630,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Refinery",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "熔芯精炼厂",
+    "placement": "both",
+    "power": -8,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 9,
+    "sight": 12.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 5.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "开启或关闭消耗资金的结构维修。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Concrete",
+    "class": "building",
+    "cost": 500,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 4.0,
+    "description": "训练步兵与阵营英雄",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 2.9,
+    "hp": 1150,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Barracks",
+    "loss_xp": 64,
+    "magazine": 0,
+    "military": false,
+    "name": "飞羽兵营",
+    "placement": "land",
+    "power": -5,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 5,
+    "sight": 11.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "开启或关闭消耗资金的结构维修。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Concrete",
+    "class": "building",
+    "cost": 2000,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 5.0,
+    "description": "生产装甲车辆、火炮和基地车",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 4.1,
+    "hp": 1930,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Factory",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "风炉重工厂",
+    "placement": "land",
+    "power": -12,
+    "requires": [
+      "Refinery"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 9,
+    "sight": 12.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 6.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "开启或关闭消耗资金的结构维修。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Fort",
+    "class": "building",
+    "cost": 530,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 3.0,
+    "description": "近程反步兵 · 依赖供电",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 3.4,
+    "hp": 790,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Turret",
+    "loss_xp": 67,
+    "magazine": 0,
+    "military": false,
+    "name": "疾矢炮塔",
+    "placement": "both",
+    "power": -6,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 6,
+    "sight": 14.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Auto",
+      "base_damage": 52,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Auto",
+      "guns": 1,
+      "interval": 0.49,
+      "min_range": 0.0,
+      "range": 11.0,
+      "vs": {
+        "Air": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Auto",
+          "direct": 29
+        },
+        "Cloth": {
+          "ammo": "Auto",
+          "direct": 70
+        },
+        "Concrete": {
+          "ammo": "Auto",
+          "direct": 15
+        },
+        "Fort": {
+          "ammo": "Auto",
+          "direct": 10
+        },
+        "Heavy": {
+          "ammo": "Auto",
+          "direct": 14
+        },
+        "Hull": {
+          "ammo": "Auto",
+          "direct": 8
+        },
+        "Light": {
+          "ammo": "Auto",
+          "direct": 52
+        },
+        "Submerged": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Auto",
+          "direct": 7
+        },
+        "Wall": {
+          "ammo": "Auto",
+          "direct": 0
+        }
+      }
+    },
+    "width": 3.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "开启或关闭消耗资金的结构维修。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Concrete",
+    "class": "building",
+    "cost": 640,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 4.0,
+    "description": "邻近车辆自动维修",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 3.45,
+    "hp": 1240,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Depot",
+    "loss_xp": 79,
+    "magazine": 0,
+    "military": false,
+    "name": "蜂巢维修站",
+    "placement": "both",
+    "power": -7,
+    "requires": [
+      "Factory"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 7,
+    "sight": 11.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 18.0,
+      "hint": "9 秒内射程增加 4 格，射速提高 72%，承伤增加 36%。可移动射击。",
+      "name": "撕空超频",
+      "timer": 9.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Light",
+    "class": "vehicle",
+    "cost": 620,
+    "crush": 1,
+    "crush_active": 1,
+    "depth": 1.9,
+    "description": "机动防空 · 暴露装甲",
+    "faction": "gale",
+    "factory": "Factory",
+    "height": 2.1,
+    "hp": 438,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Flak",
+    "loss_xp": 154,
+    "magazine": 0,
+    "military": true,
+    "name": "破空防空车",
+    "power": 0,
+    "requires": [],
+    "resist": 2,
+    "sea": false,
+    "seconds": 7,
+    "sight": 15.0,
+    "speed": 6.41,
+    "speed_bay": 7.307,
+    "speed_strait": 10.256,
+    "stars_xp": [
+      1241,
+      2170,
+      3100
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Flak",
+      "base_damage": 49,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Auto",
+      "guns": 1,
+      "interval": 0.37,
+      "min_range": 0.0,
+      "range": 11.0,
+      "vs": {
+        "Air": {
+          "ammo": "Flak",
+          "direct": 70
+        },
+        "ArmoredAir": {
+          "ammo": "Flak",
+          "direct": 42
+        },
+        "Boat": {
+          "ammo": "Flak",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "Auto",
+          "direct": 41
+        },
+        "Concrete": {
+          "ammo": "Flak",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "Flak",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "Flak",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "Flak",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "Flak",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "Flak",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Flak",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "Flak",
+          "direct": 0
+        }
+      }
+    },
+    "width": 3.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 20.0,
+      "hint": "7 秒内提速 60%，射速提高 72%，承伤增加 18%。",
+      "name": "破浪突袭",
+      "timer": 7.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Boat",
+    "class": "ship",
+    "cost": 670,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 1.6,
+    "description": "高速突防 · 追击飞机",
+    "faction": "gale",
+    "factory": "Shipyard",
+    "height": 1.55,
+    "hp": 514,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Cutter",
+    "loss_xp": 165,
+    "magazine": 0,
+    "military": true,
+    "name": "掠波防空艇",
+    "power": 0,
+    "requires": [],
+    "resist": 99,
+    "sea": true,
+    "seconds": 7,
+    "sight": 16.0,
+    "speed": 9.28,
+    "speed_bay": 10.579,
+    "speed_strait": 14.384,
+    "stars_xp": [
+      1341,
+      2345,
+      3350
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Flak",
+      "base_damage": 55,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Auto",
+      "guns": 1,
+      "interval": 0.31,
+      "min_range": 0.0,
+      "range": 11.8,
+      "vs": {
+        "Air": {
+          "ammo": "Flak",
+          "direct": 78
+        },
+        "ArmoredAir": {
+          "ammo": "Flak",
+          "direct": 47
+        },
+        "Boat": {
+          "ammo": "Auto",
+          "direct": 17
+        },
+        "Cloth": {
+          "ammo": "Auto",
+          "direct": 41
+        },
+        "Concrete": {
+          "ammo": "Auto",
+          "direct": 9
+        },
+        "Fort": {
+          "ammo": "Auto",
+          "direct": 6
+        },
+        "Heavy": {
+          "ammo": "Auto",
+          "direct": 8
+        },
+        "Hull": {
+          "ammo": "Auto",
+          "direct": 5
+        },
+        "Light": {
+          "ammo": "Auto",
+          "direct": 30
+        },
+        "Submerged": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Auto",
+          "direct": 4
+        },
+        "Wall": {
+          "ammo": "Auto",
+          "direct": 0
+        }
+      }
+    },
+    "width": 3.6
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 21.0,
+      "hint": "主动声呐持续 8 秒并标记 27 格内敌舰。舰旁环形释放 6 枚威力 119 的深弹，同时本舰被标记 7 秒。声呐开启时发射反舰导弹会先释放一枚不造成伤害的诱饵弹。",
+      "name": "爆雷围猎",
+      "timer": 8.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Boat",
+    "class": "ship",
+    "cost": 1070,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 1.85,
+    "description": "环形深弹 · 自身暴露",
+    "faction": "gale",
+    "factory": "Shipyard",
+    "height": 2.1,
+    "hp": 757,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Frigate",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "回声猎潜舰",
+    "power": 0,
+    "requires": [],
+    "resist": 99,
+    "sea": true,
+    "seconds": 10,
+    "sight": 16.0,
+    "speed": 7.08,
+    "speed_bay": 8.071,
+    "speed_strait": 10.974,
+    "stars_xp": [
+      2141,
+      3745,
+      5350
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "AntiShip",
+      "base_damage": 164,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 1.94,
+      "min_range": 0.0,
+      "range": 13.0,
+      "vs": {
+        "Air": {
+          "ammo": "AntiShip",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "AntiShip",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "AntiShip",
+          "direct": 185
+        },
+        "Cloth": {
+          "ammo": "AntiShip",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "AntiShip",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "AntiShip",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "AntiShip",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "AntiShip",
+          "direct": 200
+        },
+        "Light": {
+          "ammo": "AntiShip",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "Depth",
+          "direct": 303
+        },
+        "Super": {
+          "ammo": "AntiShip",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "AntiShip",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.6
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 28.0,
+      "hint": "对 8 至 30 格内的落点横向扫射，3 发舰炮弹相距 3.1 格，有友伤。",
+      "max_range": 30.0,
+      "min_range": 8.0,
+      "name": "横切舰炮",
+      "timer": 1.7
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Hull",
+    "class": "ship",
+    "cost": 1880,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 2.25,
+    "description": "横向齐射 · 切断岸线",
+    "faction": "gale",
+    "factory": "Shipyard",
+    "height": 2.65,
+    "hp": 1330,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Cruiser",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "霜锋巡洋舰",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 99,
+    "sea": true,
+    "seconds": 18,
+    "sight": 20.0,
+    "speed": 4.91,
+    "speed_bay": 5.597,
+    "speed_strait": 7.61,
+    "stars_xp": [
+      3761,
+      6580,
+      9400
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Naval",
+      "base_damage": 273,
+      "blast": 3.31,
+      "blind_fire": true,
+      "ground": "Naval",
+      "guns": 1,
+      "interval": 3.45,
+      "min_range": 4.0,
+      "range": 24.0,
+      "vs": {
+        "Air": {
+          "ammo": "Naval",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Naval",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Naval",
+          "direct": 292
+        },
+        "Cloth": {
+          "ammo": "Naval",
+          "direct": 232
+        },
+        "Concrete": {
+          "ammo": "Naval",
+          "direct": 388
+        },
+        "Fort": {
+          "ammo": "Naval",
+          "direct": 420
+        },
+        "Heavy": {
+          "ammo": "Naval",
+          "direct": 218
+        },
+        "Hull": {
+          "ammo": "Naval",
+          "direct": 224
+        },
+        "Light": {
+          "ammo": "Naval",
+          "direct": 246
+        },
+        "Submerged": {
+          "ammo": "Naval",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Naval",
+          "direct": 183
+        },
+        "Wall": {
+          "ammo": "Naval",
+          "direct": 453
+        }
+      }
+    },
+    "width": 6.4
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 19.0,
+      "hint": "对射程外延 3 格内的高价值可见水面目标连射 2 枚鱼雷，需畅通水道。每枚为基础威力的 81%，暴露 9 秒，重新装填 4.7 秒。",
+      "name": "双雷强袭",
+      "timer": 6.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Submerged",
+    "class": "ship",
+    "cost": 1290,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 1.44,
+    "description": "双雷伏击 · 开火暴露",
+    "faction": "gale",
+    "factory": "Shipyard",
+    "height": 1.25,
+    "hp": 581,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Sub",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "幽梭潜艇",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 99,
+    "sea": true,
+    "seconds": 13,
+    "sight": 15.0,
+    "speed": 6.56,
+    "speed_bay": 7.478,
+    "speed_strait": 10.168,
+    "stars_xp": [
+      2581,
+      4515,
+      6450
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Torpedo",
+      "base_damage": 289,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 3.18,
+      "min_range": 0.0,
+      "range": 12.8,
+      "vs": {
+        "Air": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Torpedo",
+          "direct": 277
+        },
+        "Cloth": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "Torpedo",
+          "direct": 457
+        },
+        "Light": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "Torpedo",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.9
+  },
+  {
+    "ability": {
+      "aim": "enemy",
+      "blast": 4.9,
+      "cooldown": 0.0,
+      "hint": "每次满弹出击首发导弹附带一枚无伤害诱饵。F 选定 42 格内的可见陆地或水面敌人，有弹才可发动。撞击牺牲战机，威力 510 加每枚余弹 58，半径 4.9，有友伤。X 可中止。",
+      "name": "决死俯冲",
+      "reach": 42.0,
+      "timer": 7.0
+    },
+    "air": true,
+    "airfield_slot": true,
+    "amphibious": false,
+    "armor": "Air",
+    "class": "aircraft",
+    "cost": 895,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 3.1,
+    "description": "固定翼制空 · 可牺牲撞击",
+    "faction": "gale",
+    "factory": "Airfield",
+    "height": 1.1,
+    "hp": 383,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Interceptor",
+    "loss_xp": 214,
+    "magazine": 4,
+    "military": true,
+    "name": "雨燕截击机",
+    "power": 0,
+    "reload_seconds": 4.0,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 9,
+    "sight": 18.0,
+    "speed": 14.42,
+    "speed_bay": 15.574,
+    "speed_strait": 19.467,
+    "stars_xp": [
+      1791,
+      3133,
+      4475
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Missile",
+      "base_damage": 252,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 1.26,
+      "min_range": 0.0,
+      "range": 12.5,
+      "vs": {
+        "Air": {
+          "ammo": "Missile",
+          "direct": 270
+        },
+        "ArmoredAir": {
+          "ammo": "Missile",
+          "direct": 348
+        },
+        "Boat": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "Missile",
+          "direct": 0
+        }
+      }
+    },
+    "width": 3.6
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 20.0,
+      "hint": "7 秒内射速增加 70%，承伤增加 36%，可移动射击。直升机不占机位。",
+      "name": "猎杀航线",
+      "timer": 7.0
+    },
+    "air": true,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "ArmoredAir",
+    "class": "aircraft",
+    "cost": 1050,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 3.6,
+    "description": "反甲突击 · 易受防空集火",
+    "faction": "gale",
+    "factory": "Airfield",
+    "height": 1.65,
+    "hp": 516,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Gunship",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "蜻蜓攻击机",
+    "power": 0,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 11,
+    "sight": 15.0,
+    "speed": 9.81,
+    "speed_bay": 10.595,
+    "speed_strait": 13.244,
+    "stars_xp": [
+      2101,
+      3675,
+      5250
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "ATGM",
+      "base_damage": 144,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "ATGM",
+      "guns": 1,
+      "interval": 1.66,
+      "min_range": 0.0,
+      "range": 9.4,
+      "vs": {
+        "Air": {
+          "ammo": "ATGM",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "ATGM",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "ATGM",
+          "direct": 137
+        },
+        "Cloth": {
+          "ammo": "ATGM",
+          "direct": 46
+        },
+        "Concrete": {
+          "ammo": "ATGM",
+          "direct": 59
+        },
+        "Fort": {
+          "ammo": "ATGM",
+          "direct": 81
+        },
+        "Heavy": {
+          "ammo": "ATGM",
+          "direct": 225
+        },
+        "Hull": {
+          "ammo": "ATGM",
+          "direct": 75
+        },
+        "Light": {
+          "ammo": "ATGM",
+          "direct": 148
+        },
+        "Submerged": {
+          "ammo": "ATGM",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "ATGM",
+          "direct": 167
+        },
+        "Wall": {
+          "ammo": "ATGM",
+          "direct": 109
+        }
+      }
+    },
+    "width": 3.75
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 28.0,
+      "hint": "向 13 格内的地点投放 3 枚炸弹，沿航向纵深分布，落点相距 3.73 格。消耗整舱并自动返航，有友伤。",
+      "max_range": 13.0,
+      "min_range": 0.0,
+      "name": "贯穿轰炸",
+      "timer": 1.5
+    },
+    "air": true,
+    "airfield_slot": true,
+    "amphibious": false,
+    "armor": "ArmoredAir",
+    "class": "aircraft",
+    "cost": 1560,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 5.0,
+    "description": "纵深轰炸 · 投弹后返航",
+    "faction": "gale",
+    "factory": "Airfield",
+    "height": 1.25,
+    "hp": 595,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Bomber",
+    "loss_xp": 240,
+    "magazine": 1,
+    "military": true,
+    "name": "夜枭轰炸机",
+    "power": 0,
+    "reload_seconds": 6.0,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 15,
+    "sight": 14.0,
+    "speed": 10.85,
+    "speed_bay": 11.718,
+    "speed_strait": 14.648,
+    "stars_xp": [
+      3121,
+      5460,
+      7800
+    ],
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Bomb",
+      "base_damage": 501,
+      "blast": 3.73,
+      "blind_fire": false,
+      "ground": "Bomb",
+      "guns": 1,
+      "interval": 5.2,
+      "min_range": 0.0,
+      "range": 4.2,
+      "vs": {
+        "Air": {
+          "ammo": "Bomb",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Bomb",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Bomb",
+          "direct": 516
+        },
+        "Cloth": {
+          "ammo": "Bomb",
+          "direct": 746
+        },
+        "Concrete": {
+          "ammo": "Bomb",
+          "direct": 877
+        },
+        "Fort": {
+          "ammo": "Bomb",
+          "direct": 812
+        },
+        "Heavy": {
+          "ammo": "Bomb",
+          "direct": 431
+        },
+        "Hull": {
+          "ammo": "Bomb",
+          "direct": 421
+        },
+        "Light": {
+          "ammo": "Bomb",
+          "direct": 576
+        },
+        "Submerged": {
+          "ammo": "Bomb",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Bomb",
+          "direct": 371
+        },
+        "Wall": {
+          "ammo": "Bomb",
+          "direct": 782
+        }
+      }
+    },
+    "width": 4.2
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 25.0,
+      "hint": "封锁 16 格内敌方载具、舰艇、飞机、炮塔 2.5 秒，标记并暴露潜艇 8 秒。自身被标记 6 秒。",
+      "name": "同频暴露",
+      "timer": 4.0
+    },
+    "air": true,
+    "airfield_slot": true,
+    "amphibious": false,
+    "armor": "Air",
+    "class": "aircraft",
+    "cost": 980,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 3.95,
+    "description": "双向标记 · 撕开防空网",
+    "faction": "gale",
+    "factory": "Airfield",
+    "height": 1.55,
+    "hp": 375,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Seeker",
+    "loss_xp": 233,
+    "magazine": 0,
+    "military": true,
+    "name": "巡风反潜机",
+    "power": 0,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 10,
+    "sight": 20.0,
+    "speed": 11.48,
+    "speed_bay": 12.398,
+    "speed_strait": 15.498,
+    "stars_xp": [
+      1961,
+      3430,
+      4900
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Depth",
+      "base_damage": 169,
+      "blast": 3.32,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 1.73,
+      "min_range": 0.0,
+      "range": 10.5,
+      "vs": {
+        "Air": {
+          "ammo": "Depth",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Depth",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Depth",
+          "direct": 93
+        },
+        "Cloth": {
+          "ammo": "Depth",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "Depth",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "Depth",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "Depth",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "Depth",
+          "direct": 61
+        },
+        "Light": {
+          "ammo": "Depth",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "Depth",
+          "direct": 313
+        },
+        "Super": {
+          "ammo": "Depth",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "Depth",
+          "direct": 0
+        }
+      }
+    },
+    "width": 3.4
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "可在指挥部 42 格内的海面部署，为 10 格内的己方舰船提供维修。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Hull",
+    "class": "building",
+    "cost": 1160,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 6.0,
+    "description": "水面建造 · 造舰与维修",
+    "extends_land": 0.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 4.6,
+    "hp": 1755,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Shipyard",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "凌波船厂",
+    "placement": "water",
+    "power": -10,
+    "requires": [
+      "Refinery"
+    ],
+    "resist": 99,
+    "sea": true,
+    "seconds": 10,
+    "sight": 17.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 7.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "每座 5 个固定翼机位。截击机和轰炸机共用装填跑道，缺电暂停。直升机和运输机不占位。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Concrete",
+    "class": "building",
+    "cost": 1200,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 6.0,
+    "description": "固定翼机位 · 补给与维修",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 4.0,
+    "hp": 1655,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Airfield",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "天轨机场",
+    "placement": "land",
+    "power": -13,
+    "requires": [
+      "Refinery"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 11,
+    "sight": 15.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 7.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "自动发射防空导弹，优先拦截重型飞机。缺电时停止工作。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Fort",
+    "class": "building",
+    "cost": 690,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 3.0,
+    "description": "远程防空，无法攻击地面部队",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 4.0,
+    "hp": 828,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Sam",
+    "loss_xp": 84,
+    "magazine": 0,
+    "military": false,
+    "name": "落星防空塔",
+    "placement": "both",
+    "power": -7,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 7,
+    "sight": 19.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Missile",
+      "base_damage": 184,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 1.53,
+      "min_range": 0.0,
+      "range": 16.5,
+      "vs": {
+        "Air": {
+          "ammo": "Missile",
+          "direct": 197
+        },
+        "ArmoredAir": {
+          "ammo": "Missile",
+          "direct": 254
+        },
+        "Boat": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "Missile",
+          "direct": 0
+        }
+      }
+    },
+    "width": 3.0
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 3.0,
+      "hint": "8 格舱位，步兵占 1，普通车辆占 3，超重车占 6。成功卸载后部队获得 5 秒突击效果，移速增加 28%，射速增加 32%，承伤增加 36%。",
+      "name": "破滩突击",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Boat",
+    "class": "ship",
+    "cost": 690,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 2.6,
+    "description": "海运突击 · 上岸后强攻",
+    "faction": "gale",
+    "factory": "Shipyard",
+    "height": 2.1,
+    "hp": 889,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Lander",
+    "loss_xp": 169,
+    "magazine": 0,
+    "military": true,
+    "name": "白浪登陆艇",
+    "passenger_cost": {
+      "Barrage": 3,
+      "Bombard": 3,
+      "Engineer": 1,
+      "Flak": 3,
+      "Gun": 3,
+      "Hero": 1,
+      "Marksman": 1,
+      "Mechanic": 3,
+      "Medic": 1,
+      "Mortar": 1,
+      "Rifle": 1,
+      "Rocket": 1,
+      "Sapper": 1,
+      "Scout": 3,
+      "Siege": 6,
+      "Skyguard": 1,
+      "Tank": 3,
+      "Warden": 1
+    },
+    "power": 0,
+    "requires": [],
+    "resist": 99,
+    "sea": true,
+    "seconds": 9,
+    "sight": 14.0,
+    "speed": 6.83,
+    "speed_bay": 7.786,
+    "speed_strait": 10.586,
+    "stars_xp": [
+      1381,
+      2415,
+      3450
+    ],
+    "tier": 1,
+    "transport_capacity": 8,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 5.4
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 3.0,
+      "hint": "最多搭载 6 名步兵。卸载后部队获得 5 秒突击效果，移速增加 28%，射速增加 32%，承伤增加 36%。",
+      "name": "尖刀空降",
+      "timer": 0.0
+    },
+    "air": true,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "ArmoredAir",
+    "class": "aircraft",
+    "cost": 960,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 4.7,
+    "description": "空投强攻 · 补给线突袭",
+    "faction": "gale",
+    "factory": "Airfield",
+    "height": 2.1,
+    "hp": 605,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Lift",
+    "loss_xp": 229,
+    "magazine": 0,
+    "military": true,
+    "name": "云帆运输机",
+    "passenger_cost": {
+      "Engineer": 1,
+      "Hero": 1,
+      "Marksman": 1,
+      "Medic": 1,
+      "Mortar": 1,
+      "Rifle": 1,
+      "Rocket": 1,
+      "Sapper": 1,
+      "Skyguard": 1,
+      "Warden": 1
+    },
+    "power": 0,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 11,
+    "sight": 15.0,
+    "speed": 10.37,
+    "speed_bay": 11.2,
+    "speed_strait": 14.0,
+    "stars_xp": [
+      1921,
+      3360,
+      4800
+    ],
+    "tier": 1,
+    "transport_capacity": 6,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.9
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 18.0,
+      "hint": "9 秒内射程与视野增加 5 格。击杀目标后剩余装填时间缩短至最多 1.1 秒。",
+      "name": "连环猎杀",
+      "timer": 9.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Cloth",
+    "class": "infantry",
+    "cost": 520,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 0.78,
+    "description": "连杀狙击 · 收割残兵",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 1.54,
+    "hp": 93,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Marksman",
+    "loss_xp": 132,
+    "magazine": 0,
+    "military": true,
+    "name": "暮羽狙击手",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 1,
+    "sea": false,
+    "seconds": 6,
+    "sight": 18.0,
+    "speed": 4.87,
+    "speed_bay": 5.552,
+    "speed_strait": 7.792,
+    "stars_xp": [
+      1041,
+      1820,
+      2600
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Precision",
+      "base_damage": 198,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Precision",
+      "guns": 1,
+      "interval": 2.32,
+      "min_range": 0.0,
+      "range": 15.0,
+      "vs": {
+        "Air": {
+          "ammo": "Precision",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Precision",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Precision",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "Precision",
+          "direct": 248
+        },
+        "Concrete": {
+          "ammo": "Precision",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "Precision",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "Precision",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "Precision",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "Precision",
+          "direct": 26
+        },
+        "Submerged": {
+          "ammo": "Precision",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Precision",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "Precision",
+          "direct": 0
+        }
+      }
+    },
+    "width": 1.77
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 24.0,
+      "hint": "8 秒内同时抢修最多 3 辆伤车，并消耗自身耐久做额外修复、缩短受修单位装填。低于 25% 时停止强化，保留至少 20% 耐久。",
+      "name": "拆甲换火力",
+      "timer": 8.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": true,
+    "armor": "Light",
+    "assists": [
+      "Scout",
+      "Tank",
+      "Gun",
+      "Hauler",
+      "MCV",
+      "Flak",
+      "Mechanic",
+      "Siege",
+      "Barrage",
+      "Bombard"
+    ],
+    "class": "vehicle",
+    "cost": 780,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 2.0,
+    "description": "两栖支援 · 牺牲装甲抢修",
+    "faction": "gale",
+    "factory": "Factory",
+    "height": 2.15,
+    "hp": 408,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Mechanic",
+    "loss_xp": 189,
+    "magazine": 0,
+    "military": true,
+    "name": "萤石维修车",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 2,
+    "sea": false,
+    "seconds": 8,
+    "service_range": 7.0,
+    "sight": 13.0,
+    "speed": 6.45,
+    "speed_bay": 7.353,
+    "speed_strait": 10.32,
+    "stars_xp": [
+      1561,
+      2730,
+      3900
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 3.2
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 23.0,
+      "hint": "8 秒内射速提升 50%，移速提高 25%，承伤增加 30%。可边走边射，碾压等级 3。",
+      "name": "双炮过载",
+      "timer": 8.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Super",
+    "class": "vehicle",
+    "cost": 2320,
+    "crush": 3,
+    "crush_active": 3,
+    "depth": 2.9,
+    "description": "双炮超频 · 高风险突进",
+    "faction": "gale",
+    "factory": "Factory",
+    "height": 2.65,
+    "hp": 1510,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Siege",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "裂穹双炮坦克",
+    "power": 0,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 4,
+    "sea": false,
+    "seconds": 21,
+    "sight": 16.0,
+    "speed": 3.97,
+    "speed_bay": 4.526,
+    "speed_strait": 6.352,
+    "stars_xp": [
+      4641,
+      8120,
+      11600
+    ],
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Cannon",
+      "base_damage": 170,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Cannon",
+      "guns": 2,
+      "interval": 2.25,
+      "min_range": 0.0,
+      "range": 11.8,
+      "vs": {
+        "Air": {
+          "ammo": "Cannon",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Cannon",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Cannon",
+          "direct": 300
+        },
+        "Cloth": {
+          "ammo": "Cannon",
+          "direct": 92
+        },
+        "Concrete": {
+          "ammo": "Cannon",
+          "direct": 272
+        },
+        "Fort": {
+          "ammo": "Cannon",
+          "direct": 232
+        },
+        "Heavy": {
+          "ammo": "Cannon",
+          "direct": 360
+        },
+        "Hull": {
+          "ammo": "Cannon",
+          "direct": 228
+        },
+        "Light": {
+          "ammo": "Cannon",
+          "direct": 346
+        },
+        "Submerged": {
+          "ammo": "Cannon",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Cannon",
+          "direct": 292
+        },
+        "Wall": {
+          "ammo": "Cannon",
+          "direct": 368
+        }
+      }
+    },
+    "width": 4.5
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 27.0,
+      "hint": "指定 7 至 26 格内落点，横向排布 6 枚火箭，间距 2.17 格。有友伤。",
+      "max_range": 26.0,
+      "min_range": 7.0,
+      "name": "割裂弹幕",
+      "timer": 2.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Light",
+    "class": "vehicle",
+    "cost": 1540,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 2.3,
+    "description": "横向压制 · 切割阵线",
+    "faction": "gale",
+    "factory": "Factory",
+    "height": 2.65,
+    "hp": 394,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Barrage",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "繁星火箭车",
+    "power": 0,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 2,
+    "sea": false,
+    "seconds": 15,
+    "sight": 16.0,
+    "speed": 5.29,
+    "speed_bay": 6.031,
+    "speed_strait": 8.464,
+    "stars_xp": [
+      3081,
+      5390,
+      7700
+    ],
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Salvo",
+      "base_damage": 224,
+      "blast": 3.5,
+      "blind_fire": true,
+      "ground": "Salvo",
+      "guns": 1,
+      "interval": 2.77,
+      "min_range": 6.0,
+      "range": 19.0,
+      "vs": {
+        "Air": {
+          "ammo": "Salvo",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Salvo",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Salvo",
+          "direct": 208
+        },
+        "Cloth": {
+          "ammo": "Salvo",
+          "direct": 356
+        },
+        "Concrete": {
+          "ammo": "Salvo",
+          "direct": 318
+        },
+        "Fort": {
+          "ammo": "Salvo",
+          "direct": 307
+        },
+        "Heavy": {
+          "ammo": "Salvo",
+          "direct": 152
+        },
+        "Hull": {
+          "ammo": "Salvo",
+          "direct": 152
+        },
+        "Light": {
+          "ammo": "Salvo",
+          "direct": 240
+        },
+        "Submerged": {
+          "ammo": "Salvo",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Salvo",
+          "direct": 116
+        },
+        "Wall": {
+          "ammo": "Salvo",
+          "direct": 345
+        }
+      }
+    },
+    "width": 3.95
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 24.0,
+      "hint": "9 秒内同时抢修最多 3 艘受损舰艇，消耗舰体追加修复并缩短受修舰装填。低于 25% 停止强化，保留至少 20% 耐久。",
+      "name": "拆舰抢修",
+      "timer": 9.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Boat",
+    "assists": [
+      "Cutter",
+      "Frigate",
+      "Cruiser",
+      "Sub",
+      "Lander",
+      "Tender",
+      "Carrier"
+    ],
+    "class": "ship",
+    "cost": 990,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 1.95,
+    "description": "牺牲舰体 · 舰队强攻",
+    "faction": "gale",
+    "factory": "Shipyard",
+    "height": 2.15,
+    "hp": 648,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Tender",
+    "loss_xp": 235,
+    "magazine": 0,
+    "military": true,
+    "name": "流泉补给舰",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 99,
+    "sea": true,
+    "seconds": 10,
+    "service_range": 10.0,
+    "sight": 16.0,
+    "speed": 6.95,
+    "speed_bay": 7.923,
+    "speed_strait": 10.772,
+    "stars_xp": [
+      1981,
+      3465,
+      4950
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.7
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 30.0,
+      "hint": "4 架无人机集中攻击 6 至 40 格内的落点，距中心约 0.53 格。防空武器可拦截无人机。",
+      "max_range": 40.0,
+      "min_range": 6.0,
+      "name": "蜂群贯顶",
+      "timer": 2.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Hull",
+    "class": "ship",
+    "cost": 2980,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 3.2,
+    "description": "集中突防 · 点杀建筑",
+    "faction": "gale",
+    "factory": "Shipyard",
+    "height": 3.1,
+    "hp": 1620,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Carrier",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "风隼无人航母",
+    "power": 0,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 99,
+    "sea": true,
+    "seconds": 26,
+    "sight": 21.0,
+    "speed": 4.42,
+    "speed_bay": 5.039,
+    "speed_strait": 6.851,
+    "stars_xp": [
+      5961,
+      10430,
+      14900
+    ],
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Drone",
+      "base_damage": 335,
+      "blast": 3.65,
+      "blind_fire": false,
+      "ground": "Drone",
+      "guns": 1,
+      "interval": 4.35,
+      "min_range": 6.0,
+      "range": 32.0,
+      "vs": {
+        "Air": {
+          "ammo": "Drone",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Drone",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Drone",
+          "direct": 399
+        },
+        "Cloth": {
+          "ammo": "Drone",
+          "direct": 305
+        },
+        "Concrete": {
+          "ammo": "Drone",
+          "direct": 479
+        },
+        "Fort": {
+          "ammo": "Drone",
+          "direct": 436
+        },
+        "Heavy": {
+          "ammo": "Drone",
+          "direct": 409
+        },
+        "Hull": {
+          "ammo": "Drone",
+          "direct": 369
+        },
+        "Light": {
+          "ammo": "Drone",
+          "direct": 476
+        },
+        "Submerged": {
+          "ammo": "Drone",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Drone",
+          "direct": 308
+        },
+        "Wall": {
+          "ammo": "Drone",
+          "direct": 375
+        }
+      }
+    },
+    "width": 8.2
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 19.0,
+      "hint": "7 秒内速度提高 40%，射速增加 70%，承伤增加 36%。",
+      "name": "贴海强投",
+      "timer": 7.0
+    },
+    "air": true,
+    "airfield_slot": true,
+    "amphibious": false,
+    "armor": "Air",
+    "class": "aircraft",
+    "cost": 1210,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 4.8,
+    "description": "高风险反舰 · 低空突入",
+    "faction": "gale",
+    "factory": "Airfield",
+    "height": 1.6,
+    "hp": 444,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Mariner",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "矛隼鱼雷机",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 12,
+    "sight": 17.0,
+    "speed": 12.31,
+    "speed_bay": 13.295,
+    "speed_strait": 16.619,
+    "stars_xp": [
+      2421,
+      4235,
+      6050
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Torpedo",
+      "base_damage": 264,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 2.85,
+      "min_range": 0.0,
+      "range": 11.5,
+      "vs": {
+        "Air": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Torpedo",
+          "direct": 253
+        },
+        "Cloth": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "Torpedo",
+          "direct": 417
+        },
+        "Light": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Torpedo",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "Torpedo",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.4
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 32.0,
+      "hint": "扫描半径 25 格，持续 10 秒。跟随离指定点最近的非隐形敌方机动目标，预警机同时被标记，遭电磁封锁或击毁会中止追踪。",
+      "name": "追迹雷达",
+      "radius": 25.0,
+      "timer": 10.0
+    },
+    "air": true,
+    "airfield_slot": true,
+    "amphibious": false,
+    "armor": "Air",
+    "class": "aircraft",
+    "cost": 1240,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 5.2,
+    "description": "移动侦察 · 暴露自身",
+    "faction": "gale",
+    "factory": "Airfield",
+    "height": 2.15,
+    "hp": 468,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Sentinel",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "星环预警机",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 13,
+    "sight": 30.0,
+    "speed": 10.78,
+    "speed_bay": 11.642,
+    "speed_strait": 14.553,
+    "stars_xp": [
+      2481,
+      4340,
+      6200
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 4.4
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "需要精炼厂。部署完成后开放二级科技和凌云实验室。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Concrete",
+    "class": "building",
+    "cost": 2500,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 5.0,
+    "description": "二级科技 · 解锁支援、侦察与火炮",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 4.3,
+    "hp": 1320,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Academy",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "观星研究所",
+    "placement": "both",
+    "power": -10,
+    "requires": [
+      "Refinery"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 55,
+    "sight": 15.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 5.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "保有研究所并完成实验室，解锁英雄、磁暴兵、重型装备、航母、轰炸机与超级武器。",
+      "name": "维修建筑",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Concrete",
+    "class": "building",
+    "cost": 3200,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 5.0,
+    "description": "三级科技 · 解锁重型装备和超级武器",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 5.4,
+    "hp": 1550,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Lab",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "凌云实验室",
+    "placement": "both",
+    "power": -16,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 65,
+    "sight": 16.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 6.0
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 150.0,
+      "hint": "充能 150 秒，引导 6 秒。中心威力 2270、半径 7.6。随后 0.25 至 0.95 秒内 6 枚分弹沿半径 8.8 的圆周落下，各威力 840、半径 7.2。建筑按最近落点结算。",
+      "name": "天火星落",
+      "radius": 16.0,
+      "timer": 0.0,
+      "warning": 6.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Fort",
+    "class": "building",
+    "cost": 4200,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 7.0,
+    "description": "中心贯穿 · 分弹封路",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 6.15,
+    "hp": 1770,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Orbital",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "天火分弹井",
+    "placement": "both",
+    "power": -40,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 32,
+    "sight": 19.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 7.0
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 100.0,
+      "hint": "充能 100 秒，引导 4 秒。24 格内敌军机械和建筑封锁 9 秒。范围内己方作战部队突击 9 秒，提速 28%，射速增加 32%，承伤增加 36%。",
+      "name": "风眼狂潮",
+      "radius": 24.0,
+      "timer": 0.0,
+      "warning": 4.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Fort",
+    "class": "building",
+    "cost": 2950,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 6.0,
+    "description": "范围封锁 · 友军强攻",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 6.0,
+    "hp": 1410,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Pulse",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "风眼脉冲塔",
+    "placement": "both",
+    "power": -28,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 25,
+    "sight": 18.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 6.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 22.0,
+      "hint": "为 6 格内其他己方步兵恢复 16 点并解除减速。突击持续 6 秒，移速增加 28%，射速增加 32%，承伤增加 36%。",
+      "name": "突击针剂",
+      "timer": 1.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Cloth",
+    "assists": [
+      "Rifle",
+      "Rocket",
+      "Marksman",
+      "Medic",
+      "Engineer",
+      "Skyguard",
+      "Sapper",
+      "Mortar",
+      "Warden",
+      "Hero"
+    ],
+    "class": "infantry",
+    "cost": 250,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 0.84,
+    "description": "疾行支援 · 带伤突击",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 1.73,
+    "hp": 90,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Medic",
+    "loss_xp": 73,
+    "magazine": 0,
+    "military": true,
+    "name": "青露医疗兵",
+    "power": 0,
+    "requires": [],
+    "resist": 1,
+    "sea": false,
+    "seconds": 4,
+    "service_range": 6.0,
+    "sight": 13.0,
+    "speed": 5.05,
+    "speed_bay": 5.757,
+    "speed_strait": 8.08,
+    "stars_xp": [
+      501,
+      875,
+      1250
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 1.36
+  },
+  {
+    "ability": {
+      "aim": "structure",
+      "cooldown": 0.0,
+      "hint": "可游泳。用 4 秒接管敌方或中立设施，或用 2 秒恢复己方建筑 35% 耐久。夺取敌方建筑还能扫描 16 格范围 7 秒。",
+      "name": "窃取情报",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": true,
+    "armor": "Cloth",
+    "class": "infantry",
+    "cost": 490,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 0.84,
+    "description": "两栖 · 接管后共享情报",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 1.75,
+    "hp": 81,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Engineer",
+    "loss_xp": 125,
+    "magazine": 0,
+    "military": true,
+    "name": "锁羽工程师",
+    "power": 0,
+    "requires": [],
+    "resist": 1,
+    "sea": false,
+    "seconds": 6,
+    "sight": 13.0,
+    "speed": 4.85,
+    "speed_bay": 5.529,
+    "speed_strait": 7.76,
+    "stars_xp": [
+      981,
+      1715,
+      2450
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 1.39
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 19.0,
+      "hint": "8 秒内射程增加 4 格，双弹齐发，可在移动中射击，移速增加 28%，承伤增加 36%。",
+      "name": "追空急行",
+      "timer": 8.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Cloth",
+    "class": "infantry",
+    "cost": 300,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 1.05,
+    "description": "随队防空 · 机动双射",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 2.11,
+    "hp": 91,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Skyguard",
+    "loss_xp": 84,
+    "magazine": 0,
+    "military": true,
+    "name": "长翎防空兵",
+    "power": 0,
+    "requires": [],
+    "resist": 1,
+    "sea": false,
+    "seconds": 5,
+    "sight": 16.0,
+    "speed": 4.25,
+    "speed_bay": 4.845,
+    "speed_strait": 6.8,
+    "stars_xp": [
+      601,
+      1050,
+      1500
+    ],
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Missile",
+      "base_damage": 104,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 2.05,
+      "min_range": 0.0,
+      "range": 11.5,
+      "vs": {
+        "Air": {
+          "ammo": "Missile",
+          "direct": 111
+        },
+        "ArmoredAir": {
+          "ammo": "Missile",
+          "direct": 144
+        },
+        "Boat": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Missile",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "Missile",
+          "direct": 0
+        }
+      }
+    },
+    "width": 1.55
+  },
+  {
+    "ability": {
+      "aim": "enemy",
+      "blast": 3.8,
+      "cooldown": 0.0,
+      "hint": "锁定 24 格内可见陆地敌军，移速变为 2.12 倍。接触或被碾压时爆炸，威力 420，半径 3.8，友伤减半。X 中止冲锋，其他攻击致死不会引爆。",
+      "name": "殉爆冲锋",
+      "reach": 24.0,
+      "timer": 1.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Cloth",
+    "class": "infantry",
+    "cost": 350,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 0.86,
+    "description": "反碾压 · 近身自爆",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 1.75,
+    "hp": 107,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Sapper",
+    "loss_xp": 95,
+    "magazine": 0,
+    "military": true,
+    "name": "星砂突击兵",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 1,
+    "sea": false,
+    "seconds": 5,
+    "sight": 14.0,
+    "speed": 4.91,
+    "speed_bay": 5.597,
+    "speed_strait": 7.856,
+    "stars_xp": [
+      701,
+      1225,
+      1750
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Auto",
+      "base_damage": 21,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Auto",
+      "guns": 1,
+      "interval": 0.45,
+      "min_range": 0.0,
+      "range": 6.1,
+      "vs": {
+        "Air": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Auto",
+          "direct": 12
+        },
+        "Cloth": {
+          "ammo": "Auto",
+          "direct": 28
+        },
+        "Concrete": {
+          "ammo": "Auto",
+          "direct": 6
+        },
+        "Fort": {
+          "ammo": "Auto",
+          "direct": 4
+        },
+        "Heavy": {
+          "ammo": "Auto",
+          "direct": 5
+        },
+        "Hull": {
+          "ammo": "Auto",
+          "direct": 3
+        },
+        "Light": {
+          "ammo": "Auto",
+          "direct": 21
+        },
+        "Submerged": {
+          "ammo": "Auto",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Auto",
+          "direct": 3
+        },
+        "Wall": {
+          "ammo": "Auto",
+          "direct": 0
+        }
+      }
+    },
+    "width": 1.42
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 26.0,
+      "hint": "指定 4 至 20 格内地点，半径 4.25 格燃烧 6.4 秒，约每 0.85 秒造成 36 基础榴弹伤害，有友伤。",
+      "max_range": 20.0,
+      "min_range": 4.0,
+      "name": "焚道弹",
+      "timer": 1.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Cloth",
+    "class": "infantry",
+    "cost": 460,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 0.99,
+    "description": "燃烧封路 · 持续友伤",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 1.74,
+    "hp": 91,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Mortar",
+    "loss_xp": 119,
+    "magazine": 0,
+    "military": true,
+    "name": "短翅迫击炮兵",
+    "power": 0,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 1,
+    "sea": false,
+    "seconds": 6,
+    "sight": 15.0,
+    "speed": 3.91,
+    "speed_bay": 4.457,
+    "speed_strait": 6.256,
+    "stars_xp": [
+      921,
+      1610,
+      2300
+    ],
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "HE",
+      "base_damage": 105,
+      "blast": 2.9,
+      "blind_fire": true,
+      "ground": "HE",
+      "guns": 1,
+      "interval": 2.92,
+      "min_range": 4.0,
+      "range": 15.5,
+      "vs": {
+        "Air": {
+          "ammo": "HE",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "HE",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "HE",
+          "direct": 86
+        },
+        "Cloth": {
+          "ammo": "HE",
+          "direct": 159
+        },
+        "Concrete": {
+          "ammo": "HE",
+          "direct": 161
+        },
+        "Fort": {
+          "ammo": "HE",
+          "direct": 147
+        },
+        "Heavy": {
+          "ammo": "HE",
+          "direct": 57
+        },
+        "Hull": {
+          "ammo": "HE",
+          "direct": 55
+        },
+        "Light": {
+          "ammo": "HE",
+          "direct": 89
+        },
+        "Submerged": {
+          "ammo": "HE",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "HE",
+          "direct": 47
+        },
+        "Wall": {
+          "ammo": "HE",
+          "direct": 176
+        }
+      }
+    },
+    "width": 1.35
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 22.0,
+      "hint": "消耗最大生命的 24%（至少保留 1 点），打击 7 格内敌方车辆与炮塔，电弧威力 164，封锁 1.7 秒。",
+      "name": "血祭电弧",
+      "timer": 1.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Cloth",
+    "class": "infantry",
+    "cost": 660,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 1.04,
+    "description": "自损放电 · 群体反甲",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 1.9,
+    "hp": 139,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Warden",
+    "loss_xp": 163,
+    "magazine": 0,
+    "military": true,
+    "name": "惊蛰磁暴兵",
+    "power": 0,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 1,
+    "sea": false,
+    "seconds": 8,
+    "sight": 14.0,
+    "speed": 4.54,
+    "speed_bay": 5.176,
+    "speed_strait": 7.264,
+    "stars_xp": [
+      1321,
+      2310,
+      3300
+    ],
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Arc",
+      "base_damage": 132,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 1.52,
+      "min_range": 0.0,
+      "range": 7.7,
+      "vs": {
+        "Air": {
+          "ammo": "Arc",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Arc",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Arc",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "Arc",
+          "direct": 59
+        },
+        "Concrete": {
+          "ammo": "Arc",
+          "direct": 69
+        },
+        "Fort": {
+          "ammo": "Arc",
+          "direct": 112
+        },
+        "Heavy": {
+          "ammo": "Arc",
+          "direct": 187
+        },
+        "Hull": {
+          "ammo": "Arc",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "Arc",
+          "direct": 169
+        },
+        "Submerged": {
+          "ammo": "Arc",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Arc",
+          "direct": 148
+        },
+        "Wall": {
+          "ammo": "Arc",
+          "direct": 34
+        }
+      }
+    },
+    "width": 1.62
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 18.0,
+      "hint": "选择 2 至 12 格内可见空地。闪至落点，沿途 2 格内切断护盾与列阵，造成 360 基础伤害并标记 5 秒。未被切中的护盾源仍可恢复覆盖。",
+      "max_range": 12.0,
+      "min_range": 2.0,
+      "name": "折光突袭",
+      "timer": 1.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": true,
+    "armor": "Cloth",
+    "class": "infantry",
+    "cost": 2200,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 1.51,
+    "description": "唯一英雄 · 离子步枪与突袭",
+    "faction": "gale",
+    "factory": "Barracks",
+    "height": 2.2,
+    "hp": 710,
+    "infantry": true,
+    "keeps_in_play": false,
+    "kind": "Hero",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "流萤 · 逐光者",
+    "power": 0,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 4,
+    "sea": false,
+    "seconds": 20,
+    "sight": 19.0,
+    "speed": 6.65,
+    "speed_bay": 7.581,
+    "speed_strait": 10.64,
+    "stars_xp": [
+      4401,
+      7700,
+      11000
+    ],
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Ion",
+      "base_damage": 128,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Ion",
+      "guns": 1,
+      "interval": 0.59,
+      "min_range": 0.0,
+      "range": 9.6,
+      "vs": {
+        "Air": {
+          "ammo": "Ion",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Ion",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Ion",
+          "direct": 87
+        },
+        "Cloth": {
+          "ammo": "Ion",
+          "direct": 160
+        },
+        "Concrete": {
+          "ammo": "Ion",
+          "direct": 82
+        },
+        "Fort": {
+          "ammo": "Ion",
+          "direct": 74
+        },
+        "Heavy": {
+          "ammo": "Ion",
+          "direct": 111
+        },
+        "Hull": {
+          "ammo": "Ion",
+          "direct": 68
+        },
+        "Light": {
+          "ammo": "Ion",
+          "direct": 148
+        },
+        "Submerged": {
+          "ammo": "Ion",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Ion",
+          "direct": 95
+        },
+        "Wall": {
+          "ammo": "Ion",
+          "direct": 77
+        }
+      }
+    },
+    "width": 1.72
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "预制后左键拖动连建，每段 50。阻挡地面和水面通行，免疫步枪、机炮与狙击弹。",
+      "name": "维修围墙",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Wall",
+    "class": "building",
+    "cost": 50,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 2.0,
+    "description": "封路 · 可被炮弹轰开",
+    "extends_land": 0.0,
+    "extends_water": 0.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 1.8,
+    "hp": 448,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Wall",
+    "loss_xp": 0,
+    "magazine": 0,
+    "military": false,
+    "name": "折翼围墙",
+    "placement": "both",
+    "power": 0,
+    "requires": [],
+    "resist": 99,
+    "sea": false,
+    "seconds": 1,
+    "sight": 3.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 1,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "None",
+      "base_damage": 0,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "None",
+      "guns": 1,
+      "interval": 0.0,
+      "min_range": 0.0,
+      "range": 0.0,
+      "vs": {
+        "Air": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Cloth": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Concrete": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Fort": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Heavy": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Hull": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Light": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Submerged": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "None",
+          "direct": 0
+        },
+        "Wall": {
+          "ammo": "None",
+          "direct": 0
+        }
+      }
+    },
+    "width": 2.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "双联穿甲炮同时发射，封锁 17 格内的陆海目标。耗电 18，缺电停火。",
+      "name": "维修炮台",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Fort",
+    "class": "building",
+    "cost": 1380,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 4.0,
+    "description": "双管反装甲 · 水陆部署",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 4.3,
+    "hp": 1580,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Bastion",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "双隼联装炮台",
+    "placement": "both",
+    "power": -18,
+    "requires": [
+      "Academy"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 12,
+    "sight": 20.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 2,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Cannon",
+      "base_damage": 172,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Cannon",
+      "guns": 2,
+      "interval": 1.74,
+      "min_range": 0.0,
+      "range": 17.0,
+      "vs": {
+        "Air": {
+          "ammo": "Cannon",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Cannon",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Cannon",
+          "direct": 302
+        },
+        "Cloth": {
+          "ammo": "Cannon",
+          "direct": 92
+        },
+        "Concrete": {
+          "ammo": "Cannon",
+          "direct": 276
+        },
+        "Fort": {
+          "ammo": "Cannon",
+          "direct": 234
+        },
+        "Heavy": {
+          "ammo": "Cannon",
+          "direct": 364
+        },
+        "Hull": {
+          "ammo": "Cannon",
+          "direct": 230
+        },
+        "Light": {
+          "ammo": "Cannon",
+          "direct": 350
+        },
+        "Submerged": {
+          "ammo": "Cannon",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Cannon",
+          "direct": 296
+        },
+        "Wall": {
+          "ammo": "Cannon",
+          "direct": 372
+        }
+      }
+    },
+    "width": 4.0
+  },
+  {
+    "ability": {
+      "aim": "self",
+      "cooldown": 0.0,
+      "hint": "重型磁轨炮覆盖 26 格，适合封锁长通道。耗电 38，缺电停火，需防空掩护。",
+      "name": "维修要塞",
+      "timer": 0.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Fort",
+    "class": "building",
+    "cost": 2790,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 5.0,
+    "description": "远程重炮 · 水陆部署",
+    "extends_land": 18.0,
+    "extends_water": 18.0,
+    "faction": "gale",
+    "factory": "Base",
+    "height": 5.7,
+    "hp": 2530,
+    "infantry": false,
+    "keeps_in_play": true,
+    "kind": "Citadel",
+    "loss_xp": 120,
+    "magazine": 0,
+    "military": false,
+    "name": "天钺磁轨要塞",
+    "placement": "both",
+    "power": -38,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 99,
+    "sea": false,
+    "seconds": 21,
+    "sight": 28.0,
+    "speed": 0.0,
+    "speed_bay": 0.0,
+    "speed_strait": 0.0,
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "Rail",
+      "base_damage": 530,
+      "blast": 0.0,
+      "blind_fire": false,
+      "ground": "Rail",
+      "guns": 1,
+      "interval": 2.08,
+      "min_range": 0.0,
+      "range": 26.0,
+      "vs": {
+        "Air": {
+          "ammo": "Rail",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "Rail",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "Rail",
+          "direct": 419
+        },
+        "Cloth": {
+          "ammo": "Rail",
+          "direct": 482
+        },
+        "Concrete": {
+          "ammo": "Rail",
+          "direct": 408
+        },
+        "Fort": {
+          "ammo": "Rail",
+          "direct": 392
+        },
+        "Heavy": {
+          "ammo": "Rail",
+          "direct": 631
+        },
+        "Hull": {
+          "ammo": "Rail",
+          "direct": 350
+        },
+        "Light": {
+          "ammo": "Rail",
+          "direct": 647
+        },
+        "Submerged": {
+          "ammo": "Rail",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "Rail",
+          "direct": 541
+        },
+        "Wall": {
+          "ammo": "Rail",
+          "direct": 578
+        }
+      }
+    },
+    "width": 5.0
+  },
+  {
+    "ability": {
+      "aim": "point",
+      "cooldown": 32.0,
+      "hint": "指定 10 至 50 格内的区域。3 发重型榴弹沿瞄准方向推进，每发间隔 4.35 格，落点半径 4.65，有友伤。",
+      "max_range": 50.0,
+      "min_range": 10.0,
+      "name": "纵深破城",
+      "timer": 2.0
+    },
+    "air": false,
+    "airfield_slot": false,
+    "amphibious": false,
+    "armor": "Light",
+    "class": "vehicle",
+    "cost": 2090,
+    "crush": 0,
+    "crush_active": 0,
+    "depth": 2.65,
+    "description": "逐段炮击 · 攻城破墙",
+    "faction": "gale",
+    "factory": "Factory",
+    "height": 3.2,
+    "hp": 265,
+    "infantry": false,
+    "keeps_in_play": false,
+    "kind": "Bombard",
+    "loss_xp": 240,
+    "magazine": 0,
+    "military": true,
+    "name": "远岚攻城炮",
+    "power": 0,
+    "requires": [
+      "Academy",
+      "Lab"
+    ],
+    "resist": 2,
+    "sea": false,
+    "seconds": 19,
+    "sight": 15.0,
+    "speed": 3.63,
+    "speed_bay": 4.138,
+    "speed_strait": 5.808,
+    "stars_xp": [
+      4181,
+      7315,
+      10450
+    ],
+    "tier": 3,
+    "transport_capacity": 0,
+    "weapon": {
+      "ammo": "HE",
+      "base_damage": 406,
+      "blast": 4.65,
+      "blind_fire": true,
+      "ground": "HE",
+      "guns": 1,
+      "interval": 5.65,
+      "min_range": 10.0,
+      "range": 46.0,
+      "vs": {
+        "Air": {
+          "ammo": "HE",
+          "direct": 0
+        },
+        "ArmoredAir": {
+          "ammo": "HE",
+          "direct": 0
+        },
+        "Boat": {
+          "ammo": "HE",
+          "direct": 333
+        },
+        "Cloth": {
+          "ammo": "HE",
+          "direct": 613
+        },
+        "Concrete": {
+          "ammo": "HE",
+          "direct": 621
+        },
+        "Fort": {
+          "ammo": "HE",
+          "direct": 568
+        },
+        "Heavy": {
+          "ammo": "HE",
+          "direct": 219
+        },
+        "Hull": {
+          "ammo": "HE",
+          "direct": 211
+        },
+        "Light": {
+          "ammo": "HE",
+          "direct": 345
+        },
+        "Submerged": {
+          "ammo": "HE",
+          "direct": 0
+        },
+        "Super": {
+          "ammo": "HE",
+          "direct": 183
+        },
+        "Wall": {
+          "ammo": "HE",
+          "direct": 682
+        }
+      }
+    },
+    "width": 4.9
+  }
+]

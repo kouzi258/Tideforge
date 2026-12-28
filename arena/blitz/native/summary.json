@@ -1,0 +1,38 @@
+{
+  "frames": 69396,
+  "games": 16,
+  "limit_seconds": 900,
+  "order": [
+    "win",
+    "draw",
+    "loss"
+  ],
+  "records": {
+    "Breaker": {
+      "native": {
+        "hard": [
+          3,
+          0,
+          1
+        ],
+        "impossible_full": [
+          3,
+          0,
+          1
+        ],
+        "practice": [
+          4,
+          0,
+          0
+        ],
+        "standard": [
+          3,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "ticks_per_decision": 20,
+  "version": "0.11.5"
+}

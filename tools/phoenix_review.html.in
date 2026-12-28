@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>归潮 · 双线复盘 / 铸潮 0.11.7</title>
+<style>
+:root{color-scheme:dark;--card:#121f29;--line:#30444e;--dim:#9db4be;--ice:#68e3ce;--enemy:#ff9274;--sand:#ffd388;--light:#eef6f6}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Microsoft Yahei UI","PingFang SC",Arial,sans-serif;color:var(--light);background:#0a141d} button,select{font:inherit;cursor:pointer;border:1px solid #435765;color:#e9f5f5;background:#152632;border-radius:5px;padding:6px 12px;transition:background .15s}button:hover,select:hover{background:#254253} button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sand);outline-offset:3px}a{color:var(--ice);text-decoration:underline;text-underline-offset:4px}a:hover{color:#fff}b,output,.num{font-variant-numeric:tabular-nums}h1,h2,p{margin:0}main{max-width:1500px;margin:auto;padding:0 3.1% 56px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:18px 0 16px}.brand{display:flex;align-items:center;gap:14px}.brand svg{width:42px;height:42px;color:var(--ice)}h1{font-size:24px;line-height:1.3;letter-spacing:.08em}small,.dim{color:var(--dim)}small{font-size:12px;letter-spacing:.06em}header a{font-size:14px}.summ{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0;gap:18px}.stat{border-left:2px solid var(--line);padding-left:16px;display:flex;align-items:center;gap:15px}.stat:first-child{border-color:var(--ice)}.stat b{font-size:30px;font-family:Consolas,monospace;letter-spacing:-.06em;white-space:nowrap}.stat span{font-size:13px;color:var(--dim);line-height:1.5}.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:22px}.eyebrow{font-size:12px;letter-spacing:.17em;font-weight:600;color:var(--ice)}aside{padding:12px 0}.scenes{display:grid;gap:6px;margin-top:14px}.scenes button{border:0;background:transparent;padding:11px 9px 11px 11px;text-align:left;display:flex;gap:10px;align-items:flex-start;border-left:3px solid transparent;border-radius:0 5px 5px 0}.scenes button[aria-pressed=true]{background:#173a40;border-color:var(--ice)}.scenes button:hover{background:#1b313d}.scenes button span{font-size:15px;font-weight:600}.scenes button small{display:block;font-weight:400;margin-top:3px}.scenes i{font:normal 15px/1.65 Consolas,monospace;color:var(--dim)}.scenes [aria-pressed=true] i{color:var(--ice)}article{border:1px solid var(--line);background:var(--card);border-radius:9px;overflow:hidden}.brief{padding:17px 21px 15px;min-height:123px}.brief p{color:#c9d9df;max-width:78em;font-size:14px;line-height:1.75}h2{font-size:22px;line-height:1.5;letter-spacing:.02em;margin:0 0 6px}#over{color:var(--sand);font:normal 13px Consolas,monospace;letter-spacing:.03em}.head,.head div{display:flex;align-items:center;justify-content:space-between;gap:12px}.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);background:var(--line);gap:1px}.screen{min-width:0;background:#0d1a23}.screen>.head{padding:9px 15px;gap:6px;font-size:14px}.head a{font-size:12px}.result{color:var(--sand);font-size:12px}canvas{display:block;width:100%;height:auto;touch-action:pan-y}.note{display:flex;gap:8px;align-items:center;font-size:12px;padding:8px 14px;color:var(--dim);white-space:nowrap;overflow:hidden}.note strong{color:#e7f1f2}.meter{display:grid;grid-template-columns:repeat(4,1fr);margin:0 14px;gap:7px;border-top:1px solid #283c47;padding:9px 0}.meter div{font-size:12px;color:var(--dim)}.meter b{font:600 19px/1.2 Consolas,monospace;display:block;color:var(--light);margin:4px 0 0}.controls{padding:15px 20px 12px;border-top:1px solid var(--line)}.tools,.tools>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tools{justify-content:space-between}.tools button,.tools select{font-size:14px}.tools #play{background:var(--ice);min-width:72px;color:#102529;font-weight:bold;border-color:transparent}.tools #play:hover{background:#91fce7}.tools #time{font:16px Consolas,monospace;margin-left:7px}.tools #jump{color:var(--sand)}#timebar{width:100%;margin:2px 0 8px;accent-color:var(--ice);cursor:pointer}.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:12px;color:#b9cbd2;margin-top:12px}.legend b{color:var(--ice)}.legend b.red{color:var(--enemy)}.legend .gold{color:var(--sand)}#timeline{height:50px;width:100%;cursor:crosshair}section.overview{margin-top:30px;display:grid;grid-template-columns:1.35fr 1fr;gap:32px;border-top:1px solid var(--line);padding-top:24px}.overview h2{font-size:20px}.overview p{color:#bfd0d7;font-size:14px;margin:0 0 14px}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}td,th{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right;font-variant-numeric:tabular-nums}th{color:var(--dim);font-weight:400}td:first-child,th:first-child{text-align:left}td:nth-child(2){color:var(--ice)}td:last-child{color:var(--enemy)}.fine{font-size:13px;color:var(--dim);margin-top:16px}.desktop{display:block}.key{font:13px Consolas,monospace;color:var(--dim)}
+@media(max-width:1160px){main{padding-inline:2.1%}.layout{grid-template-columns:186px minmax(0,1fr);gap:12px}.stat{gap:10px;padding-left:10px}.stat b{font-size:26px}.stat span{font-size:12px}.scenes button{padding-left:4px;gap:6px}.scenes button span{font-size:14px}.brief{padding:14px;min-height:0}.head a{font-size:11px}.screen>.head,.controls{padding-inline:12px}}
+@media(max-width:970px){.layout{display:block}.scenes{display:flex;overflow:auto;margin:0 0 5px;padding-bottom:7px}.scenes button{flex:0 0 auto;padding:8px 12px}.desktop{display:none}aside{padding:0}.summ{gap:6px}.stat{display:block}.stat span{display:block}.stat br{display:none}section.overview{grid-template-columns:1fr}.screen>.head{font-size:13px}.legend{gap:8px}}
+@media(max-width:690px){.screens{grid-template-columns:1fr}main{padding-inline:12px}h1{font-size:18px}.brand svg{width:28px;height:28px}.brand{gap:8px}.brand small{font-size:10px}header a{font-size:12px}.summ{grid-template-columns:repeat(2,1fr);padding:12px 0;gap:9px}.stat{display:flex}.stat b{font-size:21px}.tools>div{gap:5px}.tools button,.tools select{padding:5px 8px;font-size:13px}.tools #time{font-size:13px}.head h2{font-size:18px}.brief p{font-size:13px}.controls{padding:12px}.legend{font-size:11px}.stat span{font-size:11px}#over{display:none}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 9L23 3 43 9 39 32 24 44 9 32Z"/><path d="M10 23L23 13 37 23 24 20Z" fill="currentColor"/><path d="M13 28L24 25 35 28M17 33L24 31 31 33"/></svg><div><h1>归潮 · 双线复盘</h1><small>铸潮　/　战术研究　 0.11.7</small></div></div><a href="results.csv" download>完整成绩表 ↓</a></header>
+<div class="summ"><div class="stat"><b>34 / 49</b><span>归潮快反<br>逆风胜局</span></div><div class="stat"><b>35 / 49</b><span>归潮同频<br>逆风胜局</span></div><div class="stat"><b>25 / 49</b><span>旧版破阵<br>逆风胜局</span></div><div class="stat"><b>16 / 16</b><span>标准经济<br>对不放水 AI</span></div></div>
+<div class="layout"><aside><div class="desktop eyebrow">战例目录　/　09</div><nav class="scenes" aria-label="选择战例"></nav>
+<p class="fine desktop">前七组对照在接手前逐帧一致。可先跳到转折点，向前回看 10 秒，再同步播放。</p></aside>
+<article><div class="brief"><div class="head"><h2 id="title">准备读取战例</h2><span id="over"></span></div><p id="desc">本地文件，无需联网。</p></div>
+<div class="screens" id="screens"></div><div class="controls">
+<canvas id="timeline" aria-label="两场对局的指标变化"></canvas>
+<input type="range" min="0" max="900" step=".05" id="timebar" value="0" aria-label="同步调整回放进度">
+<div class="tools"><div><button id="play">播放</button><button id="back">−10 秒</button><button id="next">+10 秒</button>
+<select id="speed" aria-label="播放速度"><option value="0.5">0.5 倍</option><option value="1">1 倍</option><option value="2">2 倍</option><option selected value="4">4 倍</option><option value="8">8 倍</option><option value="16">16 倍</option></select>
+<output id="time"></output></div><div><select id="field" aria-label="图表指标"><option value="0">累计收入</option><option value="1">现金</option><option value="2">击杀</option><option value="3">损失</option></select>
+<button id="take">接手时刻</button><button id="jump">转折点</button></div></div>
+<div class="legend"><b>● 观察方</b><b class="red">● 对手</b><span>■ 建筑　◆ 载具　▲ 飞机　• 步兵</span><span class="gold">◇ 矿点</span><span>曲线按左右两局分为实线和虚线</span></div></div></article></div>
+<section class="overview"><div><h2>全样本成绩</h2><p>按胜、平、负分别统计，超时计平局。对照组会复用相同开局，请勿把各行相加当作独立场次。</p>
+<table><thead><tr><th>测试与策略</th><th>胜</th><th>平</th><th>负</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div><h2>如何读这组对照</h2>
+<p>先冻结策略，在断潮湾用岚翼、双岬海峡用海堤生成 144 局。第 60 至 240 秒，累计收入差至少 1,000 且落后 25%，或按剩余生命折算的部队价值差至少 1,200 且落后 40%，连续 30 秒后才允许接手。筛得 49 个不同局面，原开局脚本接着打赢了 7 局。</p>
+<p>接手后对手仍每秒决策一次。归潮快反每 0.1 秒接收一次观测，主计划每 0.5 秒执行。两条分支的出售开关对照中，19 局实际出售，其中两局由负转胜，两局由胜转负，还有一局由胜转平。不能据此声称出售普遍提高胜率。</p>
+<p>地图每秒从全局录像采样一次，单位只用符号示意。决策时双方各自受迷雾限制。鼠标移到图标上查看单位和生命值。单击分支标题右侧的录像链接可取得原始文件，游戏主菜单按 O 打开。精确操作、技能和弹道以每秒 20 帧的游戏回放为准。</p>
+<p>内置 AI 使用固定开局。「全力」和「开局强攻」各 8 种配置，部分对局进程相同。满编决战单列。选录只含脚本比赛，不含玩家录像。</p></div></section>
+</main><script>
+const data=/*DATA*/;
+
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const fields=['累计收入','现金','击杀','损失'];
+let book,game=[],item,index=-1,now=0,total=0,running=false,prev,charts=[],requested=0;
+const labels={bay:'断潮湾',strait:'双岬海峡',seawall:'海堤',gale:'岚翼',win:'胜',loss:'负',draw:'平'};
+const colors=['#68e3ce','#ff9274','#92a5ae'];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fmt=n=>Math.round(n).toLocaleString('zh-CN');
+const sec=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+async function decode(s){
+ const raw=Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return JSON.parse(await new Response(stream).text());
+}
+const tile={L:'#273f41',b:'#5d5944',W:'#112a40',s:'#1c4156',a:'#274d51','#':'#111f29'};
+function renderBase(g){
+ const m=book[g.map],c=document.createElement('canvas');
+ c.width=900;c.height=510;
+ const x=c.getContext('2d'),scale=Math.min(c.width/m.width,c.height/m.height);
+ const point=(coord,axis=0)=>(axis?c.height/2:c.width/2)+coord*scale;
+ const terrain=document.createElement('canvas');terrain.width=m.width;terrain.height=m.height;
+ const b=terrain.getContext('2d');
+ m.terrain.forEach((row,z)=>{for(let i=0;i<m.width;i++){
+    b.fillStyle=tile[row[i]]||'#2c4850';b.fillRect(i,z,1,1);
+ }});
+ x.fillStyle='#0e202e';x.fillRect(0,0,900,510);
+ x.imageSmoothingEnabled=false;
+ x.drawImage(terrain,point(m.origin[0]-.5),point(m.origin[1]-.5,1),m.width*scale,m.height*scale);
+ x.strokeStyle='#b1e4d412';x.lineWidth=.85;
+ for(let j=0;j<2;j++)for(let off=-9;off<10;off++){
+    let p=point(off*(g.map==='bay'?10:40),j);
+    x.beginPath();x.moveTo(j?0:p,j?p:0);x.lineTo(j?900:p,j?p:510);x.stroke();
+ }
+ m.mines.forEach(([a,b])=>{
+    x.save();x.translate(point(a),point(b,1));x.rotate(.785);x.strokeStyle='#ffd388';x.fillStyle='#4e472e';
+    x.lineWidth=2;x.fillRect(-6,-6,12,12);x.strokeRect(-6,-6,12,12);x.restore();
+ });
+ return {canvas:c,point:point,scale:scale};
+}
+function unitInfo(g,v){
+ const table=book[v[1]===1?g.ef:g.f];
+ return table[v[2]]||([v[2]==='House'?'可驻扎建筑':v[2]==='Station'?'中立设施':v[2],'building',4]);
+}
+function sample(g,t){
+ const f=g.frames;
+ let n=Math.min(f.length-1,Math.floor(t));
+ if(t>=f[f.length-1][0])n=f.length-1;
+ return f[n];
+}
+function status(g,t){
+ if(t>=g.meta.seconds)return '已结束 · '+labels[g.meta.result];
+ if(t<g.takeover)return '相同开局';
+ return '进行中';
+}
+function drawMap(el,g,n,frame){
+ const x=el.getContext('2d'),m=g.mapImage,f=frame||sample(g,now);
+ x.clearRect(0,0,900,510);x.drawImage(m.canvas,0,0);
+ const ui=[];
+ for(const v of f[2]){
+   const [id,team,k,a,b,hp,seats]=v;
+   let [name,cls,w]=unitInfo(g,v);
+   const building=cls==='building', hq=k==='Base'||k==='MCV',col=colors[team<0?2:team];
+   const px=m.point(a),py=m.point(b,1),rad=hq?14:building?Math.max(7,Math.min(17,w*m.scale*.46)):cls==='infantry'?4.7:7.6;
+   ui.push([px,py,v,name,rad]);
+   x.save();x.translate(px,py);x.strokeStyle='#081419';x.lineWidth=1.8;x.fillStyle=col;
+   x.beginPath();
+   if(hq||building){x.rect(-rad,-rad*.83,rad*2,rad*1.66)}
+   else if(cls==='infantry'){x.arc(0,0,rad,0,Math.PI*2)}
+   else if(cls==='aircraft'){x.moveTo(0,-9);x.lineTo(9,7);x.lineTo(-9,7);x.closePath()}
+   else{x.moveTo(0,-rad);x.lineTo(rad,0);x.lineTo(0,rad);x.lineTo(-rad,0);x.closePath()}
+   x.fill();x.stroke();
+   if(hq||k==='House'||k==='Refinery'||k==='Station'||k==='Barracks'||k==='Hauler'){
+      x.font='bold '+(hq?17:k==='Hauler'?10:12)+'px "Microsoft YaHei"';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#0b2225';
+      x.fillText(hq?(k==='Base'?'基':'车'):k==='Refinery'?'矿':k==='House'?(seats?String(seats):'＋'):k==='Station'?'站':k==='Hauler'?'运':'兵',0,.5)
+   }
+   if(hp<99&&team>=0){
+     x.fillStyle='#0e1216';x.fillRect(-rad,-rad-6,rad*2,3.5);
+     x.fillStyle=hp<33?'#ffbe6a':col;x.fillRect(-rad,-rad-6,hp*rad*.02,3.5)
+   }
+   x.restore();
+ }
+ el.units=ui;
+ x.fillStyle='#0a161dd9';x.fillRect(10,12,186,33);
+ x.font='16px "Microsoft Yahei"';x.fillStyle='#d9e8ed';x.fillText(labels[g.map]+'　'+labels[g.f]+' / '+labels[g.ef],21,34);
+ x.fillStyle='#0a161ddd';x.fillRect(771,12,117,33);x.fillStyle=now>=g.meta.seconds?'#ffda91':'#d9e8ed';x.textAlign='center';
+ x.fillText(status(g,now),829,34);x.textAlign='left';
+ const meters=el.parentNode.querySelectorAll('.meter b');
+ for(let i=0;i<4;i++)meters[i].textContent=fmt(f[1][0][i]);
+ const n0=ui.reduce((s,u)=>s+Number(u[2][1]===0&&u[2][2]==='House')*u[2][6],0);
+ el.fallback='时刻 '+sec(f[0])+'　驻军 '+n0+'　对手收入 '+fmt(f[1][1][0]);
+ el.parentNode.querySelector('.note').textContent=el.fallback;
+}
+function inspect(e){
+ const c=e.currentTarget,r=c.getBoundingClientRect(),a=(e.clientX-r.left)*900/r.width,b=(e.clientY-r.top)*510/r.height;
+ let low=26,q;
+ for(const u of (c.units||[])){const d=Math.hypot(a-u[0],b-u[1]);if(d<low){low=d;q=u}}
+ const bar=c.parentNode.querySelector('.note');
+ if(!q){bar.textContent=c.fallback;return}
+ const v=q[2];bar.textContent=(v[1]<0?'中立':v[1]?'对手':'观察方')+'　'+q[3]+' #'+v[0]+'　生命 '+v[5]+'%'+(v[6]?'　驻军 '+v[6]:'')+'　('+Math.round(v[3])+', '+Math.round(v[4])+')';
+}
+
+function drawLines(){
+ const c=$('#timeline'),px=window.devicePixelRatio||1;
+ const w=Math.floor(c.clientWidth),h=50;
+ if(!w||!game.length)return;
+ if(c.width!==Math.round(w*px)||c.height!==Math.round(h*px)){c.width=Math.round(w*px);c.height=Math.round(h*px)}
+ const x=c.getContext('2d');x.setTransform(px,0,0,px,0,0);x.clearRect(0,0,w,h);
+ const attr=+$('#field').value,high=Math.max(1,...game.map(g=>Math.max(...g.frames.map(f=>f[1][0][attr]))));
+ const scale=t=>7+(w-14)*t/total;
+ x.lineWidth=1;x.strokeStyle='#2e444e';
+ for(let i=0;i<=10;i++){x.beginPath();x.moveTo(scale(i*total/10),4);x.lineTo(scale(i*total/10),48);x.stroke()}
+ game.forEach((g,i)=>{
+    x.strokeStyle=i?'#b4b9f8':'#68e3ce';x.setLineDash(i?[4,3]:[]);x.lineWidth=1.85;
+    x.beginPath();g.frames.forEach(([t,s])=>x.lineTo(scale(t),47-40*s[0][attr]/high));x.stroke()
+ });
+ x.setLineDash([]);
+ for(const [t,col] of [[game[0].takeover,'#adc2cc'],[item.key,'#ffd388'],[now,'#fff']]){
+    if(t===0 && now!==0)continue;
+    x.lineWidth=1.5;x.strokeStyle=col;
+    x.beginPath();x.moveTo(scale(t),0);x.lineTo(scale(t),49);x.stroke()
+ }
+}
+function show(t){
+ if(!game.length)return;
+ now=clamp(t,0,total);$('#timebar').value=now;
+ $('#time').value=sec(now)+' / '+sec(total);
+ game.forEach((g,i)=>{
+    const el=charts[i],f=sample(g,now);
+    if(el.last===f)return;
+    el.last=f;drawMap(el,g,i,f)
+ });
+ drawLines();
+}
+function play(v){
+ if(running===v)return;
+ running=v;$('#play').textContent=running?'暂停':'播放';
+ if(v){if(now>=total)show(0);prev=performance.now();requestAnimationFrame(loop)}
+}
+function loop(t){
+ if(!running)return;
+ show(now+Math.min(.35,(t-prev)/1000)*Number($('#speed').value));prev=t;
+ if(now>=total)play(false);else requestAnimationFrame(loop)
+}
+function seek(t){play(false);show(t)}
+async function choose(i){
+ if(!book)return;
+ const seq=++requested;play(false);
+ const target=data.items[i];
+ const pair=await Promise.all(target.matches.map(k=>decode(data.games[k])));
+ if(seq!==requested)return;
+ index=i;item=target;game=pair;
+ $$('.scenes button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ $('#title').textContent=item.title;$('#desc').textContent=item.desc;
+ $('#over').textContent='T + '+sec(item.key)+'  /  '+String(i+1).padStart(2,'0');
+ total=Math.max(...game.map(g=>g.meta.seconds));$('#timebar').max=total;
+ $('#screens').replaceChildren();charts=[];
+ game.forEach((g,n)=>{
+    const div=document.createElement('div');div.className='screen';
+    div.innerHTML='<div class="head"><b></b><span class="result"></span><a download>原始录像 ↓</a></div><canvas width="900" height="510" role="img"></canvas><div class="note"></div><div class="meter">'+fields.map(z=>'<div>'+z+'<b></b></div>').join('')+'</div>';
+    div.querySelector('b').textContent=item.labels[n];div.querySelector('b').style.color=n?'#b4b9f8':'#68e3ce';
+    div.querySelector('a').href='films/'+g.slug+'.tfr';
+    div.querySelector('.result').textContent=labels[g.meta.result]+' · '+sec(g.meta.seconds);
+    const c=div.querySelector('canvas');charts.push(c);
+    c.setAttribute('aria-label',item.labels[n]+'战术示意');
+    c.addEventListener('pointermove',inspect);
+    c.addEventListener('pointerleave',()=>div.querySelector('.note').textContent=c.fallback);
+    $('#screens').append(div);g.mapImage=renderBase(g);
+ });
+ $('#take').textContent=game[0].takeover?'接手时刻':'开局';
+ $('#jump').textContent='转折点 '+sec(item.key);show(i===0?248:Math.max(item.key-4,0))
+}
+function boot(){
+ for(const [key,label]of [
+   ['compare-old','逆风 · 破阵'],['compare-same','逆风 · 归潮每秒一次'],['compare-fast','逆风 · 归潮每 0.1 秒'],['compare-nosale','逆风 · 快反归潮关闭出售'],
+   ['matched-old','独立开局 · 破阵'],['matched-same','独立开局 · 归潮每秒一次'],['matched-fast','独立开局 · 双方每 0.1 秒'],
+   ['duel','归潮对 6 个脚本 · 换边'],['delay-Phoenix','归潮晚开局 20 或 40 秒'],['native','归潮对两种全力 AI · 标准经济'],['blitz','归潮对两种全力 AI · 满编决战']
+ ]){
+    const row=data.stats[key];if(!row)continue;
+    const tr=document.createElement('tr');
+    [label,...row].forEach(str=>{const td=document.createElement('td');td.textContent=str;tr.append(td)});
+    $('#rows').append(tr)
+ }
+ data.items.forEach((o,i)=>{
+    const btn=document.createElement('button');btn.innerHTML='<i>'+String(i+1).padStart(2,'0')+'</i><span>'+o.title+'<small>'+o.topic+'</small></span>';
+    btn.onclick=()=>choose(i);$('.scenes').append(btn)
+ });
+ $('#play').onclick=()=>play(!running);
+ $('#timebar').oninput=e=>seek(Number(e.target.value));
+ $('#back').onclick=()=>seek(now-10);$('#next').onclick=()=>seek(now+10);
+ $('#take').onclick=()=>seek(game[0].takeover);
+ $('#jump').onclick=()=>seek(item.key);
+ $('#field').onchange=drawLines;
+ $('#timeline').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left-7)*total/(r.width-14))};
+ addEventListener('resize',drawLines);
+ addEventListener('keydown',e=>{
+    if(e.target.matches('button,select,input,a')||!game.length)return;
+    if(e.key===' '){e.preventDefault();play(!running)}
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(now+(e.key==='ArrowRight'?1:-1))}
+ });
+ decode(data.book).then(b=>{book=b;const i=Number(location.hash.slice(1));return choose(i>0&&i<=data.items.length&&Number.isInteger(i)?i-1:0)}).catch(e=>{
+   $('#title').textContent='无法载入战术画面';$('#desc').textContent='请使用新版 Edge 或 Chrome 打开本地文件，或在游戏内打开 films 文件夹中的录像。';console.error(e)
+ })
+}
+boot();
+</script></html>

@@ -1,0 +1,420 @@
+{
+  "ATGM": {
+    "friendly_fire": false,
+    "name": "反甲导弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 95,
+      "Cloth": 32,
+      "Concrete": 41,
+      "Fort": 56,
+      "Heavy": 156,
+      "Hull": 52,
+      "Light": 103,
+      "Submerged": 0,
+      "Super": 116,
+      "Wall": 76
+    },
+    "smoke_halves": true
+  },
+  "AntiShip": {
+    "friendly_fire": false,
+    "name": "反舰导弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 113,
+      "Cloth": 0,
+      "Concrete": 0,
+      "Fort": 0,
+      "Heavy": 0,
+      "Hull": 122,
+      "Light": 0,
+      "Submerged": 0,
+      "Super": 0,
+      "Wall": 0
+    },
+    "smoke_halves": false
+  },
+  "Arc": {
+    "friendly_fire": false,
+    "name": "电弧",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 0,
+      "Cloth": 45,
+      "Concrete": 52,
+      "Fort": 85,
+      "Heavy": 142,
+      "Hull": 0,
+      "Light": 128,
+      "Submerged": 0,
+      "Super": 112,
+      "Wall": 26
+    },
+    "smoke_halves": false
+  },
+  "Auto": {
+    "friendly_fire": false,
+    "name": "机炮弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 56,
+      "Cloth": 135,
+      "Concrete": 29,
+      "Fort": 19,
+      "Heavy": 26,
+      "Hull": 16,
+      "Light": 100,
+      "Submerged": 0,
+      "Super": 14,
+      "Wall": 0
+    },
+    "smoke_halves": true
+  },
+  "Bomb": {
+    "friendly_fire": true,
+    "name": "航空炸弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 103,
+      "Cloth": 149,
+      "Concrete": 175,
+      "Fort": 162,
+      "Heavy": 86,
+      "Hull": 84,
+      "Light": 115,
+      "Submerged": 0,
+      "Super": 74,
+      "Wall": 156
+    },
+    "smoke_halves": false
+  },
+  "Cannon": {
+    "friendly_fire": false,
+    "name": "穿甲炮",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 88,
+      "Cloth": 27,
+      "Concrete": 80,
+      "Fort": 68,
+      "Heavy": 106,
+      "Hull": 67,
+      "Light": 102,
+      "Submerged": 0,
+      "Super": 86,
+      "Wall": 108
+    },
+    "smoke_halves": true
+  },
+  "Crush": {
+    "friendly_fire": false,
+    "name": "碾压",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 0,
+      "Cloth": 100,
+      "Concrete": 0,
+      "Fort": 0,
+      "Heavy": 100,
+      "Hull": 0,
+      "Light": 100,
+      "Submerged": 0,
+      "Super": 0,
+      "Wall": 0
+    },
+    "smoke_halves": false
+  },
+  "Depth": {
+    "friendly_fire": false,
+    "name": "深水炸弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 55,
+      "Cloth": 0,
+      "Concrete": 0,
+      "Fort": 0,
+      "Heavy": 0,
+      "Hull": 36,
+      "Light": 0,
+      "Submerged": 185,
+      "Super": 0,
+      "Wall": 0
+    },
+    "smoke_halves": false
+  },
+  "Drone": {
+    "friendly_fire": false,
+    "name": "无人机",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 119,
+      "Cloth": 91,
+      "Concrete": 143,
+      "Fort": 130,
+      "Heavy": 122,
+      "Hull": 110,
+      "Light": 142,
+      "Submerged": 0,
+      "Super": 92,
+      "Wall": 112
+    },
+    "smoke_halves": false
+  },
+  "Flak": {
+    "friendly_fire": false,
+    "name": "近炸弹",
+    "percent": {
+      "Air": 142,
+      "ArmoredAir": 85,
+      "Boat": 0,
+      "Cloth": 0,
+      "Concrete": 0,
+      "Fort": 0,
+      "Heavy": 0,
+      "Hull": 0,
+      "Light": 0,
+      "Submerged": 0,
+      "Super": 0,
+      "Wall": 0
+    },
+    "smoke_halves": false
+  },
+  "HE": {
+    "friendly_fire": true,
+    "name": "高爆榴弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 82,
+      "Cloth": 151,
+      "Concrete": 153,
+      "Fort": 140,
+      "Heavy": 54,
+      "Hull": 52,
+      "Light": 85,
+      "Submerged": 0,
+      "Super": 45,
+      "Wall": 168
+    },
+    "smoke_halves": false
+  },
+  "Ion": {
+    "friendly_fire": false,
+    "name": "离子束",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 68,
+      "Cloth": 125,
+      "Concrete": 64,
+      "Fort": 58,
+      "Heavy": 87,
+      "Hull": 53,
+      "Light": 116,
+      "Submerged": 0,
+      "Super": 74,
+      "Wall": 60
+    },
+    "smoke_halves": false
+  },
+  "Mine": {
+    "friendly_fire": false,
+    "name": "磁雷",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 0,
+      "Cloth": 0,
+      "Concrete": 0,
+      "Fort": 0,
+      "Heavy": 100,
+      "Hull": 0,
+      "Light": 115,
+      "Submerged": 0,
+      "Super": 76,
+      "Wall": 0
+    },
+    "smoke_halves": false
+  },
+  "Missile": {
+    "friendly_fire": false,
+    "name": "防空导弹",
+    "percent": {
+      "Air": 107,
+      "ArmoredAir": 138,
+      "Boat": 0,
+      "Cloth": 0,
+      "Concrete": 0,
+      "Fort": 0,
+      "Heavy": 0,
+      "Hull": 0,
+      "Light": 0,
+      "Submerged": 0,
+      "Super": 0,
+      "Wall": 0
+    },
+    "smoke_halves": false
+  },
+  "Naval": {
+    "friendly_fire": true,
+    "name": "舰炮弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 107,
+      "Cloth": 85,
+      "Concrete": 142,
+      "Fort": 154,
+      "Heavy": 80,
+      "Hull": 82,
+      "Light": 90,
+      "Submerged": 0,
+      "Super": 67,
+      "Wall": 166
+    },
+    "smoke_halves": false
+  },
+  "Orbital": {
+    "friendly_fire": false,
+    "name": "轨道束",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 100,
+      "Cloth": 100,
+      "Concrete": 100,
+      "Fort": 85,
+      "Heavy": 100,
+      "Hull": 100,
+      "Light": 100,
+      "Submerged": 0,
+      "Super": 92,
+      "Wall": 100
+    },
+    "smoke_halves": false
+  },
+  "Precision": {
+    "friendly_fire": false,
+    "name": "狙击弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 0,
+      "Cloth": 125,
+      "Concrete": 0,
+      "Fort": 0,
+      "Heavy": 0,
+      "Hull": 0,
+      "Light": 13,
+      "Submerged": 0,
+      "Super": 0,
+      "Wall": 0
+    },
+    "smoke_halves": true
+  },
+  "Rail": {
+    "friendly_fire": false,
+    "name": "磁轨弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 79,
+      "Cloth": 91,
+      "Concrete": 77,
+      "Fort": 74,
+      "Heavy": 119,
+      "Hull": 66,
+      "Light": 122,
+      "Submerged": 0,
+      "Super": 102,
+      "Wall": 109
+    },
+    "smoke_halves": false
+  },
+  "Rifle": {
+    "friendly_fire": false,
+    "name": "步枪弹",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 9,
+      "Cloth": 100,
+      "Concrete": 14,
+      "Fort": 9,
+      "Heavy": 8,
+      "Hull": 4,
+      "Light": 38,
+      "Submerged": 0,
+      "Super": 5,
+      "Wall": 0
+    },
+    "smoke_halves": true
+  },
+  "Rocket": {
+    "friendly_fire": false,
+    "name": "破甲火箭",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 101,
+      "Cloth": 32,
+      "Concrete": 75,
+      "Fort": 86,
+      "Heavy": 138,
+      "Hull": 73,
+      "Light": 104,
+      "Submerged": 0,
+      "Super": 104,
+      "Wall": 102
+    },
+    "smoke_halves": true
+  },
+  "Salvo": {
+    "friendly_fire": true,
+    "name": "集束火箭",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 93,
+      "Cloth": 159,
+      "Concrete": 142,
+      "Fort": 137,
+      "Heavy": 68,
+      "Hull": 68,
+      "Light": 107,
+      "Submerged": 0,
+      "Super": 52,
+      "Wall": 154
+    },
+    "smoke_halves": false
+  },
+  "Torpedo": {
+    "friendly_fire": false,
+    "name": "重鱼雷",
+    "percent": {
+      "Air": 0,
+      "ArmoredAir": 0,
+      "Boat": 96,
+      "Cloth": 0,
+      "Concrete": 0,
+      "Fort": 0,
+      "Heavy": 0,
+      "Hull": 158,
+      "Light": 0,
+      "Submerged": 0,
+      "Super": 0,
+      "Wall": 0
+    },
+    "smoke_halves": false
+  }
+}

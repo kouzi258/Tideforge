@@ -1,0 +1,43 @@
+;FFMETADATA1
+title=铸潮 · 战地协议 0.11
+comment=使用游戏引擎、游戏实时配乐与音效录制。为展示操作，各章使用预置部队和部分预置协议点。
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=7000
+title=海堤工业 · 识别基地与学习远海航空
+[CHAPTER]
+TIMEBASE=1/1000
+START=7000
+END=12000
+title=战损加速 · 交火与协议点
+[CHAPTER]
+TIMEBASE=1/1000
+START=12000
+END=19000
+title=镇浪穹顶与静电潮汐
+[CHAPTER]
+TIMEBASE=1/1000
+START=19000
+END=24000
+title=舰炮、鱼雷与水面爆炸
+[CHAPTER]
+TIMEBASE=1/1000
+START=24000
+END=30000
+title=岚翼联邦 · 突击战团
+[CHAPTER]
+TIMEBASE=1/1000
+START=30000
+END=36000
+title=赤线突击与破阵空降
+[CHAPTER]
+TIMEBASE=1/1000
+START=36000
+END=41000
+title=裂羽挂架 · 五弹连投
+[CHAPTER]
+TIMEBASE=1/1000
+START=41000
+END=48000
+title=掠火走廊 · 七段轰炸

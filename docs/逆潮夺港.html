@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>逆潮夺港 · 北港群岛战役指南 | 铸潮</title>
+<style>
+:root{--ink:#061620;--sea:#0d2633;--text:#e9f4f6;--dim:#abc4cf;--teal:#69e3d8;--gold:#ffca70;--rule:#254857}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+header{background:#091e2b;border-bottom:1px solid var(--rule)}
+.wrap{max-width:1250px;margin:auto;padding:0 32px}
+.bar,nav,footer,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap}
+.bar{padding-block:18px}header strong{font-size:18px;letter-spacing:2px}nav{font-size:14px}
+a{color:var(--teal);text-underline-offset:.28em}nav a{text-decoration:none}a:hover,a:focus-visible{color:white;text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+main{display:grid;grid-template-columns:minmax(310px,.87fr) minmax(0,1.13fr);gap:clamp(25px,4vw,65px);align-items:start}
+aside{position:sticky;top:20px;margin-top:30px;text-align:center}
+aside img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 104px);margin:0 auto;border:1px solid var(--rule)}
+figcaption,aside p,footer{font-size:14px;color:var(--dim);margin:.55rem 0}
+aside p a{margin-right:12px}section{padding:32px 0 28px;border-bottom:1px solid var(--rule);scroll-margin:6px}
+h1,h2,h3{margin:.2em 0 .5em;line-height:1.3;letter-spacing:.02em}h1{font-size:clamp(42px,5vw,64px);margin:.12em 0 .22em}
+h2{font-size:clamp(24px,3vw,31px)}h3{font-size:19px}p{margin:.75em 0}p,li{overflow-wrap:anywhere}
+small{color:var(--gold);font-size:14px;letter-spacing:.16em;font-weight:700}
+.intro{font-size:18px;color:#c4dbe2}.heading{gap:6px 14px}strong{color:var(--gold)}
+kbd{display:inline-block;font:bold .87em/1.6 Consolas,"Microsoft YaHei",sans-serif;padding:0 .5em;background:#143646;border-radius:4px;border:1px solid #376173;box-shadow:0 2px #153341;color:#b4f6ef;white-space:nowrap}
+.jump{display:flex;gap:.5em;flex-wrap:wrap;margin:20px 0 0}
+.jump a{flex:1;min-width:82px;padding:7px 2px;background:#12303e;text-align:center;font-size:14px;color:#dbfaf8;text-decoration:none;border-bottom:2px solid #407586}
+.jump a:hover{color:var(--ink);background:var(--gold)}
+figure{margin:20px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid #325464}figure a:hover img{border-color:var(--gold)}
+.note{padding:12px 18px;border-left:3px solid var(--gold);background:#122c36;color:#d6e7e9}
+ul,ol{padding-left:1.5em}li+li{margin-top:.55em}li::marker{color:var(--teal);font-weight:bold}
+summary{font-weight:bold;color:var(--teal);cursor:pointer}details{margin-top:20px;padding:11px 16px;background:var(--sea)}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}td,th{padding:6px;border-bottom:1px solid var(--rule);vertical-align:top}th{width:76px;font-weight:bold;color:var(--gold)}
+footer{padding-block:20px 40px}footer a{font-size:15px}
+@media(max-width:820px){.wrap{padding:0 20px}main{display:flex;flex-direction:column;gap:0}aside{position:static;align-self:center;margin:16px auto 0}aside img{max-height:58vh}section{padding:24px 0}.bar{gap:5px;padding-block:12px}nav{gap:4px 16px}figcaption,aside p{font-size:13px}}
+@media print{body{background:white;color:#132a36}header,.jump,footer,details{display:none}main{display:block}aside{position:static;margin-top:0;break-after:page}aside img{max-height:90vh}figure{break-inside:avoid}h1,h2,h3{break-after:avoid}.intro,.note,figcaption,strong,small,kbd,th{color:#263344}.note,kbd{background:#eee}section{break-inside:avoid}a{color:#154767}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><strong>铸潮　/　作战简报</strong>
+<nav aria-label="离线手册"><a href="#keys">编队表</a><a href="#tech">科技限制</a><a href="危港行动.html">两关支线</a><a href="新手与联机.html">教程与联机</a></nav></div></header>
+<div class="wrap">
+<main>
+<aside aria-label="北港群岛实测地图">
+<a href="逆潮夺港-海图.svg"><img src="逆潮夺港-海图.svg" width="1000" height="1440" alt="南湾舰队沿东侧海峡向北，夺港后南下攻击电站，与海堤友军夹击中岛"></a>
+<p><a href="逆潮夺港-海图.svg">放大海图 ↗</a>金色虚线标出推荐航线</p>
+</aside>
+<article>
+<section>
+<small>危港行动　/　第一关　·　海堤工业</small>
+<h1>逆潮夺港</h1>
+<p class="intro">岚翼空降兵占领了北港。南线友军在中岛正面牵制敌人，你要带第七分舰队绕过东侧岛礁，把工程师送上岸。</p>
+<p>主菜单按 <kbd>C</kbd>，选 <kbd>1</kbd>，挑选守军难度后按 <kbd>Enter</kbd> 出发。白队的共享视野会随北港失守而中断。看完序幕或按 <kbd>空格</kbd> 后，你从南湾接手蓝色舰队。</p>
+<p class="note"><strong>第一次带队</strong>　按 <kbd>Alt + J</kbd> 执行左上角金色按钮上的当前指令，按 <kbd>Alt + G</kbd> 找目标。点击右侧「战区联络」能切换镜头，保留选兵。</p>
+<div class="jump" aria-label="作战阶段"><a href="#sail">01 护航</a><a href="#land">02 登陆</a><a href="#port">03 夺港</a><a href="#power">04 断电</a><a href="#finish">05 夹击</a></div>
+</section>
+<section id="sail">
+<small>01　/　东侧海峡</small><h2>把两艘登陆艇送到北湾</h2>
+<p>按 <kbd>1</kbd> 选全队，按 <kbd>A</kbd> 后左键点北港东南的海湾。也可按 <kbd>Alt + J</kbd> 发出整队攻移指令并跟随舰队。手动移动镜头会结束跟随。按 <kbd>L</kbd> 放大作战地图。</p>
+<figure><a href="逆潮夺港-伏击.png"><img src="逆潮夺港-伏击.png" alt="舰队经过岛礁，右侧岸边的岚翼伏兵与武装直升机迎击" width="1600" height="900"></a>
+<figcaption>右舷有三处伏兵。点选飞沫防空艇，按 F 打开近防弹幕，能拦截飞来的导弹、鱼雷和无人机。</figcaption></figure>
+<p>北港和侧岛共用你选的守军难度，各队留守本岛，无法补兵。中岛的海堤和岚翼均由困难 AI 指挥，各有八条矿线，前线增援不扣资金。你能看到绿色友军的交战情况，不能调遣他们的部队或调用生产线。</p>
+</section>
+<section id="land">
+<small>02　/　北港东滩</small><h2>让步兵先上，航母掩护</h2>
+<ol><li>到达北湾后按 <kbd>2</kbd> 选登陆艇，按 <kbd>F</kbd> 再左键点东滩金圈。两艘艇会各找一个泊位。用 <kbd>Alt + J</kbd> 抢滩时，航母会同时驶向掩护位。</li>
+<li>按 <kbd>3</kbd> 选航母，进入 40 格射程后按 <kbd>F</kbd>，左键点维修站旁的橙圈。无人机可以轰击残影视野中的集结点。</li>
+<li>按 <kbd>7</kbd> 选登陆步兵，按 <kbd>A</kbd> 向港内推进。渡轮客站、海关钟楼和渔港货栈都能让步兵进驻。保持工程师远离交火区。</li></ol>
+<figure><a href="逆潮夺港-登陆.png"><img loading="lazy" src="逆潮夺港-登陆.png" alt="东滩登陆艇放出烟幕和两组陆军，橙圈标记航母压制点" width="1440" height="900"></a><figcaption>橙圈标出守军集结点，金圈标出待接管的指挥部。点击截图可看原图。</figcaption></figure>
+</section>
+
+<section id="port">
+<small>03　/　白队旧港</small><h2>工程师接管指挥部</h2>
+<p>接近指挥部，等橙色建筑从斜纹残影变成实体。按 <kbd>6</kbd> 选工程师，<strong>右键指挥部</strong>。只会派出一名工程师，保护他作业 4 秒。完成后消耗这名工程师，剩下的港区设施转为蓝色。</p>
+<figure><a href="逆潮夺港-矿区.png"><img loading="lazy" src="逆潮夺港-矿区.png" alt="北港升起蓝旗，东西两条矿线的矿车开始运作" width="1600" height="900"></a><figcaption>玩家开局有 10,000 资金。夺港时没有额外奖金，保留下来的两座精炼厂各派一辆矿车，每车交付 250。</figcaption></figure>
+<details id="tech" open><summary>本关可生产哪些装备？</summary>
+<p>按 <kbd>F10</kbd> 查看本关科技树。研究所只开放下表中列出的进阶装备，无法解锁标为「禁用」的单位。双方均禁止使用超级武器。</p>
+<table aria-label="第一关生产许可">
+<tr><th scope="row">步兵</th><td>步枪兵、火箭兵、医护兵、工程师、防空兵、狙击手</td></tr>
+<tr><th scope="row">战车</th><td>侦察车、坦克、防空车、采矿车、自行火炮、维修车</td></tr>
+<tr><th scope="row">舰船</th><td>防空艇、猎潜舰、登陆艇、潜艇、补给舰。航母仅开局配发。</td></tr>
+<tr><th scope="row">飞机</th><td>截击机、武装直升机、运输机、鱼雷机</td></tr>
+<tr><th scope="row">基地</th><td>可恢复基础生产设施和研究所，可建围墙、炮塔、防空塔与双联炮台。不能补造基地车或建造实验室。</td></tr>
+</table>
+<p>按 <kbd>I</kbd>、<kbd>U</kbd>、<kbd>J</kbd>、<kbd>K</kbd> 切到相应产线。左键生产，右键撤销一单。<kbd>Shift</kbd> 批量生产，<kbd>F4</kbd> 重复上次单位订单。</p>
+</details>
+</section>
+<section id="power">
+<small>04　/　中岛北岸</small><h2>一桶燃油，八座电站</h2>
+<p>夺港会短暂揭示北岸的发电区。按 <kbd>Alt + J</kbd> 让航母进入发射位置，等无人机整备完成。按 <kbd>3</kbd>、<kbd>F</kbd>，再左键点金圈中央的红色燃油桶。</p>
+<figure><a href="逆潮夺港-发电区.png"><img loading="lazy" src="逆潮夺港-发电区.png" alt="中岛北岸的两排发电站被红色燃油桶连接" width="1440" height="900"></a><figcaption>燃油伤害会波及友军。等爆炸结束再让地面部队进场。</figcaption></figure>
+<details id="backup" open><summary>航母沉没了怎么办？</summary>
+<p>按 <kbd>K</kbd> 再按 <kbd>W</kbd>，在北港机场生产火蜂武装直升机。出厂后按 <kbd>Alt + J</kbd> 飞往北岸，看清红色油桶后右键攻击。如果机场也被摧毁了，可以派两栖侦察车渡海，注意避开爆炸范围。</p>
+<figure><a href="逆潮夺港-火蜂.png"><img loading="lazy" src="逆潮夺港-火蜂.png" alt="火蜂从海面重新探明红色油桶，橙色轮廓标出十九桶燃油的连爆范围" width="1440" height="900"></a><figcaption>把鼠标移到油桶上，橙线会标出整片连爆区。如果有地面友军在圈内，预警会变红。</figcaption></figure>
+</details>
+<p>断电后，岚翼固定防御停火，中岛基地暂停派发新的增援订单，南线友军转入总攻。也可以跳过断电，直接摧毁中岛指挥部。</p>
+</section>
+<section id="finish">
+<small>05　/　中岛总攻</small><h2>从岚翼后方打开缺口</h2>
+<p>按 <kbd>Alt + V</kbd> 指定中岛北部陆地，左键点蓝圈即可空投。北港提供两架次，每架 6 人，间隔 14 秒。运输机从西向东飞，尽量绕开机动防空。已经跳伞的士兵不受运输机坠毁影响。</p>
+<figure><a href="逆潮夺港-空降.png"><img loading="lazy" src="逆潮夺港-空降.png" alt="海燕在断电的发电区上空投下六名士兵" width="1440" height="900"></a><figcaption>按 V 选最近一批登陆或空投部队，按 8 选所有存活的空降兵。</figcaption></figure>
+<p>向南攻击岚翼中岛指挥部。你也可以在北港生产坦克，选中它们后右键空登陆艇登乘，用 <kbd>F</kbd> 在中岛北岸卸载。<strong>夺回北港、摧毁岚翼中岛指挥部，同时守住南线海堤指挥部</strong>即可获胜。</p>
+<p class="note">夺港前工程师全部阵亡，或南线友军指挥部失守，都会导致失败。按 <kbd>空格</kbd> 暂停后按 <kbd>F2</kbd> 返回最近的检查点。退出本关后检查点清除。</p>
+</section>
+<section id="keys">
+<small>附录　/　指挥速查</small><h2>预设编队</h2>
+<table aria-label="开局编队">
+<tr><th scope="row"><kbd>1</kbd></th><td>全部九个开局单位。双击数字键返回编队。</td></tr>
+<tr><th scope="row"><kbd>2</kbd></th><td>两艘登陆艇，每艇装载 2 名工程师、3 名步枪兵、1 名火箭兵、1 名狙击手、1 名医护兵。</td></tr>
+<tr><th scope="row"><kbd>3</kbd></th><td>一艘海嵴无人航母。按 F 放出四架无人机，射程 6 至 40 格。</td></tr>
+<tr><th scope="row"><kbd>4</kbd></th><td>两艘黑鳍潜艇、两艘飞沫防空艇。</td></tr>
+<tr><th scope="row"><kbd>5</kbd></th><td>两辆两栖侦察车。单独指挥时能走陆路。</td></tr>
+<tr><th scope="row"><kbd>6</kbd></th><td>登岸的工程师，右键北港指挥部进行接管。</td></tr>
+<tr><th scope="row"><kbd>7</kbd></th><td>登陆艇里的战斗步兵与医护兵，登陆后可选。</td></tr>
+<tr><th scope="row"><kbd>8</kbd></th><td>已落地的空降兵，包含两次投放的幸存者。</td></tr>
+</table>
+</section>
+</article>
+</main>
+<footer><span>铸潮　/　0.11.8　危港行动</span><a href="指挥官手册.html">查阅装备手册</a><a href="#top">回到顶部 ↑</a></footer>
+</div>
+</body>
+</html>

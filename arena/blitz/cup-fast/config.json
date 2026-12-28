@@ -1,0 +1,252 @@
+{
+  "engine": "0.11.5",
+  "options": {
+    "command": "tournament",
+    "exe": "TideforgeMCP.exe",
+    "run_dir": "arena/blitz/cup-fast",
+    "bots": [
+      "Breaker",
+      "rush",
+      "harbor"
+    ],
+    "include_baselines": false,
+    "out": "arena/runs",
+    "blitz": true,
+    "seconds": 900,
+    "ticks": 15,
+    "transport": "engine",
+    "view": "full",
+    "timeout": 5,
+    "dataset": false,
+    "record": true,
+    "maps": [
+      "bay",
+      "strait"
+    ],
+    "factions": [
+      "seawall",
+      "gale"
+    ],
+    "jobs": 5,
+    "bot": null,
+    "watch": false
+  },
+  "schedule": [
+    [
+      "external",
+      "bay",
+      "seawall",
+      "gale",
+      false,
+      "rush",
+      "Breaker"
+    ],
+    [
+      "external",
+      "bay",
+      "seawall",
+      "gale",
+      true,
+      "rush",
+      "Breaker"
+    ],
+    [
+      "external",
+      "bay",
+      "gale",
+      "seawall",
+      false,
+      "rush",
+      "Breaker"
+    ],
+    [
+      "external",
+      "bay",
+      "gale",
+      "seawall",
+      true,
+      "rush",
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      "rush",
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "seawall",
+      "gale",
+      true,
+      "rush",
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      "rush",
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "gale",
+      "seawall",
+      true,
+      "rush",
+      "Breaker"
+    ],
+    [
+      "external",
+      "bay",
+      "seawall",
+      "gale",
+      false,
+      "harbor",
+      "Breaker"
+    ],
+    [
+      "external",
+      "bay",
+      "seawall",
+      "gale",
+      true,
+      "harbor",
+      "Breaker"
+    ],
+    [
+      "external",
+      "bay",
+      "gale",
+      "seawall",
+      false,
+      "harbor",
+      "Breaker"
+    ],
+    [
+      "external",
+      "bay",
+      "gale",
+      "seawall",
+      true,
+      "harbor",
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      "harbor",
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "seawall",
+      "gale",
+      true,
+      "harbor",
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      "harbor",
+      "Breaker"
+    ],
+    [
+      "external",
+      "strait",
+      "gale",
+      "seawall",
+      true,
+      "harbor",
+      "Breaker"
+    ],
+    [
+      "external",
+      "bay",
+      "seawall",
+      "gale",
+      false,
+      "harbor",
+      "rush"
+    ],
+    [
+      "external",
+      "bay",
+      "seawall",
+      "gale",
+      true,
+      "harbor",
+      "rush"
+    ],
+    [
+      "external",
+      "bay",
+      "gale",
+      "seawall",
+      false,
+      "harbor",
+      "rush"
+    ],
+    [
+      "external",
+      "bay",
+      "gale",
+      "seawall",
+      true,
+      "harbor",
+      "rush"
+    ],
+    [
+      "external",
+      "strait",
+      "seawall",
+      "gale",
+      false,
+      "harbor",
+      "rush"
+    ],
+    [
+      "external",
+      "strait",
+      "seawall",
+      "gale",
+      true,
+      "harbor",
+      "rush"
+    ],
+    [
+      "external",
+      "strait",
+      "gale",
+      "seawall",
+      false,
+      "harbor",
+      "rush"
+    ],
+    [
+      "external",
+      "strait",
+      "gale",
+      "seawall",
+      true,
+      "harbor",
+      "rush"
+    ]
+  ]
+}
